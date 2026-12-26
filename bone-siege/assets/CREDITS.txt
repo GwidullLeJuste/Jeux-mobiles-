@@ -3,10 +3,10 @@ Bone Siege - 3D models, animations and sounds
 All models, textures and animation clips in this folder are CC0 1.0 (public domain dedication).
 
 KayKit, by Kay Lousberg (https://kaylousberg.com), CC0 1.0:
-- kaykit-adventurers : KayKit Adventurers (ranger, mage, druid, engineer dwarf; rogue texture used by the crossbow)
+- kaykit-adventurers : KayKit Adventurers (ranger, mage, druid, engineer dwarf, knight; rogue texture used by the crossbow)
 - kaykit-skeletons   : KayKit Skeletons (minion, mage, warrior, rogue, golem, necromancer)
-- kaykit-animations  : KayKit Character Animations (clip libraries)
-- kaykit-weapons     : weapons of the KayKit character packs (bows, staffs, crossbow, arrows, skeleton weapons)
+- kaykit-animations  : KayKit Character Animations (clip libraries: general, movement, ranged combat, melee combat)
+- kaykit-weapons     : weapons of the KayKit character packs (bows, staffs, crossbow, arrows, sword, shield, skeleton weapons)
 - kaykit-hexagon     : KayKit Medieval Hexagon Pack (grass, water and road tiles, castle, build pads, trees, hills,
                        mountains, rocks, houses, windmill, ruins, tower)
 
@@ -17,4 +17,7 @@ No Kenney model is used in this game; Kenney is credited as an author of that co
 Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game,
 then trimmed and converted to mono 64 kbit/s MP3 with ffmpeg.
 
-Code: three.js r160 (MIT), loaded from jsDelivr. Fonts: Baloo 2 and Titan One (SIL Open Font License), Google Fonts.
+Code: three.js r160 (MIT), loaded from jsDelivr.
+
+Menus: assets/ui holds the shared menu kit of these games (menus.css) and its fonts, DynaPuff and Mochiy Pop One,
+both under the SIL Open Font License 1.1 (see assets/ui/fonts/OFL-DynaPuff.txt and OFL-MochiyPopOne.txt).
