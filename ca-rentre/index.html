@@ -97,7 +97,8 @@ let done=store('done')||[],mute=store('mute')||false;
 // ---------- État ----------
 let W,H,cell,ts,gx,gy,ground,trayY,lvl,cur=0,items=[],drag=null,mode='play',tries=0,t0=0,lid=0,fx=[],shake=0,clock=0,modeT=0,ghost=null,carGo=0,catT=0,quip='';
 const OVER=2;
-function load(i){cur=i;lvl=make(i=='jour'?{w:6,h:4,arch:1,cat:1,min:7,seed:day}:LV[i]);
+const gen=i=>{for(let k=0;k<40;k++){try{return make({w:6,h:4+(i%3==2?1:0),arch:1,cat:i%4!=1?1:0,slack:i%5==0?1:0,min:7+(i%3==2?1:0),seed:5000+i*41+k})}catch{}}return make(LV[7])},nextLv=()=>{let i=0;while(done.includes(i))i++;return i};
+function load(i){cur=i;lvl=i=='jour'?make({w:6,h:4,arch:1,cat:1,min:7,seed:day}):LV[i]?make(LV[i]):gen(i);
  items=lvl.out.map((o,i)=>({id:i,t:o.t,k:T[o.t],sol:o,rot:o.start,at:null,x:0,y:0,s:.5,a:o.start*Math.PI/2,wob:0}));
  tries=0;t0=performance.now();lid=0;fx=[];carGo=0;mode='play';drag=null;$('slam').disabled=false;
  $('lvl').textContent=i=='jour'?'Le coffre du jour':'Niveau '+(i+1);
@@ -133,16 +134,16 @@ function boom(){mode='boom';modeT=0;shake=calm?0:1;sfx('boum');const cx=W/2;for(
 function win(){mode='win';modeT=0;shake=calm?0:.35;sfx('clac');for(let i=0;i<70;i++)fx.push({x:W/2+(Math.random()-.5)*cell*lvl.w,y:gy,vx:(Math.random()-.5)*460,vy:-250-Math.random()*430,r:4+Math.random()*5,l:1.6,c:['#ffd23f','#f4452f','#8fe0d0','#ff7eb0','#fff'][i%5]})}
 const secs=()=>Math.round((performance.now()-t0)/1e3);let time=0;
 function finish(ok){const o=out(),jour=cur=='jour';$('push').style.display=!ok&&o.length==1?'':'none';$('copy').style.display=ok&&jour?'':'none';$('copy').textContent='Copier mon score';$('again').style.display=ok?'':'none';
- if(ok){if(!jour&&!done.includes(cur))store('done',done=[...done,cur]);$('eh').textContent=tries==1?'Clac ! Du premier coup':'Clac ! Ça rentre';$('ep').textContent=items.length+' objets rangés en '+time+' s, '+tries+(tries>1?' essais.':' essai.');$('next').textContent=jour?'Voir les niveaux':cur<LV.length-1?'Niveau suivant':'Jouer le coffre du jour'}
+ if(ok){if(!jour&&!done.includes(cur))store('done',done=[...done,cur]);$('eh').textContent=tries==1?'Clac ! Du premier coup':'Clac ! Ça rentre';$('ep').textContent=items.length+' objets rangés en '+time+' s, '+tries+(tries>1?' essais.':' essai.');$('next').textContent=jour?'Voir les niveaux':'Niveau suivant'}
  else{const n=o[0].k.n;$('eh').textContent='Boum !';$('ep').textContent=o.length==1?'Presque : seul '.replace('seul ',/^(la |mamie)/.test(n)?'seule ':/^les /.test(n)?'seules ':'seul ')+n+(/^les /.test(n)?' dépassaient.':' dépassait.'):o.length+' objets dépassaient de la ligne jaune.';$('next').textContent='Réessayer'}
  $('end').classList.add('on')}
 function back(){for(const it of items)it.v=null;lid=0;fx=[];mode='play';$('slam').disabled=false;$('end').classList.remove('on')}
 $('slam').onclick=slam;
-$('next').onclick=()=>{if(mode=='boomed')return back();$('end').classList.remove('on');if(cur=='jour'){load(Math.min(done.length,LV.length-1));openLv()}else load(cur<LV.length-1?cur+1:'jour')};
+$('next').onclick=()=>{if(mode=='boomed')return back();$('end').classList.remove('on');if(cur=='jour'){load(nextLv());openLv()}else load(cur+1)};
 $('again').onclick=()=>{$('end').classList.remove('on');load(cur)};
 $('copy').onclick=async()=>{const s=`Ça rentre ! Coffre du ${now.getDate()}/${now.getMonth()+1} : ${time} s, ${tries} essai${tries>1?'s':''}. Tu fais mieux ?`;try{await navigator.clipboard.writeText(s);$('copy').textContent='Copié'}catch{$('ep').textContent=s}};
 $('push').onclick=()=>{$('end').classList.remove('on');$('ad').classList.add('on');const b=$('bar').firstChild,s=performance.now();const f=()=>{const p=(performance.now()-s)/2500;b.style.width=Math.min(100,p*100)+'%';if(p<1)return requestAnimationFrame(f);$('ad').classList.remove('on');const it=out()[0];back();it.at=null;it.flat=1;it.at=freeIn()[0];sfx('non');say('Et voilà, c\'est tout plat.',1.2);$('slam').disabled=true;setTimeout(()=>{slam()},900)};f()};
-function openLv(){$('lv').innerHTML=LV.map((_,i)=>`<button data-i="${i}" class="${done.includes(i)?'done':''}">${i+1}</button>`).join('');$('lvs').classList.add('on')}
+function openLv(){const n=Math.max(LV.length,nextLv()+1),a=Math.max(0,n-30);$('lv').innerHTML=Array.from({length:n-a},(_,j)=>a+j).map(i=>`<button data-i="${i}" class="${done.includes(i)?'done':''}">${i+1}</button>`).join('');$('lvs').classList.add('on')}
 $('menu').onclick=()=>{if(mode=='play')openLv()};$('close').onclick=()=>$('lvs').classList.remove('on');
 $('lv').onclick=e=>{const i=e.target.dataset.i;if(i){$('lvs').classList.remove('on');load(+i)}};
 $('daily').onclick=()=>{$('lvs').classList.remove('on');load('jour')};
@@ -210,7 +211,7 @@ let last=0;function frame(t){const dt=Math.min(.033,(t-last)/1e3||0);last=t;cloc
  if(mode=='boom'&&modeT<.9||mode=='win'&&modeT<.9){const s=Math.min(1,modeT*9);g.save();g.translate(W/2,gy-cell*.3);g.rotate(-.08);g.scale(s,s);g.font=`${Math.min(96,W*.23)}px "Lilita One",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=16;g.strokeStyle=INK;const tx=mode=='boom'?'BOUM !':'CLAC !';g.strokeText(tx,0,0);g.fillStyle='#ffd23f';g.fillText(tx,0,0);g.restore()}
  g.restore();requestAnimationFrame(frame)}
 addEventListener('resize',()=>layout());
-window.caRentre={get items(){return items},get mode(){return mode},get geo(){return{gx,gy,cell,H,W}},make,LV,load,T};
-load(Math.min(done.length,LV.length-1));requestAnimationFrame(frame);
+window.caRentre={get items(){return items},get mode(){return mode},get geo(){return{gx,gy,cell,H,W}},make,LV,load,T,gen};
+load(nextLv());requestAnimationFrame(frame);
 }
 </script></body></html>
