@@ -1,0 +1,20 @@
+Bone Siege - 3D models, animations and sounds
+
+All models, textures and animation clips in this folder are CC0 1.0 (public domain dedication).
+
+KayKit, by Kay Lousberg (https://kaylousberg.com), CC0 1.0:
+- kaykit-adventurers : KayKit Adventurers (ranger, mage, druid, engineer dwarf; rogue texture used by the crossbow)
+- kaykit-skeletons   : KayKit Skeletons (minion, mage, warrior, rogue, golem, necromancer)
+- kaykit-animations  : KayKit Character Animations (clip libraries)
+- kaykit-weapons     : weapons of the KayKit character packs (bows, staffs, crossbow, arrows, skeleton weapons)
+- kaykit-hexagon     : KayKit Medieval Hexagon Pack (grass, water and road tiles, castle, build pads, trees, hills,
+                       mountains, rocks, houses, windmill, ruins, tower)
+
+Files were taken from the package @nice2dev/assets-3d-games (code MIT, content CC0), which gathers
+CC0 packs by KayKit (Kay Lousberg) and Kenney (https://kenney.nl) and repacks them as binary glTF in metres.
+No Kenney model is used in this game; Kenney is credited as an author of that collection.
+
+Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game,
+then trimmed and converted to mono 64 kbit/s MP3 with ffmpeg.
+
+Code: three.js r160 (MIT), loaded from jsDelivr. Fonts: Baloo 2 and Titan One (SIL Open Font License), Google Fonts.
