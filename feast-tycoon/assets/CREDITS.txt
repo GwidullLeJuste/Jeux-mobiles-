@@ -1,0 +1,22 @@
+Feast Tycoon - 3D models, animations and sounds
+
+All models, textures and animation clips in this folder are CC0 1.0 (public domain dedication).
+
+KayKit, by Kay Lousberg (https://kaylousberg.com), CC0 1.0:
+- kaykit-adventurers : KayKit Adventurers (barbarian, rogue, hooded rogue, ranger, mage, druid, engineer, knight,
+                       and one alternate mage texture)
+- kaykit-animations  : KayKit Character Animations (clip libraries: general, simulation, tools)
+- kaykit-dungeon     : KayKit Dungeon Remastered (tables, chair, keg, barrels, coins, wooden floor, walls, torches,
+                       banner, plates)
+- kaykit-kitchen     : KayKit Restaurant Bits (food crates, stew pot)
+
+Kenney (https://kenney.nl), CC0 1.0:
+- kenney-food        : Kenney Food Kit (the 8 dishes, the 5 ingredients, the 15 dishes of the day, the mug)
+
+Files were taken from the package @nice2dev/assets-3d-games (code MIT, content CC0), which gathers
+CC0 packs by KayKit (Kay Lousberg) and Kenney and repacks them as binary glTF in metres.
+
+Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game,
+then trimmed and converted to mono 64 kbit/s MP3 with ffmpeg.
+
+Code: three.js r160 (MIT), loaded from jsDelivr. Fonts: Baloo 2 and Titan One (SIL Open Font License), Google Fonts.
