@@ -13,3 +13,4 @@ KayKit, by Kay Lousberg (https://kaylousberg.com), CC0 1.0:
 Files were taken from the package @nice2dev/assets-3d-games (code MIT, content CC0), which gathers
 CC0 packs by KayKit (Kay Lousberg) and Kenney (https://kenney.nl) and repacks them as binary glTF in metres.
 No Kenney model is used in this game; Kenney is credited as an author of that collection.
+Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game.
