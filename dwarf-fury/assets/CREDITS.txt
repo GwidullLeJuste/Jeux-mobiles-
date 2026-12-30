@@ -23,3 +23,5 @@ smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_pla
 wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
 
 Dwarf portrait (assets/heros/nain*.webp): rendered for this game with Blender. Body and eyes from MakeHuman (makehumancommunity.org, CC0 1.0), reshaped; leather texture brown_leather by Rob Tuytel, Poly Haven (CC0 1.0).
+
+forge/boulet.glb, forge/maillon.glb : modeles originaux du projet (Blender, voir sources/boulet.py).
