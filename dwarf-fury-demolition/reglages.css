@@ -5,7 +5,7 @@
 .sg{display:flex;background:#0b0a1240;border-radius:16px;padding:4px;box-shadow:inset 0 0 0 1px #ffffff1f}.sg button{flex:1 1 0;min-height:46px;padding:0 6px;border-radius:12px;font-size:19px;color:#ffffffc7}.sg button.sel{background:#ffffff2e;color:#fff;box-shadow:inset 0 1px 0 #ffffff66}
 #gn{min-height:52px;margin:4px 0 0}#go{flex:0 1 240px}
 #regl{padding:6px}#regl>div{gap:8px;padding:12px 20px}#regl h2{font-size:34px}#gn{min-height:44px;font-size:18px;line-height:1.2}.gw{gap:8px 18px}#go{padding:12px}
-.st{left:clamp(104px,16%,150px)}#s1{left:auto;bottom:calc(38px + var(--b));right:calc(clamp(196px,27%,250px) + var(--r));margin:0 -62px 0 0}
+.st{left:clamp(104px,16%,150px)}#s1{left:auto;bottom:calc(38px + var(--b));right:clamp(268px,35%,320px);margin:0 -62px 0 0}
 #g4{min-height:46px;padding:4px 12px;font-size:19px}
 .er>em{left:auto!important;right:0!important;text-align:right;white-space:nowrap}.el>em{right:auto!important;left:0!important;text-align:left;white-space:nowrap}
 .dspo #hud{display:block!important;visibility:hidden}.dspo #hud *{visibility:hidden!important}
@@ -17,5 +17,8 @@
 
 .st u{color:#fff;display:grid;place-items:center}.st u svg,#s1 u svg{display:block!important;position:static;width:32px;margin:0;animation:none;opacity:.8;filter:drop-shadow(0 1px 2px #0009)}#ds svg,#pw svg,#tk svg,#tr button svg{color:#fff;filter:drop-shadow(0 1px 2px #0009)}#ds svg{opacity:.95}#ds.no svg{opacity:.35}#pw svg{opacity:.9}#tk svg{opacity:.9}
 
-#jp{pointer-events:auto;position:absolute;left:calc(clamp(104px,16%,150px) + 47px);bottom:calc(149px + var(--b));width:62px;height:62px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;padding:0;box-shadow:inset 0 0 0 3px #ffffffa6}#jp svg{width:36px;display:block;color:#fff;opacity:.95;filter:drop-shadow(0 1px 2px #0009)}#jp em{position:absolute;top:-23px;left:-30px;right:-30px;font:700 18px/1 Gr,serif;text-shadow:0 2px 3px #000,0 0 6px #000}#jp:active{background:#ffffff59}#jp.ok em{display:none}.gh.g4{width:62px;height:62px;margin:-31px;font-size:14px}
+#jp{pointer-events:auto;position:absolute;right:calc(16px + var(--r));bottom:calc(16px + var(--b));width:74px;height:74px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;padding:0;box-shadow:inset 0 0 0 3px #ffffffa6}#jp svg{width:42px;display:block;color:#fff;opacity:.95;filter:drop-shadow(0 1px 2px #0009)}#jp em{position:absolute;top:-23px;left:-30px;right:-30px;font:700 18px/1 Gr,serif;text-shadow:0 2px 3px #000,0 0 6px #000}#jp:active{background:#ffffff59}#jp.ok em{display:none}.gh.g4{width:62px;height:62px;margin:-31px;font-size:14px}
 #bh::before{content:attr(data-n);position:absolute;left:0;right:0;top:-25px;text-align:center;font:700 19px/1 Gr,serif;color:#fff;text-shadow:0 2px 3px #000,0 0 6px #000}
+
+/* Sauter dans le coin, sous le pouce ; Esquive juste à côté */
+#ds{right:calc(106px + var(--r));bottom:calc(12px + var(--b));width:62px;height:62px}
