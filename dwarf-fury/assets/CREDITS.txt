@@ -15,7 +15,8 @@ CC0 packs by KayKit (Kay Lousberg) and Kenney (https://kenney.nl) and repacks th
 No Kenney model is used in this game; Kenney is credited as an author of that collection.
 Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game.
 
-Polices : DynaPuff et Mochiy Pop One (SIL Open Font License 1.1, voir assets/ui/fonts/).
+Polices : Grenze et Grenze Gotisch, Omnibus-Type (SIL Open Font License 1.1, voir assets/ui/fonts/).
+Menus (assets/ui/*.webp, *.jpg) : pièces calculées pour ce jeu à partir de photos de matières CC0 1.0 de Poly Haven (béton, chêne, noyer, cuir), prises dans le paquet npm fitout-assets 1.2.0.
 
 Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly Haven (https://polyhaven.com/license):
 smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
