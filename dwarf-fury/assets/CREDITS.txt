@@ -14,3 +14,5 @@ Files were taken from the package @nice2dev/assets-3d-games (code MIT, content C
 CC0 packs by KayKit (Kay Lousberg) and Kenney (https://kenney.nl) and repacks them as binary glTF in metres.
 No Kenney model is used in this game; Kenney is credited as an author of that collection.
 Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game.
+
+Polices : DynaPuff et Mochiy Pop One (SIL Open Font License 1.1, voir assets/ui/fonts/).

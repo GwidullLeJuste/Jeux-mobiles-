@@ -1,0 +1,29 @@
+/* Menus « forge » : pièces photo (fer, bronze, bois, parchemin) cuites par bake.py. Mêmes noms de classes que l'ancien kit. */
+@font-face{font-family:Forge;src:url(fonts/grenze-gotisch-latin-900-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
+@font-face{font-family:Forge;src:url(fonts/grenze-gotisch-latin-700-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Grenze;src:url(fonts/grenze-latin-600-normal.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Grenze;src:url(fonts/grenze-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--titre:Forge,"Baloo 2",serif;--texte:Grenze,"Baloo 2",serif;--clair:#f3e3c3;--doux:#c9b594;--bronze:#f0b95a;--encre:#1b1009;--lueur:#ff8a2b;--ok:#a9d15a;
+/* couleur du jeu : la lumière et la jauge changent, les matières restent */
+--jauge:linear-gradient(#ffc766,#d9781c 55%,#8a3d08)}
+[data-jeu=bone-siege]{--lueur:#ff4b3a}[data-jeu=feast-tycoon]{--lueur:#ffb03a}
+.m-ui{font-family:var(--texte)}
+/* 9 tranches : la pièce est dessinée en 2x, les coins ne se déforment pas */
+.m-btn{font:700 20px/1.05 var(--texte);color:var(--clair);text-shadow:0 2px 2px #000,0 0 6px #000a;background:none;min-height:52px;padding:2px 6px 4px;border:solid transparent;border-image:url(fer.webp) 40 44 fill/20px 22px stretch;filter:drop-shadow(0 4px 4px #000b);cursor:pointer;touch-action:manipulation;transition:filter .12s}
+.m-btn{border-width:8px 22px}
+.m-btn:active{transform:translateY(2px);filter:brightness(.82) drop-shadow(0 1px 1px #000)}
+.m-btn:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+.m-btn.jouer,.m-btn.go{color:#241305;text-shadow:0 1px 0 #ffe3a1b0;border-image-source:url(or.webp)}
+.m-btn.jouer{font:900 44px/1 var(--titre);min-height:78px;border-image-width:27px 30px;filter:drop-shadow(0 6px 6px #000c) drop-shadow(0 0 16px color-mix(in srgb,var(--lueur) 45%,transparent))}
+.m-btn.pub,.m-btn.adb{color:#ffe9cf;border-image-source:url(rouge.webp)}
+.m-btn.non,.m-btn:disabled{color:#9a8f82;border-image-source:url(eteint.webp)}
+.m-compteur{display:inline-block;font:700 22px/1.05 var(--titre);color:var(--bronze);text-shadow:0 2px 2px #000;border:solid transparent;border-width:7px 18px 9px;border-image:url(plaque.webp) 34 36 fill/17px 18px stretch;filter:drop-shadow(0 3px 3px #000a)}
+.m-panneau{color:var(--clair);background:url(pierre.jpg) 0 0/256px;border:solid transparent;border-width:20px;position:relative}
+.m-panneau:after{content:"";position:absolute;inset:-22px;pointer-events:none;border:solid transparent;border-width:52px;border-image:url(cadre.webp) 104 fill/52px round}
+.m-rangee{color:var(--clair);text-shadow:0 2px 2px #000,0 0 5px #000;background:none;border:solid transparent;border-width:10px;border-image:url(planche.webp) 50 fill/25px stretch;filter:drop-shadow(0 4px 4px #0009)}
+.m-niche{border:solid transparent;border-width:8px;border-image:url(niche.webp) 40 fill/20px stretch}
+.m-jauge{position:relative;height:22px;background:#0c0705}.m-jauge>i{position:absolute;left:4px;top:4px;bottom:4px;background:var(--jauge);box-shadow:inset 0 2px 1px #fff6,inset 0 -3px 3px #0007}
+.m-jauge:after{content:"";position:absolute;inset:-1px;pointer-events:none;border:solid transparent;border-width:9px;border-image:url(jauge.webp) 24 fill/12px stretch}
+.m-bulle{position:relative;color:#2c190b;font:600 20px/1.2 var(--texte);border:solid transparent;border-width:18px 22px;border-image:url(parchemin.webp) 60 fill/30px stretch;filter:drop-shadow(0 6px 6px #000b)}
+.m-bulle>.nom{position:absolute;left:2px;top:-34px;font:700 20px/1.05 var(--titre);color:#241305;text-shadow:0 1px 0 #ffe3a180;border:solid transparent;border-width:6px 16px 8px;border-image:url(laiton.webp) 26 28 fill/13px 14px stretch}
+.m-titre{margin:0;padding:.06em .1em .22em;font:900 clamp(62px,min(24vw,13vh),104px)/.78 var(--titre);text-align:center;color:var(--bronze);background:linear-gradient(#fff2c066,#0000 38%,#2a0d0070 92%),url(lettres.jpg) 50% 0/256px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 -1px 0 #ffe7b0c0) drop-shadow(0 2px 0 #6b3a10) drop-shadow(0 2px 0 #2a1405) drop-shadow(0 6px 6px #000) drop-shadow(0 0 22px color-mix(in srgb,var(--lueur) 40%,transparent))}
