@@ -1,5 +1,5 @@
 Tumblekeep : crédits
-Personnages, animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
+Héros, animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
 Boulet et maillon de chaîne : fabriqués pour le jeu.
 Physique : cannon-es 0.20.0 (pmndrs), licence MIT, https://github.com/pmndrs/cannon-es
 Moteur 3D : three.js r160, licence MIT.
@@ -9,3 +9,5 @@ Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly 
 smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
 wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
 
+Ennemis (assets/m/r-*.glb) : fabriqués pour le jeu sur le corps MakeHuman (CC0 1.0), avec le squelette d'animation KayKit (CC0).
+Os des squelettes : Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modified by open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0. Modifiés à nouveau pour ce jeu (formes simplifiées, matières, équipement).

@@ -70,9 +70,9 @@ export async function rendu({ren,scene,cam,G,cls,sun}){
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
    .replace('#include <normal_fragment_maps>','normal=bump(-vViewPosition,normal,gG);')
    .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n{vec3 a=dFdx(normal),b=dFdy(normal);material.roughness=min(1.,sqrt(material.roughness*material.roughness+min(.45,.9*(dot(a,a)+dot(b,b)))));}')
-   .replace('#include <opaque_fragment>',`{vec3 V=normalize(vViewPosition);float nv=max(dot(normal,V),0.);
-`+(kind==0?`if(uRK>0.){vec4 q=uRM*vec4(vW,1.);vec3 nw=inverseTransformDirection(normal,viewMatrix);vec2 uv=q.xy/q.w+nw.xz*.05;float fr=.14+.86*pow(1.-nv,4.);outgoingLight+=textureLod(uRef,uv,mix(3.4,.8,gWet)).rgb*uRK*mix(.05,1.,gWet)*(fr+.18);}`:kind==3?'outgoingLight+=uRim*pow(1.-nv,3.)*(.35+.65*max(inverseTransformDirection(normal,viewMatrix).y,0.));':'')+`
-if(gLeaf>0.){float b=pow(max(dot(-normal,uSunV),0.),1.2)*.55+pow(max(dot(-V,uSunV),0.),3.)*.5;outgoingLight+=diffuseColor.rgb*uSunC*b*gLeaf*.35;}}
+   .replace('#include <opaque_fragment>',`{vec3 V=normalize(vViewPosition);float nv=clamp(dot(normal,V),0.,1.);
+`+(kind==0?`if(uRK>0.){vec4 q=uRM*vec4(vW,1.);vec3 nw=inverseTransformDirection(normal,viewMatrix);vec2 uv=q.xy/q.w+nw.xz*.05;float fr=.14+.86*pow(1.-nv,4.);outgoingLight+=clamp(textureLod(uRef,uv,mix(3.4,.8,gWet)).rgb,0.,6.)*uRK*mix(.05,1.,gWet)*(fr+.18);}`:kind==3?'outgoingLight+=uRim*pow(1.-nv,3.)*(.35+.65*max(inverseTransformDirection(normal,viewMatrix).y,0.));':'')+`
+if(gLeaf>0.){float b=pow(max(dot(-normal,uSunV),0.),1.2)*.55+pow(max(dot(-V,uSunV),0.),3.)*.5;outgoingLight+=diffuseColor.rgb*uSunC*b*gLeaf*.35;}outgoingLight=clamp(outgoingLight,0.,20.);}
 #include <opaque_fragment>`)
    .replace('#include <fog_fragment>',`#include <fog_fragment>
 #ifdef USE_FOG
