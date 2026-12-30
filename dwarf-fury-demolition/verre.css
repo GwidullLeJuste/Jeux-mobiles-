@@ -34,3 +34,4 @@ body{color:var(--tx)}
 #shop>div{width:100%;height:326px;max-height:calc(100%/var(--k,1));overflow:hidden;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:0}#sh1{flex:none}
 #shop #sw{flex:1;min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}#shop #sd{overflow:hidden}#sg{min-height:0;grid-auto-rows:minmax(0,auto)}#wd{flex:0 1 auto;min-height:0;overflow-y:auto}#wn,#wi,#wz{flex:none}#wn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sg:not(.st5) button{min-height:0;height:111px}
 #sub{display:none}
+#ca{position:absolute;right:calc(14px + var(--r));top:calc(48px + var(--t));width:122px;height:85px;opacity:.92;zoom:var(--k)}
