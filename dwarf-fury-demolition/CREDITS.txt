@@ -13,3 +13,9 @@ Ennemis (assets/m/n-*.glb), posés sur le squelette d'animation KayKit (CC0) et 
 Gobelin et sorcier : Puglin et Imp, Bestiary - Dungeon Monsters Kit (version gratuite) par Quaternius, Quaternius Asset License 1.0, https://quaternius.com/license.html
 Squelette, golem, gobelin bricoleur : Skeleton Warrior, Stone Golem, Goblin Tinkerer par Grab3D (grab3d.com), CC0 1.0, faits avec l'aide d'une IA.
 Orc : Orc Cook, free-rigged-game-characters par Almighty (almighty.you), CC0 1.0, fait avec l'aide d'une IA.
+Yéti : par Grab3D (grab3d.com), CC0 1.0, fait avec l'aide d'une IA.
+Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/), modèles allégés et animés, remis à l'échelle :
+Ogre : "Mountain Orge" par SamThePie, https://sketchfab.com/3d-models/mountain-orge-f18e6fb4a07b445095b5fcb5bec7fa7a
+Élémentaire de feu : "Fire and Ice Elemental" par Matthias Degroote, textures de Bert Suffys, https://sketchfab.com/3d-models/fire-and-ice-elemental-63bb209abd70430dad8c2bab5caee9a3
+Zombie : "Zombie warrior" par Aleksandr (xa3apg), d'après tgalextg, https://sketchfab.com/3d-models/zombie-warrior-2457028ac0ca4214bd1f5dc3b9d11129
+Araignée : "Spider animated character" par TheGameAssets, https://sketchfab.com/3d-models/spider-animated-character-746f5c5173ce4f47ad0970b62ee4106e

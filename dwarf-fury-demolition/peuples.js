@@ -1,9 +1,12 @@
 // Gobelins, orcs et sorciers : qui ils sont et comment ils se battent
 //  gobelin (6) : petit et vif, vient en bande, saute de côté quand le boulet arrive, lance des bombes qui font aussi mal à ses alliés
 //  orc (7)     : colosse, ne recule presque pas, fend le sol en trois lignes, pousse un cri qui enrage ceux qui l'entourent
+//  ogre (9) : bondit et écrase le sol · élémentaire (10) : crache des flaques de feu, explose en mourant · zombie (11) : se relève une fois, plus vite, sauf si on l'achève à terre
+//  yéti (12) : fonce tout droit, gèle autour de lui · araignée (13) : vient en nombre, se ramasse puis saute
 //  sorcier (8) : garde ses distances, disparaît quand on s'approche, lance des orbes lents que le boulet peut briser
 import*as T from'three';
-export const INFO={6:{m:'e6',hp:17,sc:.9,mass:2.6,r:.42,v:3.5,c:['#6f8f3a','#4a3522','#86a552']},7:{m:'e7',w:'gaxe',ws:.72,hp:150,sc:1.12,mass:16,r:.72,v:1.75,c:['#8a9a5a','#6b4028','#a9b878']},8:{m:'e8',hp:62,sc:1,mass:4,r:.5,v:1.7,c:['#5a3a9a','#2a1f3c','#8a6bff']}};
+export const INFO={6:{m:'e6',hp:17,sc:.9,mass:2.6,r:.42,v:3.5,c:['#6f8f3a','#4a3522','#86a552']},7:{m:'e7',w:'gaxe',ws:.72,hp:150,sc:1.12,mass:16,r:.72,v:1.75,c:['#8a9a5a','#6b4028','#a9b878']},8:{m:'e8',hp:62,sc:1,mass:4,r:.5,v:1.7,c:['#5a3a9a','#2a1f3c','#8a6bff']},
+ 9:{m:'e9',own:1,h:2.75,hp:170,sc:1,mass:18,r:.75,v:1.5,c:['#b98a63','#7a4b32','#e0b98f']},10:{m:'e10',own:1,em:.55,h:1.95,hp:52,sc:1,mass:5,r:.5,v:2.2,c:['#ffb13d','#ff6a1f','#fff2a8']},11:{m:'e11',own:1,h:1.95,hp:52,sc:1,mass:5,r:.48,v:1.25,c:['#7f9a5a','#4d5a3a','#a33a2a']},12:{m:'e12',own:1,h:2.6,hp:160,sc:1,mass:16,r:.7,v:1.9,c:['#dfe9f2','#9fb6c8','#6f8aa0']},13:{m:'e13',own:1,h:.95,hp:15,sc:1,mass:2.4,r:.5,v:3.3,c:['#5a3b2c','#2c1c16','#8a5a3a']}};
 export function peuples(c){
  const{R,px,snd,ring,flash,burst,zoneAt,anim,hurt,glow,clamp,boom}=c;let orbs=[],bombs=[];const sph=new T.SphereGeometry(1,14,10),bomM=new T.MeshStandardMaterial({color:'#17171a',roughness:.45,metalness:.6}),discG=new T.CircleGeometry(1,32).rotateX(-Math.PI/2);
  const in_=(x,z)=>[clamp(x,-9.2,9.2),clamp(z,-12,4.3)];
@@ -15,6 +18,22 @@ export function peuples(c){
  function step(e,b,ux,uz,d,dt){if(e.k<6)return 0;const x=b.position.x,z=b.position.z,rg=e.rg>0?1.45:1,go=(vx,vz,k=8)=>{const q=1-Math.exp(-k*dt);b.velocity.x+=(vx-b.velocity.x)*q;b.velocity.z+=(vz-b.velocity.z)*q};e.rg=(e.rg||0)-dt;e.at2=(e.at2??R(1.2,3))-dt*rg;e.f=Math.atan2(ux,uz);const a=e.f;
   if(e.hop>0){e.hop-=dt;return 1}if(e.st>0){go(0,0);return 1}
   const sl=(e.cl>0?.5:1)*rg;
+  if(e.k>8){const mu=1.09**(c.room()-1),libre=!c.open(),marche=(v,ts=1)=>{go(ux*v,uz*v,6);anim(e.a,v>.1?'Walking_A':'Idle_A',{ts})},coup=(dg,T,o={})=>{e.t=o.re||1.5;e.stab=T;e.sd2=dg;anim(e.a,'Melee_1H_Attack_Chop',{once:1,re:1,f:1,lk:T+.3,ts:o.ts||1.3})};
+   if(e.stab>0){if((e.stab-=dt)<=0&&d<e.r+1.15)hurt(e.sd2*mu);go(0,0);return 1}
+   if(e.k==9){if(e.sj>0){e.sj-=dt;const k=1-e.sj/.75;e.jy=Math.sin(Math.min(1,k)*Math.PI)*2.6;b.velocity.x=e.jx;b.velocity.z=e.jz;if(e.sj<=0){e.jy=0;b.velocity.x=b.velocity.z=0;e.st=.7;snd('rock',.8,{x:px(x),p:.7});c.shake(.35)}return 1}
+    if(e.pr>0){go(0,0);if((e.pr-=dt)<=0){e.sj=.75;e.jx=(e.tx-x)/.75;e.jz=(e.tz-z)/.75;snd('whoosh',.6,{p:.6,x:px(x)})}return 1}
+    if(e.at2<0&&d>2.6&&d<9&&libre){const p=c.hero(),[X,Z]=in_(p.x+p.vx*.35,p.z+p.vz*.35);e.tx=X;e.tz=Z;e.pr=.4;zoneAt('disc',X,Z,2.35,{T:1.13,d:18,e,c:'#ffb25e'});anim(e.a,'Cri',{once:1,re:1,f:1,lk:1.1,ts:1.6});e.at2=R(3.4,5);return 1}
+    if(d<2.2&&e.t<0&&libre){coup(15,.45,{re:1.9});return 1}marche(d<1.6?0:e.v*sl);return 1}
+   if(e.k==10){if(Math.random()<dt*7)burst(x,.7,z,['#ffb13d','#ff6a1f'],1,1.2,.12);if(e.at2<0&&d<9.5&&libre&&c.zn()<9){const p=c.hero();for(let i=0;i<(c.room()>8?3:2);i++){const[X,Z]=in_(p.x+(i?R(-2.4,2.4):p.vx*.4),p.z+(i?R(-2.4,2.4):p.vz*.4));zoneAt('disc',X,Z,1.35,{T:1,dl:i*.22,d:11,st:2.2,c:'#ff6a1f',e})}anim(e.a,'Melee_1H_Attack_Chop',{once:1,re:1,f:1,lk:.7});snd('fire',.5,{x:px(x)});e.at2=R(2.8,4);e.st=.6;return 1}
+    const v=(d<4?-1:d<6.5?0:1)*e.v*sl,s=.6*(e.sd??=Math.random()<.5?-1:1)*e.v;go(ux*v+uz*s,uz*v-ux*s,5);anim(e.a,'Walking_A');return 1}
+   if(e.k==11){if(e.lie>0){go(0,0);if((e.lie-=dt)<=0){e.rl=2;e.v=2.9;e.hp=Math.max(e.hp,e.mh*.6);ring(x,z,1.5,'#9fd06a');snd('bones',.6,{x:px(x),p:.7});anim(e.a,'Cri',{once:1,re:1,f:1,lk:.5,ts:2});e.st=.5}return 1}if(d<1.3&&e.t<0&&libre){coup(10,.35);return 1}marche(d<1?0:e.v*sl,e.rl==2?1.9:1);return 1}
+   if(e.k==12){if(e.ru>0){e.ru-=dt;b.velocity.x=e.jx*13;b.velocity.z=e.jz*13;c.puff(x,z);if(e.ru<=0){e.st=.9;c.shake(.2)}return 1}if(e.pr>0){go(0,0);e.f=Math.atan2(e.jx,e.jz);if((e.pr-=dt)<=0){e.ru=.55;snd('whoosh',.8,{p:.6,x:px(x)});anim(e.a,'Running_A',{ts:2.2,f:1})}return 1}
+    if(e.at2<0&&d<8.5&&libre){if(d<2.8){zoneAt('disc',x,z,3,{T:.8,d:15,e,c:'#7fd8ff'});snd('ice',.6,{x:px(x),p:.7});e.st=1}else{e.jx=ux;e.jz=uz;e.pr=.8;zoneAt('lin',x,z,7.6,{a,w:1.7,T:.85,d:18,e,c:'#7fd8ff'});snd('golem',.5,{x:px(x),p:1.4})}anim(e.a,'Idle_A',{ts:.4,f:1});e.at2=R(3,4.4);return 1}
+    const v=d<1.7?0:e.v*sl;go(ux*v,uz*v,5);anim(e.a,v?'Walking_A':'Idle_A',{ts:v?1.2:.35});return 1}
+   if(e.sj>0){e.sj-=dt;e.jy=Math.sin((1-e.sj/.38)*Math.PI)*.9;b.velocity.x=e.jx*11;b.velocity.z=e.jz*11;if(d<.95&&!e.mo){e.mo=1;hurt(7*mu)}if(e.sj<=0){e.jy=0;e.st=.35}return 1}
+   if(e.pr>0){go(0,0,12);if((e.pr-=dt)<=0){e.sj=.38;e.mo=0;snd('whoosh',.3,{p:1.6,x:px(x)})}return 1}
+   if(e.at2<0&&d>1.4&&d<4.6&&libre){e.pr=.38;e.jx=ux;e.jz=uz;ring(x,z,.8,'#ff4a2a',.35);anim(e.a,'Melee_1H_Attack_Chop',{once:1,re:1,f:1,lk:.7,ts:1.2});e.at2=R(1.6,2.8);return 1}
+   const w=e.sd??=R(-1,1)>0?1:-1,k=d>2?.6*w+.4*Math.sin(c.clock()*2+x):0,v=d<1.2?0:e.v*sl;go((ux+uz*k)*v,(uz-ux*k)*v);anim(e.a,v?'Walking_A':'Idle_A',{ts:1.8});return 1}
   if(e.k==6){e.hc=(e.hc||0)-dt;if(e.hc<=0)for(const B of c.balls){if(!B.on)continue;const q=B.b.position,v=B.b.velocity,rx=x-q.x,rz=z-q.z,l=Math.hypot(rx,rz),s=Math.hypot(v.x,v.z);if(l<2.6&&s>8&&(rx*v.x+rz*v.z)/(l*s||1)>.55){e.hc=R(2.2,3.4);if(Math.random()<.55){const g=v.x*rz-v.z*rx>0?-1:1,nx=v.z/s*g,nz=-v.x/s*g;b.velocity.x=nx*7.5;b.velocity.z=nz*7.5;e.hop=.3;anim(e.a,'Jump_Full_Short',{once:1,re:1,f:1,lk:.3,ts:2.4});c.puff(x,z);return 1}}}
    if(e.at2<0&&d>3.4&&d<9.5&&!c.open()){bomb(e);anim(e.a,'Throw',{once:1,re:1,f:1,lk:.6,ts:1.5});e.at2=R(3.2,5.2);e.st=.45;return 1}
    if(d<1&&e.t<0){e.t=1.5;anim(e.a,'Melee_1H_Attack_Chop',{once:1,re:1,f:1,lk:.35,ts:2});e.stab=.2}
