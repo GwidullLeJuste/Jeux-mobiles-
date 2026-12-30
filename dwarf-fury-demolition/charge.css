@@ -1,16 +1,15 @@
-#ld{position:fixed;inset:0;z-index:9;overflow:hidden;background:#2a1530 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAALABgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBllpseZEWVMMoLZXqOcVo+XYrBGH2o0nygNxzVR0UBsDGevNRuTImX+Yr0J5xXNOo3qzv5H0IprBbrgY/dMVwy7Rz6etFSQIseCmVPXg0UliJpWTBUn1P/2Q==) center/cover;transition:opacity .4s;touch-action:none}
+#ld{position:fixed;inset:0;z-index:9;overflow:hidden;background:#0b0e12 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAAAAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAALABgDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAQGBf/EACMQAQABAwIGAwAAAAAAAAAAAAECAAMRBAUSEyExQVEiMoH/xAAXAQADAQAAAAAAAAAAAAAAAAABAgME/8QAGxEAAgMAAwAAAAAAAAAAAAAAAAECAxEEITH/2gAMAwEAAhEDEQA/AInS7a3GcIwZKZ6gYPfWmLezQLcRyykCPitXTBCfxPucLnrkprlQdz0+kYjYuWZSnDwse1SnZ2aYVYiX1e3TCEmCRlkOGOe3uiqfVWoRUB/VaKMbdQr47T9P/9k=) center/cover;transition:opacity .4s;touch-action:none}
 #ld.fin{opacity:0;pointer-events:none}
-#li{position:absolute;inset:-2%;background:url(assets/ui/affiche.webp) center 62%/cover;animation:lz 14s ease-out both}
+#li{position:absolute;inset:-2%;background:url(assets/ui/affiche.webp) center 70%/cover;animation:lz 14s ease-out both}
 @keyframes lz{from{transform:scale(1.07)}to{transform:scale(1)}}
-#ld::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#1a0b2000,#1a0b20d9 78%)}
-#lg{position:absolute;left:50%;top:calc(1.5% + var(--t));height:31%;transform:translateX(-50%);animation:lg .7s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes lg{from{transform:translate(-50%,-40%) scale(.7);opacity:0}}
-#lf{position:absolute;z-index:1;left:50%;bottom:calc(16px + var(--b));width:min(78%,620px);transform:translateX(-50%);text-align:center}
-#lt{min-height:26px;margin-bottom:9px;font:700 21px/1.2 Gr,serif;color:#fff;text-shadow:0 2px 0 #23103a,0 0 8px #23103a,0 0 3px #23103a;transition:opacity .2s;text-wrap:balance}
-#lw{position:relative;height:30px;border-radius:15px;background:#23103a;box-shadow:0 0 0 3px #23103a,0 0 0 5px #ffd98d,0 7px 16px #000a;padding:0;overflow:hidden}
-#lb{position:absolute;inset:3px;border-radius:12px;background:linear-gradient(#fff3a6 0 14%,#ffd23e 15% 48%,#ffa91f 52%,#f26a10);transform:translateX(-100%);transition:transform .45s ease-out}
-#lb::after{content:'';position:absolute;inset:0;border-radius:12px;background:linear-gradient(100deg,#fff0 40%,#fff9 50%,#fff0 60%) 0/220% 100%;animation:ls 1.5s linear infinite}
-@keyframes ls{from{background-position:160% 0}to{background-position:-60% 0}}
-#lp{position:absolute;inset:0;font:700 19px/29px Gr,serif;color:#fff;text-shadow:0 1px 0 #23103a,1px 0 0 #23103a,-1px 0 0 #23103a,0 -1px 0 #23103a,0 2px 3px #23103a;font-variant-numeric:tabular-nums}
+#ld::after{content:'';position:absolute;left:0;right:0;bottom:0;height:27%;background:linear-gradient(#07090c00,#07090cd9 88%)}
+#lg{position:absolute;left:50%;top:calc(4% + var(--t));height:23%;transform:translateX(-50%);animation:lg 1.4s ease-out both}
+@keyframes lg{from{opacity:0;filter:brightness(3)}}
+#lf{position:absolute;z-index:1;left:calc(26px + var(--l));right:calc(26px + var(--r));bottom:calc(18px + var(--b));display:grid;grid-template-columns:1fr auto;gap:0 18px;align-items:end}
+#lt{font:600 19px/1.2 Gr,serif;color:#d5d8d6;text-shadow:0 1px 4px #000;transition:opacity .2s;margin-bottom:9px}
+#lw{grid-row:2;grid-column:1/3;height:5px;background:#ffffff24;position:relative}
+/* une braise avance sur un fil de fer */
+#lb{position:absolute;inset:0;overflow:visible;background:linear-gradient(90deg,#7a2c0c,#ff8a3a 92%,#ffe2b0);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s ease-out;box-shadow:0 0 14px #ff6a22b0}
+#lp{grid-row:1;grid-column:2;font:700 19px/1.2 Gr,serif;color:#ffb27a;margin-bottom:9px;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
 #ld.ko #lb{background:#d3261a;transform:none}#ld.ko{cursor:pointer}
-@media (prefers-reduced-motion:reduce){#li,#lg,#lb::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#li,#lg{animation:none}}

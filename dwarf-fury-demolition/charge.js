@@ -9,7 +9,7 @@ pt:['Ganha balanço: quanto mais rápida a bola, mais dói.','O chão ficou verm
 const size=()=>{const a=innerWidth,b=innerHeight,r=b>a,y=document.body.style,h=document.documentElement;y.width=(r?b:a)+'px';y.height=(r?a:b)+'px';y.transform=r?`translateX(${a}px) rotate(90deg)`:'';h.classList.toggle('rot',r);h.style.setProperty('--k',Math.min(1,(r?a:b)/375))};size();addEventListener('resize',size);
 const ld=$('ld'),bar=$('lb'),pc=$('lp'),tip=$('lt');let i=Math.random()*T.length|0,v=0,seen=0;const show=()=>{tip.textContent=T[i++%T.length]};show();
 const tk=setInterval(()=>{tip.style.opacity=0;setTimeout(()=>{show();tip.style.opacity=1},220)},3600);
-const draw=()=>{bar.style.transform=`translateX(${v*100-100}%)`;ld.setAttribute('aria-valuenow',v*100|0)};
+const draw=()=>{bar.style.transform=`scaleX(${v})`;ld.setAttribute('aria-valuenow',v*100|0)};
 // le moteur 3D arrive sans donner sa taille : la barre avance doucement jusqu'à 12 % en l'attendant
 const cr=setInterval(()=>{if(v<.12){v+=(.125-v)*.08;draw()}},120),nb=setInterval(()=>{seen+=Math.ceil(Math.max(0,v*100-seen)*.35);pc.textContent=Math.min(100,seen)+' %'},60);draw();
 const stop=()=>{clearInterval(tk);clearInterval(cr);clearInterval(nb);removeEventListener('resize',size)};
