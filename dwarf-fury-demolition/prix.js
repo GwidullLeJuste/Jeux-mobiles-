@@ -5,6 +5,6 @@ export const NIVEAU=n=>Math.round(120*1.45**n),BONUS=.12;
 // améliorations permanentes de la forge
 export const FORGE=n=>Math.round(30*1.32**n);
 // héros : très chers en pièces, ou en argent réel (simulé dans cette version, rien n'est payé)
-export const HEROS=[0,10000,16000,25000,40000,60000],EUROS=[0,2.99,3.99,4.99,5.99,7.99];
+export const HEROS=[0,10000,16000,25000,40000,60000,75000,90000],EUROS=[0,2.99,3.99,4.99,5.99,7.99,8.99,9.99];
 // cosmétiques : tenues, traînées, finitions d'arme (le premier de chaque ligne est gratuit)
 export const STYLE=[[0,3000,5000,8000],[0,800,1500,2500,6000],[0,4000,7000,10000]];

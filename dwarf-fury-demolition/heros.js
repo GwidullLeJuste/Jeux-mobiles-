@@ -1,18 +1,20 @@
 // Les héros : un atout permanent et un pouvoir qui se charge en frappant.
-// 0 Brok (nain), 1 Grom (barbare), 2 Zara (mage), 3 Nyx (voleuse), 4 Fern (druide), 5 Alden (chevalier)
+// 0 Brok (nain), 1 Grom (barbare), 2 Zara (mage), 3 Kaze (samouraï), 4 Fern (druidesse), 5 Alden (roi), 6 Vela (garde dorée), 7 Ulf (viking)
 import * as T from 'three';
-export const HK=['hero','h1','h2','h3','h4','h5'],TXN=['engineer','barbarian','mage','rogue','druid','knight'];
+export const HK=['hero','h1','h2','h3','h4','h5','h6','h7'];
 // atouts : vie, dégâts, vitesse, dégâts reçus, charge du pouvoir, nombre d'esquives, vie rendue par seconde
-export const AT=[{},{hp:1.2,dm:1.25,sp:.95},{hp:.85,ch:1.5},{sp:1.18,da:3},{re:.9},{ar:.72,sp:.96}];
-const COL=['#ffc55e','#ff4a2a','#8fd0ff','#c07bff','#7fe07a','#ffe9a0'],DUR=[3,6.5,1.9,1.1,.9,5],NEED=22,{sin,cos,hypot,min,max,random,PI}=Math;
+export const AT=[{},{hp:1.2,dm:1.25,sp:.95},{hp:.85,ch:1.5},{sp:1.18,da:3},{re:.9},{ar:.72,sp:.96},{ar:.88,ch:1.3},{dm:1.12,sp:1.1}];
+const COL=['#ffc55e','#ff4a2a','#8fd0ff','#c07bff','#7fe07a','#ffe9a0','#ffc94a','#9fd8ff'],DUR=[3,6.5,1.9,1.1,.9,5,.9,7],NEED=22,{sin,cos,hypot,min,max,random,PI}=Math;
 export const PIC=[
  '<path d="M9 11h30M13 19h24M17 27h17M21 35h9M25 42h3"/>',
  '<path d="M24 5c3 9 13 13 13 24a13 13 0 0 1-26 0c0-6 4-9 5-14 3 3 4 5 5 8 2-5 3-11 3-18z"/>',
  '<path d="M28 4L12 27h11l-4 17 17-25H25z"/>',
  '<path d="M42 6L20 28M15 23l10 10M18 30L8 40M36 30l6 6M6 12l6 6"/>',
  '<path d="M24 44V22M24 30C12 30 8 22 8 12c10 0 16 6 16 16M24 24c0-9 6-15 16-15 0 10-6 16-16 16"/>',
- '<path d="M24 4l16 6v12c0 11-7 17-16 22C15 39 8 33 8 22V10zM24 14v18M16 22h16"/>'];
-export function heros(c){const{scene,snd,burst,flash,ring,zone,hit,bolt,chill,G,SU}=c;let id=0,ch=0,on=0,n=0,t2=0,tg=[],veg=[];const A=()=>AT[id];
+ '<path d="M24 4l16 6v12c0 11-7 17-16 22C15 39 8 33 8 22V10zM24 14v18M16 22h16"/>',
+ '<path d="M12 44V18l4-7 4 7v26M28 44V14l4-9 4 9v30M6 44h36"/>',
+ '<path d="M14 42L32 12M26 6c8-2 14 2 16 9-5 0-9 2-12 5-1-5-3-9-4-14zM8 14a20 20 0 0 1 8-8M40 34a20 20 0 0 1-8 8"/>'];
+export function heros(c){const{scene,snd,burst,flash,ring,zone,hit,bolt,chill,G,SU}=c;let id=0,ch=0,on=0,n=0,t2=0,dir=0,ox=0,oz=0,tg=[],veg=[],lam=[],hac=[];const tch=new Map(),OR=new T.MeshStandardMaterial({color:'#ffcf5a',emissive:'#a86a08',metalness:.7,roughness:.3}),GL=new T.MeshStandardMaterial({color:'#bfe8ff',emissive:'#2f86c8',transparent:true,opacity:.8,roughness:.25});const A=()=>AT[id];
  // tornade : une surface évasée qui tourne, avec des bandes claires
  const cv=document.createElement('canvas');cv.width=128;cv.height=64;const x=cv.getContext('2d');for(let i=0;i<9;i++){x.fillStyle=`rgba(255,240,205,${.25+random()*.6})`;x.fillRect(random()*128,i*7+random()*3,40+random()*60,2+random()*3)}const tx=new T.CanvasTexture(cv);tx.wrapS=T.RepeatWrapping;tx.repeat.set(2,1);
  const lathe=[];for(let i=0;i<=10;i++){const k=i/10;lathe.push(new T.Vector2(.55+1.9*k**1.5,k*2.7))}const tor=new T.Mesh(new T.LatheGeometry(lathe,28),new T.MeshBasicMaterial({map:tx,color:'#ffe3b0',transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));
@@ -26,11 +28,15 @@ export function heros(c){const{scene,snd,burst,flash,ring,zone,hit,bolt,chill,G,
  // Nyx saute d'un ennemi à l'autre, intouchable
  {go(p){tg=near(p,10).sort((a,b)=>hypot(a.a.g.position.x-p.x,a.a.g.position.z-p.z)-hypot(b.a.g.position.x-p.x,b.a.g.position.z-p.z)).slice(0,8);t2=0;n=0;snd('magic',.5,{p:.7})},tick(dt,p){if((t2-=dt)>0)return;t2=.13;let e=tg[n++];if(!e&&tg.length&&n<9)e=c.boss;if(!e||e.dead){if(n>8||!tg.length)on=min(on,.01);return}const q=e.a.g.position,a=new T.Vector3(p.x,1,p.z),dx=q.x-p.x,dz=q.z-p.z,l=hypot(dx,dz)||1;c.ghost(1);if(!e.up){p.x=max(-9.2,min(9.2,q.x+dx/l*.9));p.z=max(-12.4,min(4.6,q.z+dz/l*.9))}bolt(a,new T.Vector3(q.x,q.y+1,q.z),'#c07bff');flash(q.x,q.y+1,q.z,1,'#c07bff');hit(e,c.dmg()*2.6,dx/l*6,5,dz/l*6);snd('whoosh',.6,{p:1.6,gap:0});snd('hitb',.5,{gap:0});c.stop(.03)}},
  {go(p){snd('rise',.8);snd('magic',.7);c.heal(c.mhp*.35);ring(p.x,p.z,6,'#7fe07a',.7);for(const e of near(p,6)){const q=e.a.g.position;hit(e,c.dmg()*1.6,0,3,0);if(e.dead)continue;chill(e,3);if(!e.up)e.st=max(e.st||0,e.k==3?1.2:3);const g=G.bush.scene.clone();g.position.set(q.x,0,q.z);g.rotation.y=random()*6;g.scale.setScalar(.01);if(!e.up){scene.add(g);veg.push({g,t:3})}}for(let i=0;i<14;i++){const a=i/14*6.28;burst(p.x+sin(a)*3.4,.2,p.z+cos(a)*3.4,['#7fe07a','#3f9a48','#c9f29a'],2,4,.17)}},tick(){}},
- {go(p){zone(p.x,.8,p.z,2.6,c.dmg(),10,'#ffe9a0');snd('anvil',.7)},tick(dt,p){if((t2-=dt)>0)return;const l=near(p,1.5);if(!l.length)return;t2=.4;for(const e of l){const q=e.a.g.position,d=hypot(q.x-p.x,q.z-p.z)||1;hit(e,c.dmg()*.9,(q.x-p.x)/d*12,5,(q.z-p.z)/d*12)}snd('clang',.6,{p:1.2});c.shake(.15)}}];
- return{get id(){return id},get on(){return on},get ch(){return ch},set ch(v){ch=v},get hp(){return A().hp||1},get dm(){return(A().dm||1)*(id==1&&on>0?2:1)},get sp(){return(A().sp||1)*(on>0?[1.15,1.35,1,1,1,1.1][id]:1)},get ar(){return A().ar||1},get da(){return A().da||2},get safe(){return on>0&&(id==5||id==3||id==0&&on>2.6)},get col(){return COL[id]},
-  set(i){id=i;ch=on=0;for(const m of[tor,bub,au])m.visible=false},
-  clear(){on=0;for(const v of veg)scene.remove(v.g);veg=[]},
+ {go(p){zone(p.x,.8,p.z,2.6,c.dmg(),10,'#ffe9a0');snd('anvil',.7)},tick(dt,p){if((t2-=dt)>0)return;const l=near(p,1.5);if(!l.length)return;t2=.4;for(const e of l){const q=e.a.g.position,d=hypot(q.x-p.x,q.z-p.z)||1;hit(e,c.dmg()*.9,(q.x-p.x)/d*12,5,(q.z-p.z)/d*12)}snd('clang',.6,{p:1.2});c.shake(.15)}},
+ // Vela : trois vagues de lames dorées sortent du sol devant elle
+ {go(p){n=0;t2=0;dir=c.ang;let l=8;for(const e of near(p,8)){const q=e.a.g.position,d=hypot(q.x-p.x,q.z-p.z);if(d<l){l=d;dir=Math.atan2(q.x-p.x,q.z-p.z)}}ox=p.x;oz=p.z;snd('magic',.6,{p:1.3})},tick(dt){if((t2-=dt)>0||n>4)return;t2=.13;const d=1.7+n*1.9,w=n>2?2:1;n++;for(let i=-w;i<=w;i++){const X=ox+sin(dir)*d+cos(dir)*i*1.25,Z=oz+cos(dir)*d-sin(dir)*i*1.25;if(Math.abs(X)>10||Z<-13.4||Z>5)continue;const g=G.swC.scene.clone();g.traverse(m=>{if(m.isMesh)m.material=OR});g.position.set(X,-2.4,Z);g.rotation.set(random()*.3-.15,random()*6,random()*.3-.15);g.scale.setScalar(1.9);scene.add(g);lam.push({g,t:0});burst(X,.2,Z,['#ffd45e','#8b7a55'],4,5,.16);zone(X,.8,Z,1.15,c.dmg()*1.5,9,'#ffd45e')}snd('rock',.6,{gap:0});snd('clang',.35,{p:.8+n*.08,gap:0});c.shake(.2)}},
+ // Ulf : trois haches fantômes tournent autour de lui
+ {go(p){snd('rise',.6);snd('whoosh',.8,{p:.7});if(!hac.length)for(let i=0;i<3;i++){const g=new T.Group(),o=G.gaxe.scene.clone();o.traverse(m=>{if(m.isMesh)m.material=GL});o.scale.setScalar(1.5);o.rotation.z=-PI/2;g.add(o);g.visible=false;scene.add(g);hac.push(g)}t2=0;tch.clear()},tick(dt,p){t2+=dt;const r=2.1+.5*sin(t2*2.2);hac.forEach((g,i)=>{const a=t2*5.2+i*2.094,X=p.x+sin(a)*r,Z=p.z+cos(a)*r;g.position.set(X,.95,Z);g.rotation.y=a;if(random()<dt*20)burst(X,.95,Z,['#9fd8ff','#ffffff'],1,1.5,.09);for(const e of c.en){if(e.dead||(tch.get(e)||0)>t2)continue;const q=e.a.g.position,dx=q.x-X,dz=q.z-Z;if(hypot(dx,dz)<.8+e.r){tch.set(e,t2+.35);const l=hypot(q.x-p.x,q.z-p.z)||1;hit(e,c.dmg()*1.05,(q.x-p.x)/l*7,4,(q.z-p.z)/l*7);snd('hitb',.45,{gap:.05,p:1.2})}}for(const o of c.bl)if(!o.dead&&hypot(o.b.position.x-X,o.b.position.z-Z)<.9&&o.b.position.y<2)c.brk(o)})}}];
+ return{get id(){return id},get on(){return on},get ch(){return ch},set ch(v){ch=v},get hp(){return A().hp||1},get dm(){return(A().dm||1)*(id==1&&on>0?2:1)},get sp(){return(A().sp||1)*(on>0?[1.15,1.35,1,1,1,1.1,1,1.1][id]:1)},get ar(){return A().ar||1},get da(){return A().da||2},get safe(){return on>0&&(id==5||id==3||id==0&&on>2.6)},get col(){return COL[id]},
+  set(i){id=i;ch=on=0;for(const m of[tor,bub,au,...hac])m.visible=false},
+  clear(){on=0;for(const v of[...veg,...lam])scene.remove(v.g);veg=[];lam=[];for(const g of hac)g.visible=false},
   gain(v){if(on<=0&&ch<1){ch=min(1,ch+v*(A().ch||1)/NEED);if(ch>=1){snd('magic',.6,{p:1.25});return 1}}},
   fire(p){if(ch<1||on>0)return 0;ch=0;on=DUR[id];t2=0;flash(p.x,1,p.z,2,COL[id]);ring(p.x,p.z,3,COL[id],.5);F[id].go?.(p);return 1},
-  tick(dt,p){if(A().re)c.heal(A().re*dt);if(on>0){on-=dt;F[id].tick(dt,p);if(on<=0)c.end()}for(let i=veg.length;i--;){const v=veg[i];v.t-=dt;v.g.scale.setScalar(max(.01,min(1,(3-v.t)*6,v.t*4)));if(v.t<=0){scene.remove(v.g);veg.splice(i,1)}}},
-  draw(p){const k=min(1,on*4,(DUR[id]-on)*6+.2);tor.visible=on>0&&id==0;tor.position.set(p.x,0,p.z);tor.rotation.y=c.clock*9;tor.scale.setScalar(max(.01,k));bub.visible=on>0&&id==5;bub.position.set(p.x,1,p.z);bub.rotation.y=c.clock;bub.scale.setScalar(max(.01,k));au.visible=on>0;au.material.color.set(COL[id]);au.position.set(p.x,.12,p.z);au.scale.setScalar(1+.12*sin(c.clock*10))}}}
+  tick(dt,p){if(A().re)c.heal(A().re*dt);if(on>0){on-=dt;F[id].tick(dt,p);if(on<=0)c.end()}for(let i=lam.length;i--;){const v=lam[i];v.t+=dt;v.g.position.y=v.t<.1?-2.4+v.t*24:v.t<.7?0:-(v.t-.7)*8;if(v.t>1.05){scene.remove(v.g);lam.splice(i,1)}}for(let i=veg.length;i--;){const v=veg[i];v.t-=dt;v.g.scale.setScalar(max(.01,min(1,(3-v.t)*6,v.t*4)));if(v.t<=0){scene.remove(v.g);veg.splice(i,1)}}},
+  draw(p){const k=min(1,on*4,(DUR[id]-on)*6+.2);tor.visible=on>0&&id==0;tor.position.set(p.x,0,p.z);tor.rotation.y=c.clock*9;tor.scale.setScalar(max(.01,k));bub.visible=on>0&&id==5;bub.position.set(p.x,1,p.z);bub.rotation.y=c.clock;bub.scale.setScalar(max(.01,k));au.visible=on>0;for(const g of hac){g.visible=on>0&&id==7;g.scale.setScalar(max(.01,k))}au.material.color.set(COL[id]);au.position.set(p.x,.12,p.z);au.scale.setScalar(1+.12*sin(c.clock*10))}}}

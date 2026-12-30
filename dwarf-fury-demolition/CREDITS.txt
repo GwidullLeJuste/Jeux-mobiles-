@@ -1,5 +1,5 @@
 Tumblekeep : crédits
-Héros, animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
+Animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
 Boulet et maillon de chaîne : fabriqués pour le jeu.
 Physique : cannon-es 0.20.0 (pmndrs), licence MIT, https://github.com/pmndrs/cannon-es
 Moteur 3D : three.js r160, licence MIT.
@@ -19,3 +19,12 @@ Ogre : "Mountain Orge" par SamThePie, https://sketchfab.com/3d-models/mountain-o
 Élémentaire de feu : "Fire and Ice Elemental" par Matthias Degroote, textures de Bert Suffys, https://sketchfab.com/3d-models/fire-and-ice-elemental-63bb209abd70430dad8c2bab5caee9a3
 Zombie : "Zombie warrior" par Aleksandr (xa3apg), d'après tgalextg, https://sketchfab.com/3d-models/zombie-warrior-2457028ac0ca4214bd1f5dc3b9d11129
 Araignée : "Spider animated character" par TheGameAssets, https://sketchfab.com/3d-models/spider-animated-character-746f5c5173ce4f47ad0970b62ee4106e
+
+Héros (assets/m/h-*.glb), posés sur le squelette d'animation KayKit, allégés, armes retirées. Druidesse : Grab3D (grab3d.com), CC0 1.0. Les autres sous Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/) :
+Nain : "Dwarf Warrior" par Northcliffe, https://sketchfab.com/3d-models/dwarf-warrior-b9fcc240bc0642649d39a8ca845b56aa
+Barbare : "hero warrior (downloadable)" par Diox..Andrey, https://sketchfab.com/3d-models/hero-warrior-downloadable-828017e697e64547b552aa868f045714
+Mage : "PBR Shadowkin Mage (Rigged)" par Ferocious Industries, https://sketchfab.com/3d-models/7aab96637055455297d158584b1602cd
+Samouraï : "Shadowflame Samurai" par dark_igorek, https://sketchfab.com/3d-models/03def921ed814b3a9de5c5962b86a45c
+Roi : "Armored King" par Calviking073, https://sketchfab.com/3d-models/e3978fb660cf47278485d44eeba488ef
+Garde dorée : "Armored Guard Knight Rig" par DM-913, https://sketchfab.com/3d-models/b7bba7eddb13470b88eb8b24531cb6b3
+Viking : "Viking - rigged for animation" par Andy Woodhead, https://sketchfab.com/3d-models/79321179bafb4d558f0cd6a4a014ba9a
