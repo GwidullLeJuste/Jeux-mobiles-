@@ -5,3 +5,12 @@
 .sg{display:flex;background:#0b0a1240;border-radius:16px;padding:4px;box-shadow:inset 0 0 0 1px #ffffff1f}.sg button{flex:1 1 0;min-height:46px;padding:0 6px;border-radius:12px;font-size:19px;color:#ffffffc7}.sg button.sel{background:#ffffff2e;color:#fff;box-shadow:inset 0 1px 0 #ffffff66}
 #gn{min-height:52px;margin:4px 0 0}#go{flex:0 1 240px}
 #regl{padding:6px}#regl>div{gap:8px;padding:12px 20px}#regl h2{font-size:34px}#gn{min-height:44px;font-size:18px;line-height:1.2}.gw{gap:8px 18px}#go{padding:12px}
+.st{left:clamp(104px,16%,150px)}#s1{left:auto;right:clamp(104px,16%,150px);margin:0 -62px 0 0}
+#g4{min-height:46px;padding:4px 12px;font-size:19px}
+.er>em{left:auto!important;right:0!important;text-align:right;white-space:nowrap}.el>em{right:auto!important;left:0!important;text-align:left;white-space:nowrap}
+.dspo #hud{display:block!important;visibility:hidden}.dspo #hud *{visibility:hidden!important}
+#dsp{background:#120d14c9;touch-action:none}#dp{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%) scale(var(--k,1));transform-origin:50% 0;width:min(430px,56%);display:flex;flex-direction:column;gap:9px;text-align:center;font-weight:700}#dh{font-size:21px}
+.dg{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;text-align:left;font-size:18px}.dg .sg button{min-height:42px;font-size:17px}.dg2{display:flex;gap:10px}.dg2 .b{flex:1;padding:11px}
+.gh{position:absolute;width:124px;height:124px;margin:-62px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;box-shadow:inset 0 0 0 2px #ffffff8c;font-size:19px;text-shadow:0 2px 3px #000;touch-action:none;cursor:grab}.gh.g2{width:72px;height:72px;margin:-36px;font-size:15px}.gh.g3{width:78px;height:78px;margin:-39px;font-size:16px}.gh.sel{background:#ffb03c66;box-shadow:inset 0 0 0 3px #ffc55e}
+#regl>div{gap:5px;padding:8px 20px 10px;max-width:660px}#regl h2{font-size:29px}.gw{gap:6px 18px}.gw .sg button{min-height:40px}#g4{min-height:44px}#gn{min-height:0;font-size:16px;margin:2px 0}#go{padding:9px}
+#dsp{background:#120d14f0}
