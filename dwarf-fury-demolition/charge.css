@@ -3,7 +3,7 @@
 #li{position:absolute;inset:-2%;background:url(assets/ui/affiche.webp) center 70%/cover;animation:lz 14s ease-out both}
 @keyframes lz{from{transform:scale(1.07)}to{transform:scale(1)}}
 #ld::after{content:'';position:absolute;left:0;right:0;bottom:0;height:27%;background:linear-gradient(#07090c00,#07090cd9 88%)}
-#lg{position:absolute;left:50%;top:calc(4% + var(--t));height:23%;transform:translateX(-50%);animation:lg 1.4s ease-out both}
+#lg{position:absolute;left:50%;top:calc(3% + var(--t));height:31%;transform:translateX(-50%);animation:lg 1.4s ease-out both}
 @keyframes lg{from{opacity:0;filter:brightness(3)}}
 #lf{position:absolute;z-index:1;left:calc(26px + var(--l));right:calc(26px + var(--r));bottom:calc(18px + var(--b));display:grid;grid-template-columns:1fr auto;gap:0 18px;align-items:end}
 #lt{font:600 19px/1.2 Gr,serif;color:#d5d8d6;text-shadow:0 1px 4px #000;transition:opacity .2s;margin-bottom:9px}
