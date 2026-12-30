@@ -1,0 +1,7 @@
+Dwarf Fury Demolition : crédits
+Personnages, animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
+Boulet et maillon de chaîne : fabriqués pour le jeu.
+Physique : cannon-es 0.20.0 (pmndrs), licence MIT, https://github.com/pmndrs/cannon-es
+Moteur 3D : three.js r160, licence MIT.
+Polices : Grenze et Grenze Gotisch, SIL Open Font License 1.1.
+Sons : fabriqués avec earshot (github.com/Leonxlnx/earshot).

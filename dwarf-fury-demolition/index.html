@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Dwarf Fury Demolition</title>
+<meta name="claude:search" content="Dwarf Fury Demolition : jeu 3D pour téléphone. Un nain fait écrouler des forteresses de squelettes avec un boulet au bout d’une chaîne, salle après salle, et choisit une amélioration après chaque salle. Deux joysticks, golem toutes les cinq salles, six langues.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:GG;font-weight:900;src:url(assets/f/grenze-gotisch-latin-900-normal.woff2)}
+@font-face{font-family:Gr;font-weight:700;src:url(assets/f/grenze-latin-700-normal.woff2)}
+@font-face{font-family:Gr;font-weight:600;src:url(assets/f/grenze-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:#1a110d;color:#ffeccb;font:600 19px/1.25 Gr,serif;touch-action:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:700 21px/1.1 Gr,serif;color:inherit;border:0;background:none;touch-action:manipulation}button:focus-visible{outline:3px solid #ffd477;outline-offset:3px}
+.b{padding:16px 14px;border-radius:14px;background:#4a2f1f;box-shadow:inset 0 0 0 2px #7a4a26,0 4px 0 #1a0d06}.b:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #7a4a26,0 1px 0 #1a0d06}
+.b.p{background:#f08a24;color:#2a1206;box-shadow:0 5px 0 #96480c}.b.ad{background:#ffd56b;color:#2a1206;box-shadow:0 4px 0 #a5781c}
+.sheet{position:fixed;inset:0;display:none;z-index:5}.sheet.on{display:flex}
+#home{flex-direction:column;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(#1a110dd9,#1a110d00 32%,#1a110d00 48%,#1a110df2 74%)}
+#home h1{font:900 clamp(58px,19vw,84px)/.82 GG,serif;color:#ffc55e;text-align:center;text-shadow:0 4px 0 #6b2c08,0 8px 14px #000}#home h1+p{font:700 24px/1 Gr,serif;text-align:center;margin-top:12px;text-shadow:0 2px 4px #000}
+#hb{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}#play{font:900 42px/1 GG,serif;padding:15px}
+#hi{display:flex;justify-content:space-between;font-weight:700}#fo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#fo button{padding:9px 2px 10px;border-radius:12px;background:#38231a;box-shadow:inset 0 0 0 2px #7a4a26;font-size:17px;line-height:1.15}#fo img{width:46px;height:46px;display:block;margin:0 auto 2px}#fo s{text-decoration:none;display:block;color:#d6b892;font-weight:600}#fo u{text-decoration:none;color:#ffd56b;display:block}#fo .no{opacity:.62}#free{font-size:19px;padding:13px}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:2}#hud.on{display:block}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:grid;grid-template-columns:54px 1fr 74px;align-items:start}
+#pz{pointer-events:auto;width:50px;height:50px;border-radius:12px;background:#1a110dcc;font-size:22px}#sc{text-align:center;font:900 38px/1 GG,serif;color:#ffd98d;text-shadow:0 3px 0 #4a2408,0 5px 8px #000}#sc small{display:block;font:700 18px/1.1 Gr,serif;color:#ffeccb;margin-top:3px}
+#co{text-align:right;font-weight:700;font-size:22px;padding-top:12px;text-shadow:0 2px 3px #000}#co::after,.cn::after{content:'';display:inline-block;width:17px;height:17px;border-radius:50%;background:#ffc83d;box-shadow:inset 0 0 0 3px #c47d12;margin-left:5px;vertical-align:-2px}
+#hp{position:absolute;left:0;top:0;width:92px;height:13px;margin:-6px -46px;border-radius:7px;background:#200d08;padding:2.500px}#hp i{display:block;height:100%;border-radius:5px;background:#6fd05b}
+#bh{position:absolute;top:calc(84px + env(safe-area-inset-top));left:14%;right:14%;height:17px;border-radius:9px;background:#200d08;padding:3px;display:none}#bh i{display:block;height:100%;border-radius:6px;background:#e5402c}
+#msg{position:absolute;left:14px;right:14px;top:24%;text-align:center;font:900 42px/1 GG,serif;color:#ffd98d;text-shadow:0 3px 0 #4a2408,0 5px 10px #000;opacity:0;transition:opacity .25s}#msg small{display:block;font:700 21px/1.15 Gr,serif;color:#ffeccb;margin-top:6px}
+.st{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));width:124px;height:124px;margin-left:-62px;border-radius:50%;background:#1a110d59;box-shadow:inset 0 0 0 3px #ffeccb73}
+.st u{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#ffeccbd9}#s1 u{background:#f08a24e6}
+.st em{position:absolute;left:-20px;right:-20px;top:-28px;text-align:center;font:700 19px/1.05 Gr,serif;text-shadow:0 2px 3px #000,0 0 6px #000}
+.st svg{position:absolute;left:50%;top:50%;width:62px;margin:-6px -22px;animation:h0 1.7s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0009)}#s1 svg{animation-name:h1}
+.ok svg{display:none}.ok em{opacity:0;transition:opacity .4s}
+@keyframes h0{0%,100%{transform:translateY(20px)}50%{transform:translateY(-38px)}}@keyframes h1{0%,100%{transform:translate(-36px,0)}50%{transform:translate(36px,0)}25%,75%{transform:translate(0,-36px)}}
+#hurt,#fade{position:absolute;inset:0;opacity:0}#hurt{box-shadow:inset 0 0 90px 26px #d3261a}#fade{background:#1a110d;transition:opacity .28s}
+.dlg{align-items:center;justify-content:center;background:#1a110dd1;padding:18px}.dlg>div{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px;text-align:center}.dlg h2{font:900 44px/1 GG,serif;color:#ffc55e}.dlg p{font-size:21px;margin-bottom:4px}
+#cl{display:flex;flex-direction:column;gap:11px}#cl button{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:9px 14px 9px 9px;border-radius:16px;background:#4a2f1f;box-shadow:inset 0 0 0 3px #a5672f,0 5px 0 #1a0d06;font-weight:600;font-size:19px}#cl button:active{transform:translateY(4px)}#cl img{width:84px;height:84px;border-radius:11px;background:#24150d}#cl b{display:block;font:900 28px/1 GG,serif;color:#ffd98d;margin-bottom:4px}#cl i{font-style:normal;color:#ffb35c;font-weight:700}
+#ld{position:fixed;inset:0;display:grid;place-items:center;background:#1a110d;z-index:9;font:900 34px/1.1 GG,serif;color:#ffc55e;text-align:center;padding:20px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="hurt"></div><div id="hp"><i></i></div><div id="top"><button id="pz" aria-label="Pause">❚❚</button><div id="sc"></div><div id="co"></div></div><div id="bh"><i></i></div><div id="msg"></div><div class="st" id="s0"><em></em><u></u></div><div class="st" id="s1"><em></em><u></u></div><div id="fade"></div></div>
+<div class="sheet" id="home"><div><h1>Dwarf<br>Fury</h1><p id="sub"></p></div><div id="hb"><div id="hi"><span id="bst"></span><span class="cn" id="hc"></span></div><div id="fo"></div><button class="b ad" id="free"></button><button class="b p" id="play"></button></div></div>
+<div class="sheet dlg" id="cards"><div><h2 id="ch"></h2><div id="cl"></div><button class="b ad" id="rr"></button></div></div>
+<div class="sheet dlg" id="paus"><div><h2 id="ph"></h2><button class="b p" id="re"></button><button class="b" id="mu"></button><button class="b" id="qu"></button></div></div>
+<div class="sheet dlg" id="end"><div><h2 id="eh"></h2><p id="ep"></p><button class="b ad" id="rv"></button><button class="b ad" id="db"></button><button class="b p" id="ok"></button></div></div>
+<div class="sheet dlg" id="ad" style="z-index:8;background:#1a110d"><div><h2 id="ah"></h2></div></div>
+<div id="ld"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="./game.js"></script></body></html>
