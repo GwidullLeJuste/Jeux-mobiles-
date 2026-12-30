@@ -20,3 +20,11 @@ it:{p:'Salta',v:U('Vent’anni in cella, una palla al piede.','Stanotte la palla
 pt:{p:'Saltar',v:U('Vinte anos numa cela, com uma bola presa ao pé.','Esta noite, a bola partiu a porta.','Mas a fortaleza está viva. Reconstrói as salas para te prender.','Há outros presos à espera. Parte tudo e sai daqui!'),
  s:U('A porta cede!','O caminho está livre','Menos um muro','Continua','A saída está mais perto','Nada te trava'),
  g:U('«O meu golem! Vais pagar por isto.»','«Conheço cada passo teu.»','«Nunca ninguém saiu.»','«Vou construir mais alto.»','«Fica. Esta é a tua casa.»','«Quem te ensinou a bater assim?»')}};
+
+// montre les quatre images, une par une : toucher pour avancer, « Passer » pour sauter
+const SON=[['clang',.5,{p:.6}],['boom',.9],['golem',.9],['gate',.7]];
+export function recit(L,snd,fin){const e=document.createElement('div');e.id='rc';e.innerHTML='<div id="ri"></div><p></p><button class="b"></button>';const[im,p,b]=e.children;b.textContent=L.p;document.body.append(e);let i=-1,t=0,ok=1;
+ const bye=()=>{if(!ok)return;ok=0;clearTimeout(t);fin();e.classList.add('fin');setTimeout(()=>e.remove(),450)};
+ const suite=()=>{clearTimeout(t);if(++i>3)return bye();const d=document.createElement('div');d.style.backgroundImage=`url(assets/ui/recit-${i+1}.webp)`;d.className='v'+i;im.append(d);if(im.children.length>2)im.firstChild.remove();p.textContent=L.v[i];p.classList.remove('on');void p.offsetWidth;p.classList.add('on');snd(...SON[i]);t=setTimeout(suite,5200)};
+ for(const k of[1,2,3,4])new Image().src=`assets/ui/recit-${k}.webp`;
+ e.onclick=ev=>{ev.stopPropagation();if(ev.target==b)bye();else suite()};suite()}
