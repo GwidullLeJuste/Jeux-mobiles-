@@ -1,15 +1,13 @@
-# Identité des menus : règles d'intégration
+# Menus « forge » : règles
 
-État : validé par Ludwig le 26/12/2026 (« Oui, mets-le »).
+Remplace le kit cartoon. Pour les jeux au rendu réaliste (Dwarf Fury, Feast Tycoon, Bone Siege).
 
-Fichiers : `menus.css` (à inclure dans la source), `fonts/` (DynaPuff et Mochiy Pop One, licence OFL, à copier avec le jeu), `exemple.html` (tous les éléments, cinq couleurs).
-
-1. Poser `data-jeu` sur `<html>` : `feast-tycoon`, `dwarf-fury`, `bone-siege`, `pancake-moon`, `it-fits`. Seules les couleurs du jeu changent. Violet/rose et bleu/vert ont été montrés à Ludwig ; les trois autres palettes sont des propositions.
-2. Supprimer les anciennes couleurs `--cream --clay --sun --lime --pink --ink` et la police Titan One.
-3. Pas de fond crème, pas d'ombre floue, pas de dégradé sur les boutons. Le relief vient d'une ombre pleine couleur encre.
-4. Titres, prix et gros nombres en Puff ; tout le reste en Mochiy. Pas de texte sous 12 px, pas de tout en majuscules.
-5. Vert = acheter ou jouer. Rose = pub récompensée, toujours avec le mot « pub » écrit. Jaune = quantité ou élément actif. Gris violet = pas assez de pièces.
-6. Images d'objets et de persos : vrais rendus 3D avec la classe `m-sticker`, qui débordent un peu de leur galet. Rendre les icônes à 320 px au moins. Éviter `m-sticker` sur un élément animé à chaque image (filtre coûteux).
-7. Chaque jeu a son motif de fond discret dans `--motif` (fourchettes et miches pour Feast Tycoon, voir la feuille de Dwarf Fury (`--motif`)).
-8. L'accueil : titre en galets, perso en gros devant le soleil, il parle dans une bulle `m-bulle`, puis Jouer. La phrase du perso est traduite comme le reste.
-9. Inspiration douce d'Animal Crossing seulement : pas de feuille-logo, pas de nom, dessin ou police de Nintendo.
+- Copier tout ce dossier dans `assets/ui/` du jeu et charger `menus.css`. Mêmes noms de classes qu'avant : `m-btn` (`jouer`, `go`, `pub`, `non`), `m-compteur`, `m-panneau`, `m-bulle > .nom`, `m-titre`, `m-jauge > i`. En plus : `m-rangee` (planche) et `m-niche` (case d'icône). `m-carte`, `m-galet`, `m-sticker`, `m-onglets` n'existent plus.
+- `<html data-jeu="…">` change seulement la lueur (`--lueur`). Les matières restent les mêmes dans tous les jeux.
+- Bronze : action principale, une seule par écran si possible. Fer : action secondaire. Rouge : pub, et le mot « Pub » est toujours écrit. Fer terne : impossible ou inactif.
+- Fenêtre : dalle de pierre dans un cadre de fer. Ligne à toucher : planche. Icône : case creusée. Parole d'un personnage : parchemin avec plaque de nom.
+- Titres en Grenze Gotisch, textes en Grenze. Titre du jeu en texte simple dans `h1.m-titre`, plus de galets par lettre.
+- Accueil : la vraie scène 3D reste visible derrière, assombrie sur les bords. Pas de collines ni de soleil, pas de contour blanc.
+- Images dessinées en 2x, utilisées en 9 tranches (`border-image`) : ne pas les étirer en `background`.
+- Exemple complet : `dwarf-fury/index.html` (bloc `<style>` = `exemple-dwarf-fury.css`).
+- Crédits à ajouter : Poly Haven (CC0), Grenze et Grenze Gotisch d'Omnibus-Type (OFL 1.1, licences dans `fonts/`).
