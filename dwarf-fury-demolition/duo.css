@@ -1,0 +1,8 @@
+/* salon à deux */
+#duo{z-index:6}#duo>div{max-width:560px;zoom:var(--k,1)}#duo p{min-height:26px}#duo .ko{color:#ffb09a}#duo .ok{color:#a6f29a}
+#dq{flex:0 0 100%}#dq.d2{display:flex;gap:14px}#dq.d2 .b{flex:1;padding:26px 12px;font-size:24px}
+.dc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.dc b{width:62px;height:74px;border-radius:16px;background:#0b0a1259;box-shadow:inset 0 0 0 1.5px #ffffff40;font:700 50px/74px Gr,serif;color:#ffd98a}.dc p{flex:0 0 100%;animation:pp2 1.6s ease-in-out infinite}@keyframes pp2{50%{opacity:.45}}
+#dq.dk{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.dk .dc{flex-wrap:nowrap;gap:7px}.dk .dc b{width:46px;height:62px;font-size:40px;line-height:62px}
+.dk>div:last-child{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}#duo .dk .b{padding:12px 0;font-size:24px;min-width:0}#duo .b:disabled{opacity:.45}
+#duo>div>.b{flex:0 1 200px;padding:12px}
+#hs{gap:8px}#hs #dub{flex:1}

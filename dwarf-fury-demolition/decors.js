@@ -1,5 +1,7 @@
 // Les six décors du jeu : donjon, forêt, cimetière, lave, glace, trésor. Cinq salles chacun, puis on recommence.
 import * as T from 'three';
+// jusqu'où on descend : un muret bien visible ferme la salle juste après
+export const BAS=7.6;
 export const ENV=[
  {bg:'#1b120e',fog:[20,46],hemi:['#c9b4a0','#40302c',.75],sun:['#ffd9a8',3.9],fire:['#ff8a33',58],tex:0,dust:'#ffcf9a',sol:'#8d7d6c',out:0,fx:{wet:.9,mist:.12,rim:.55}},
  {bg:'#9cc4c4',fog:[30,72],hemi:['#cfe8ff','#56642e',.95],sun:['#ffedc4',5],fire:['#ffa24a',16],tex:0,dust:'#fff3b0',sol:'#8a8458',out:1,fx:{wet:0,mist:.13,rim:.4}},
@@ -26,6 +28,7 @@ export function decors({G,BX,scene,mat,TEX,DM}){
   const inside=e==0||e==5,fl=[],fl2=[],nx=inside?5:6;for(let i=-nx;i<=nx;i++)for(let j=-7;j<5;j++)(!inside&&seed(i,j)>.72?fl2:fl).push(mat(i*TL,0,j*TL+.4,((i*3+j*5)&3)*HX));
   const ft=[0,'#93ad5c','#8d95bd','#8f7c75','#bfe6fa','#ffe9c0s'][e];put(inside?'floor':'dirt',fl,ft);put('dirtR',fl2,ft);
   put('door',[mat(-TL,0,-14),mat(TL,0,-14)]);put('torch',[-1,1].flatMap(s=>[mat(s*TL*.3,2.2,-13.6,0,[1.7,1.7,1.7]),...(inside?[mat(s*10.25,2.2,-6,-s*HX,[1.7,1.7,1.7]),mat(s*10.25,2.2,1,-s*HX,[1.7,1.7,1.7])]:[])]));
+  put('wall',[-3,-2,-1,0,1,2,3].map(i=>mat(i*TL,0,BAS+1.1,2*HX,[1,.3,1])),inside?0:[0,0,'#8f98c4','#6b463c','#a5dcf8'][e]);put('pillar',[-3.5,-1.5,1.5,3.5].map(i=>mat(i*TL,0,BAS+1.1,0,[.6,.42,.6])));
   if(inside){for(const s of[-1,1])for(const z of[-6,1])TO.push([s*9.8,3.05,z,1.15]);const w={wall:[],wcr:[],wga:[],wsh:[],wca:[]},pk=(s,y)=>y?'wall':s>.86?'wcr':s>.74?'wga':s>.60?'wsh':s>.48?'wca':'wall';
    for(let i=-4;i<=4;i++)for(let y=0;y<3;y++)if(Math.abs(i)!=1||y)w[i?pk(seed(i+e*9,y),y):'wall'].push(mat(i*TL,y*WH,-14));for(const s of[-1,1])for(let j=-6;j<5;j++)for(let y=0;y<2;y++)w[pk(seed(j*3+s+e*9,y),y)].push(mat(s*(TL*4-.6),y*WH,j*TL+.4,s*-HX));for(const k in w)put(k,w[k]);
    put('banner',[mat(-TL*2,1.2,-13.95,0,[1.2,1.2,1.2]),mat(TL*2,1.2,-13.95,0,[1.2,1.2,1.2]),mat(-TL*3,1.2,-13.95,0,[1.2,1.2,1.2]),mat(TL*3,1.2,-13.95,0,[1.2,1.2,1.2])]);put('pillar',[-1,1].flatMap(s=>[mat(s*TL*.5,0,-13.7,0,[.6,1.05,.6]),mat(s*TL*1.5,0,-13.7,0,[.6,1.05,.6]),mat(s*10.1,0,-13.6),mat(s*10.1,0,-2.5)]));
