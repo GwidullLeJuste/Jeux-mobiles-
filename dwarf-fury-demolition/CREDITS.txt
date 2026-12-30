@@ -5,3 +5,7 @@ Physique : cannon-es 0.20.0 (pmndrs), licence MIT, https://github.com/pmndrs/can
 Moteur 3D : three.js r160, licence MIT.
 Polices : Grenze et Grenze Gotisch, SIL Open Font License 1.1.
 Sons : fabriqués avec earshot (github.com/Leonxlnx/earshot).
+Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly Haven (https://polyhaven.com/license):
+smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
+wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
+
