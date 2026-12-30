@@ -1,6 +1,6 @@
 // Les armes : boulet (dans game.js), hache boomerang, marteau de tonnerre, canon à barils, scies, grappin, ancre géante.
 // Chaque arme lit le joystick droit : u = {on, x, y (direction), q (force 0 à 1)}.
-import * as T from 'three';
+import * as T from 'three';import{finish}from'./style.js';
 export const IDS=['ball','axe','ham','can','saw','grp','anc'];
 // cartes d'amélioration qui n'ont pas de sens pour l'arme (11 = en double)
 export const SANS=[[],[],[11],[],[],[11],[11]];
@@ -56,7 +56,7 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
    if(v>3.2){const h=strike(x,1,z,1.05*big(),.9+v*.17,cos(S.a)*s*(6+v*.6),-sin(S.a)*s*(6+v*.6),.5,{h:.6});if(h){c.shake(.28);c.stop(.045);snd('rock',.6,{x:px(x),p:.7,gap:.1})}for(const k of[.45,.72])strike(p.x+sin(S.a)*S.r*k,1,p.z+cos(S.a)*S.r*k,.3,.4,cos(S.a)*s*5,-sin(S.a)*s*5,.5);if(!((S.ws||0)>c.clock)){S.ws=c.clock+.42;snd('whoosh',min(.8,v*.06),{p:.5,x:px(x)})}if(Math.random()<dt*20)burst(x,.1,z,['#d9cbb4','#b3a48e'],1,2,.14)}
    const q=mur(x,z,.5);if(q&&v>2){spark(x,1,z,.8);c.rico(x,z);c.shake(.3);const g=wrap(atan2(q.x-p.x,q.z-p.z)-S.a);S.w=-(Math.sign(g)||1)*2.2;S.a-=(Math.sign(g)||1)*.06}},
   draw(p,a){const m=M.anc;m.visible=true;const x=p.x+sin(S.a)*S.r,z=p.z+cos(S.a)*S.r;m.position.set(x,.75,z);m.rotation.set(0,S.a+PI/2,0);m.rotateZ(1.15);m.scale.setScalar(big());chain(_a.set(p.x+sin(a)*.4,1.1,p.z+cos(a)*.4),_b.set(p.x+sin(S.a)*(S.r-.55),1,p.z+cos(S.a)*(S.r-.55)))}}};
- return{pos,get id(){return id},get s(){return S},
+ return{pos,skin(i){for(const m of all)if(!M.bar.includes(m))finish(m,i)},get id(){return id},get s(){return S},
   set(i){id=i;for(const m of all)m.visible=false;line.visible=disc.visible=rim.visible=false;was=false;cd=0;S={};if(i)W[IDS[i]].reset()},
   // une nouvelle salle : l'arme revient en main
   clear(){if(id){for(const m of M.bar)m.visible=false;W[IDS[id]].reset();was=false;cd=0}},
