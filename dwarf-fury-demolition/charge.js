@@ -1,0 +1,17 @@
+// Écran de chargement : s'affiche avant three.js. LD.p(0..1) suit les fichiers vraiment reçus.
+(()=>{const $=i=>document.getElementById(i),l=(navigator.language||'en').slice(0,2),TIPS={
+fr:['Prends de l’élan : plus le boulet va vite, plus il fait mal.','Le sol devient rouge ? Fais une roulade !','Fais tomber les tours sur le golem.','Les bombes des gobelins blessent aussi les gobelins.','Casse les orbes du sorcier avec ton arme.','Frappe pour charger le pouvoir de ton héros.','Un maçon bâtit un mur ? Contourne-le.'],
+en:['Build up speed: the faster the ball, the harder it hits.','Red ground? Roll away!','Bring the towers down on the golem.','Goblin bombs hurt goblins too.','Smash the sorcerer’s orbs with your weapon.','Land hits to charge your hero’s power.','A mason built a wall? Go around it.'],
+es:['Coge impulso: cuanto más rápida va la bola, más daño hace.','¿El suelo se pone rojo? ¡Rueda!','Derriba las torres sobre el gólem.','Las bombas de los goblins también hieren a los goblins.','Rompe los orbes del hechicero con tu arma.','Golpea para cargar el poder de tu héroe.','¿Un albañil levanta un muro? Rodéalo.'],
+de:['Hol Schwung: Je schneller die Kugel, desto härter der Treffer.','Roter Boden? Roll dich weg!','Lass die Türme auf den Golem stürzen.','Goblinbomben verletzen auch Goblins.','Zerschlag die Kugeln des Hexers mit deiner Waffe.','Triff Gegner, um die Kraft deines Helden zu laden.','Ein Maurer baut eine Mauer? Lauf drum herum.'],
+it:['Prendi slancio: più la palla è veloce, più fa male.','Il suolo diventa rosso? Rotola via!','Fai crollare le torri sul golem.','Le bombe dei goblin feriscono anche i goblin.','Rompi le sfere dello stregone con la tua arma.','Colpisci per caricare il potere del tuo eroe.','Un muratore alza un muro? Giraci intorno.'],
+pt:['Ganha balanço: quanto mais rápida a bola, mais dói.','O chão ficou vermelho? Rebola!','Derruba as torres em cima do golem.','As bombas dos goblins também ferem os goblins.','Quebra as esferas do feiticeiro com a tua arma.','Acerta para carregar o poder do teu herói.','Um pedreiro ergueu um muro? Contorna-o.']},T=TIPS[l]||TIPS.en;
+const size=()=>{const a=innerWidth,b=innerHeight,r=b>a,y=document.body.style,h=document.documentElement;y.width=(r?b:a)+'px';y.height=(r?a:b)+'px';y.transform=r?`translateX(${a}px) rotate(90deg)`:'';h.classList.toggle('rot',r);h.style.setProperty('--k',Math.min(1,(r?a:b)/375))};size();addEventListener('resize',size);
+const ld=$('ld'),bar=$('lb'),pc=$('lp'),tip=$('lt');let i=Math.random()*T.length|0,v=0,seen=0;const show=()=>{tip.textContent=T[i++%T.length]};show();
+const tk=setInterval(()=>{tip.style.opacity=0;setTimeout(()=>{show();tip.style.opacity=1},220)},3600);
+const draw=()=>{bar.style.transform=`translateX(${v*100-100}%)`;ld.setAttribute('aria-valuenow',v*100|0)};
+// le moteur 3D arrive sans donner sa taille : la barre avance doucement jusqu'à 12 % en l'attendant
+const cr=setInterval(()=>{if(v<.12){v+=(.125-v)*.08;draw()}},120),nb=setInterval(()=>{seen+=Math.ceil(Math.max(0,v*100-seen)*.35);pc.textContent=Math.min(100,seen)+' %'},60);draw();
+const stop=()=>{clearInterval(tk);clearInterval(cr);clearInterval(nb);removeEventListener('resize',size)};
+window.LD={p(k){v=Math.max(v,.12+k*.88);draw()},err(m){stop();ld.classList.add('ko');tip.style.opacity=1;tip.textContent=m;pc.textContent='↻';ld.onclick=()=>location.reload()},
+end(){this.p(1);setTimeout(()=>{stop();pc.textContent='100 %';ld.classList.add('fin');setTimeout(()=>ld.remove(),420)},300)}}})();
