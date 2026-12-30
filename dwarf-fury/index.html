@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-jeu="dwarf-fury"><head><meta charset="utf-8">
 <title>Dwarf Fury</title>
-<meta name="claude:search" content="Dwarf Fury : jeu d'action en 3D salle par salle dans un donjon. On déplace un nain arbalétrier avec un doigt ; il ne tire que quand il s'arrête. Squelettes, golem, nécromancien, pouvoirs à choisir à chaque niveau, coffres, boss toutes les dix salles, chapitres sans fin, améliorations permanentes, héros à débloquer, pubs récompensées simulées. Six langues. Modèles 3D KayKit (CC0). Menus en fer, bronze, bois et parchemin, héros qui parle dans une bulle. Prototype de jeu mobile.">
+<meta name="claude:search" content="Dwarf Fury : jeu d'action en 3D salle par salle dans un donjon. On déplace un nain avec un doigt et il fait tournoyer un gros boulet de fer au bout d'une chaîne, qui écrase squelettes, tonneaux et caisses. Golem, nécromancien, pouvoirs à choisir à chaque niveau, coffres, boss toutes les dix salles, chapitres sans fin. Rendu réaliste sombre. Pubs simulées. Nom d'avant : Gnome Fury.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="assets/ui/menus.css">
 <style>
@@ -27,19 +27,20 @@ button{font-family:inherit}button *{pointer-events:none}b,i,em{font-weight:inher
 #xpb{height:20px}#xpb i{background:var(--jauge)}#xpb span{font-size:14px}
 #bsb{display:none;margin:2px 24px 0}#bsb i{background:linear-gradient(#b48cff,#5a2aa8 55%,#2b0f5c)}
 #info,#tutp{position:absolute;left:0;right:0;text-align:center;font:900 34px/1 var(--titre);color:#ffdf9c;text-shadow:0 2px 0 #4a2408,0 4px 6px #000,0 0 14px #000;pointer-events:none;padding:0 10px}#info{top:150px}#tutp{top:0;font-size:29px}
-#stick{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:#0a060899;box-shadow:inset 0 0 0 3px #c9b59466,inset 0 0 22px #000;pointer-events:none;display:none}
-#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#ffdf9c,#a66b22 45%,#4a2608);box-shadow:0 4px 8px #000}
-#pw{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:7px 5px;padding:0 8px;pointer-events:none}
+#stick,#stick2{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;top:calc(100% - 132px - env(safe-area-inset-bottom));left:78px;border-radius:50%;background:#0a060870;box-shadow:inset 0 0 0 3px #c9b59466,inset 0 0 22px #000;pointer-events:none;opacity:.6;transition:opacity .15s}
+#stick2{left:calc(100% - 78px)}#stick.on,#stick2.on{opacity:1}body:has(.sheet.on) :is(#stick,#stick2){visibility:hidden}
+#stick i,#stick2 i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#ffdf9c,#a66b22 45%,#4a2608);box-shadow:0 4px 8px #000}
+#stick2 i{background:radial-gradient(circle at 36% 26%,#aab0b8,#4a4d54 42%,#15161a);box-shadow:0 4px 8px #000,0 0 0 2px #0008}
+#pw{position:absolute;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:7px 5px;padding:0 8px;pointer-events:none}
 .chip{position:relative;width:46px;height:46px;border:solid transparent;border-width:4px;border-image:url(assets/ui/niche.webp) 40 fill/14px stretch}.chip img{width:38px;height:38px;display:block}
 .chip i{position:absolute;right:-5px;bottom:-6px;min-width:19px;text-align:center;font:700 14px/17px var(--texte);color:#241305;background:linear-gradient(#ffd07a,#b9742a);border:1px solid #2a1405;border-radius:4px;padding:0 4px}
 #fade{position:absolute;inset:0;background:#120d1a;opacity:0;pointer-events:none}
-#tut{position:absolute;left:0;right:0;bottom:25%;height:170px;pointer-events:none;display:none;text-align:center}#tut.t1,#tut.t2{display:block}
-#ring{position:absolute;left:50%;top:44px;width:84px;height:84px;margin-left:-42px;border-radius:50%;box-shadow:inset 0 0 0 3px #ffdf9caa;background:#0006}
-#hand{position:absolute;left:50%;top:80px;width:60px;height:74px;margin-left:-16px;filter:drop-shadow(0 4px 5px #000)}
-.t1 #hand{animation:drag 1.5s ease-in-out infinite}.t2 #hand{animation:lift 1.1s ease-in-out infinite}.t2 #ring{animation:pulse 1.1s ease-in-out infinite}
+#tut{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));height:236px;pointer-events:none;display:none;text-align:center}#tut.t1,#tut.t2{display:block}
+#ring{display:none}
+#hand{position:absolute;left:78px;top:122px;width:60px;height:74px;margin-left:-16px;filter:drop-shadow(0 4px 5px #000)}.t2 #hand{left:calc(100% - 78px)}
+.t1 #hand{animation:drag 1.5s ease-in-out infinite}.t2 #hand{animation:turn 1.6s linear infinite}
+@keyframes turn{0%,100%{transform:translate(26px,0)}25%{transform:translate(0,26px)}50%{transform:translate(-26px,0)}75%{transform:translate(0,-26px)}}
 @keyframes drag{0%,100%{transform:translate(-40px,6px)}50%{transform:translate(40px,-12px)}}
-@keyframes lift{0%,25%{transform:translate(0,0) scale(1);opacity:1}70%,100%{transform:translate(10px,-50px) scale(1.15);opacity:0}}
-@keyframes pulse{0%,25%{transform:scale(1);opacity:1}70%,100%{transform:scale(1.3);opacity:.15}}
 /* fenêtres : dalle de pierre dans un cadre de fer */
 .sheet{position:fixed;inset:0;grid-template-rows:minmax(0,1fr);display:none;place-items:center;background:#070405b8;padding:14px 10px;z-index:5}.sheet.on{display:grid}
 .sheet>div{position:relative;width:min(410px,100%);max-height:100%;text-align:center;display:grid;gap:11px;padding:30px 26px 28px;font-size:18px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--lueur) 34%,transparent),#0000 62%),linear-gradient(#0000 40%,#0009),url(assets/ui/pierre.jpg) 0 0/256px;clip-path:polygon(23px 0,calc(100% - 23px) 0,100% 23px,100% calc(100% - 23px),calc(100% - 23px) 100%,23px 100%,0 calc(100% - 23px),0 23px)}
@@ -90,7 +91,7 @@ body:has(#home.on) #hud,body:has(#home.on) #pw,.sheet#home:has(~.sheet.on) #hc{v
 <div id="hud"><div id="top"><div class="pill"><span id="lt"></span><b id="vt"></b></div><div class="pill"><span id="lc"></span><b id="vc">0</b></div><button id="snd" class="m-btn"></button><button id="pau" class="m-btn"><i></i></button></div>
 <div class="bar" id="hpb"><i id="hpi"></i><span id="hpv"></span></div><div class="bar" id="xpb"><i id="xpi"></i><span id="xpv"></span></div><div class="bar" id="bsb"><i id="bsi"></i><span id="bsv"></span></div></div>
 <div id="info"></div><div id="tut"><p id="tutp"></p><div id="ring"></div><svg id="hand" viewBox="0 0 60 74"><path d="M16 4c4 0 7 3 7 7v19l4-2c3-1 6 0 7 2l4-1c3 0 5 1 6 4l3-1c4 0 7 3 7 7v13c0 12-8 20-19 20h-6c-7 0-12-3-16-9L4 46c-2-3-1-7 2-8s6 0 8 3l-5-30c0-4 3-7 7-7z" fill="#ead9b8" stroke="#1b1009" stroke-width="4" stroke-linejoin="round"/></svg></div>
-<div id="stick"><i></i></div><div id="pw"></div><div id="fade"></div></div>
+<div id="stick"><i></i></div><div id="stick2"><i></i></div><div id="pw"></div><div id="fade"></div></div>
 <div class="sheet on" id="load"><div><h1 class="m-titre">Dwarf<br>Fury</h1><p id="lp"></p><div id="lb"><i></i></div></div></div>
 <div class="sheet" id="home"><div><span class="m-compteur" id="hc"></span><h1 class="m-titre">Dwarf<br>Fury</h1><div id="stage"><img id="hi" alt=""></div><div class="m-bulle"><span class="nom" id="hn"></span><p id="hs"></p></div><button id="play" class="m-btn jouer"></button><button id="playad" class="m-btn pub"></button><div id="menu"><button id="mu" class="m-btn"></button><button id="mh" class="m-btn"></button></div></div></div>
 <div class="sheet" id="shop"><div><span class="m-compteur" id="sc2"></span><div id="tabs"><button id="tu" class="m-btn"></button><button id="th" class="m-btn"></button></div><div id="shopb"><div id="meta"></div><p id="hinf"></p><div id="hats"></div></div><button id="cls" class="m-btn"></button></div></div>
@@ -112,7 +113,7 @@ nw:'Nouveau !',choose:'Niveau {0} ! Choisis un pouvoir',free:'Trésor ! Choisis 
 home:'Record : salle {0}. Pièces : {1}',play:'Jouer',playad:'Jouer avec un pouvoir bonus',tabu:'Améliorations',tabh:'Héros',m0:'Dégâts',m1:'Vie',m2:'Vitesse du boulet',m3:'Armure',m4:'Pièces gagnées',m5:'Coup critique',mlv:'niveau {0}',cost:'{0} pièces',
 h0:'Nain ingénieur',h1:'Archer',h2:'Voleuse',h3:'Chevalier',h4:'Magicienne',h5:'Druide',h6:'Barbare',hb0:'Le héros de départ',hb1:'Boulet plus rapide',hb2:'Court plus vite',hb3:'Plus de vie',hb4:'Plus de critiques',hb5:'Se soigne à chaque salle',hb6:'Frappe plus fort',hatinfo:'Chaque héros en plus : {0} de pièces',worn:'Choisi',wear:'Choisir',
 over:'Le héros est K.-O. !',overp:'Salle {0} atteinte, {1} squelettes détruits.',bestl:'Record : salle {0}',rec:'Nouveau record !',revive:'Se relever',dbl:'Doubler les pièces',ok:'Prendre {0} pièces',
-tut1:'Glisse pour bouger',tut2:'Fauche-le avec le boulet !',b0:'Nécromancien',b1:'Roi golem',bossdown:'Boss vaincu !',bonus:'Bonus : {0}',
+tut1:'Pouce gauche : bouge',tut2:'Pouce droit : dirige le boulet',b0:'Nécromancien',b1:'Roi golem',bossdown:'Boss vaincu !',bonus:'Bonus : {0}',
 resth:'Coffre au trésor',heal:'Soin',heald:'Te rend la moitié de ta vie',gift:'Pouvoir gratuit',giftd:'Choisis parmi 3 cartes',loading:'Chargement'},
 en:{name:'Dwarf Fury',gh:'Graphics: high',gl:'Graphics: light',sp0:'Skeletons everywhere. Shall we?',sp1:'We made it to room {0}. Can we beat that?',close:'Close',room:'Room {0}',chap:'Chapter {0}',coins:'Coins',lv:'Level {0}',on:'Sound',off:'Muted',pause:'Pause',resume:'Resume',quit:'Give up',
 p0:'Second ball',d0:'One more ball, on the other side',p1:'Giant ball',d1:'Bigger and heavier',p2:'Long chain',d2:'The ball reaches further',p3:'Lightning',d3:'Hits jump to nearby skeletons',p4:'Burning chain',d4:'The chain burns what it touches too',p5:'Shockwave',d5:'The ball explodes when it slams a wall',p6:'Momentum',d6:'The ball swings faster',p7:'Strength potion',d7:'Everything hits harder',p8:'Sharp dagger',d8:'More critical hits (double damage)',p9:'Flame aura',d9:'A ring of fire that burns and slows anything close',p10:'Spinning blades',d10:'Swords spin around you',p11:'Mug of ale',d11:'Heals you each time a room is cleared',p12:'Health potion',d12:'More health, and you heal a bit',p13:'Bomb',d13:'After a few hits, the ball explodes',p14:'Speed potion',d14:'You run faster',
@@ -120,7 +121,7 @@ nw:'New!',choose:'Level {0}! Pick a power',free:'Treasure! Pick a power',reroll:
 home:'Best: room {0}. Coins: {1}',play:'Play',playad:'Play with a bonus power',tabu:'Upgrades',tabh:'Heroes',m0:'Damage',m1:'Health',m2:'Ball speed',m3:'Armour',m4:'Coins earned',m5:'Critical hit',mlv:'level {0}',cost:'{0} coins',
 h0:'Dwarf engineer',h1:'Ranger',h2:'Rogue',h3:'Knight',h4:'Mage',h5:'Druid',h6:'Barbarian',hb0:'The starting hero',hb1:'Faster ball',hb2:'Runs faster',hb3:'More health',hb4:'More critical hits',hb5:'Heals after each room',hb6:'Hits harder',hatinfo:'Each extra hero: {0} coins',worn:'Chosen',wear:'Choose',
 over:'The hero is out cold!',overp:'Reached room {0}, destroyed {1} skeletons.',bestl:'Best: room {0}',rec:'New record!',revive:'Get back up',dbl:'Double the coins',ok:'Take {0} coins',
-tut1:'Drag to move',tut2:'Mow him down with the ball!',b0:'Necromancer',b1:'Golem king',bossdown:'Boss defeated!',bonus:'Bonus: {0}',
+tut1:'Left thumb: move',tut2:'Right thumb: aim the ball',b0:'Necromancer',b1:'Golem king',bossdown:'Boss defeated!',bonus:'Bonus: {0}',
 resth:'Treasure chest',heal:'Heal',heald:'Gives back half your health',gift:'Free power',giftd:'Pick one of 3 cards',loading:'Loading'},
 es:{name:'Dwarf Fury',gh:'Gráficos: altos',gl:'Gráficos: ligeros',sp0:'Hay esqueletos por todas partes. ¿Vamos?',sp1:'Llegamos a la sala {0}. ¿La superamos?',close:'Cerrar',room:'Sala {0}',chap:'Capítulo {0}',coins:'Monedas',lv:'Nivel {0}',on:'Sonido',off:'Mudo',pause:'Pausa',resume:'Seguir',quit:'Abandonar',
 p0:'Segunda bola',d0:'Una bola más, al otro lado',p1:'Bola gigante',d1:'Más grande y más pesada',p2:'Cadena larga',d2:'La bola golpea más lejos',p3:'Relámpago',d3:'El golpe salta a los esqueletos cercanos',p4:'Cadena ardiente',d4:'La cadena también quema lo que toca',p5:'Onda expansiva',d5:'La bola explota al chocar con un muro',p6:'Impulso',d6:'La bola gira más rápido',p7:'Poción de fuerza',d7:'Todo pega más fuerte',p8:'Daga afilada',d8:'Más golpes críticos (daño doble)',p9:'Aura de llamas',d9:'Un círculo de fuego que quema y frena de cerca',p10:'Espadas giratorias',d10:'Unas espadas giran a tu alrededor',p11:'Jarra de cerveza',d11:'Te cura al limpiar cada sala',p12:'Poción de vida',d12:'Más vida, y recuperas un poco',p13:'Bomba',d13:'Tras unos golpes, la bola explota',p14:'Poción de velocidad',d14:'Corres más rápido',
@@ -128,7 +129,7 @@ nw:'¡Nuevo!',choose:'¡Nivel {0}! Elige un poder',free:'¡Tesoro! Elige un pode
 home:'Récord: sala {0}. Monedas: {1}',play:'Jugar',playad:'Jugar con un poder extra',tabu:'Mejoras',tabh:'Héroes',m0:'Daño',m1:'Vida',m2:'Velocidad de la bola',m3:'Armadura',m4:'Monedas ganadas',m5:'Golpe crítico',mlv:'nivel {0}',cost:'{0} monedas',
 h0:'Enano ingeniero',h1:'Arquero',h2:'Ladrona',h3:'Caballero',h4:'Maga',h5:'Druida',h6:'Bárbaro',hb0:'El héroe inicial',hb1:'Bola más rápida',hb2:'Corre más rápido',hb3:'Más vida',hb4:'Más críticos',hb5:'Se cura en cada sala',hb6:'Pega más fuerte',hatinfo:'Cada héroe extra: {0} de monedas',worn:'Elegido',wear:'Elegir',
 over:'¡El héroe está K.O.!',overp:'Sala {0} alcanzada, {1} esqueletos destruidos.',bestl:'Récord: sala {0}',rec:'¡Nuevo récord!',revive:'Levantarse',dbl:'Duplicar las monedas',ok:'Recoger {0} monedas',
-tut1:'Desliza para moverte',tut2:'¡Derríbalo con la bola!',b0:'Nigromante',b1:'Rey gólem',bossdown:'¡Jefe derrotado!',bonus:'Extra: {0}',
+tut1:'Pulgar izquierdo: muévete',tut2:'Pulgar derecho: dirige la bola',b0:'Nigromante',b1:'Rey gólem',bossdown:'¡Jefe derrotado!',bonus:'Extra: {0}',
 resth:'Cofre del tesoro',heal:'Cura',heald:'Te devuelve la mitad de la vida',gift:'Poder gratis',giftd:'Elige entre 3 cartas',loading:'Cargando'},
 de:{name:'Dwarf Fury',gh:'Grafik: hoch',gl:'Grafik: einfach',sp0:'Überall Skelette. Gehen wir?',sp1:'Wir kamen bis Raum {0}. Schaffen wir mehr?',close:'Schließen',room:'Raum {0}',chap:'Kapitel {0}',coins:'Münzen',lv:'Stufe {0}',on:'Ton',off:'Stumm',pause:'Pause',resume:'Weiter',quit:'Aufgeben',
 p0:'Zweite Kugel',d0:'Eine Kugel mehr auf der anderen Seite',p1:'Riesenkugel',d1:'Größer und schwerer',p2:'Lange Kette',d2:'Die Kugel trifft weiter weg',p3:'Blitz',d3:'Der Schlag springt auf Skelette in der Nähe',p4:'Brennende Kette',d4:'Auch die Kette verbrennt, was sie berührt',p5:'Druckwelle',d5:'Die Kugel explodiert, wenn sie gegen eine Wand kracht',p6:'Schwung',d6:'Die Kugel schwingt schneller',p7:'Krafttrank',d7:'Alles trifft härter',p8:'Scharfer Dolch',d8:'Mehr kritische Treffer (doppelter Schaden)',p9:'Flammenaura',d9:'Ein Feuerkreis, der in der Nähe verbrennt und bremst',p10:'Wirbelklingen',d10:'Schwerter kreisen um dich',p11:'Bierkrug',d11:'Heilt dich nach jedem geräumten Raum',p12:'Lebenstrank',d12:'Mehr Leben, und du heilst ein wenig',p13:'Bombe',d13:'Nach ein paar Treffern explodiert die Kugel',p14:'Tempotrank',d14:'Du läufst schneller',
@@ -136,7 +137,7 @@ nw:'Neu!',choose:'Stufe {0}! Wähle eine Kraft',free:'Schatz! Wähle eine Kraft'
 home:'Rekord: Raum {0}. Münzen: {1}',play:'Spielen',playad:'Mit Bonuskraft spielen',tabu:'Verbesserungen',tabh:'Helden',m0:'Schaden',m1:'Leben',m2:'Kugeltempo',m3:'Rüstung',m4:'Verdiente Münzen',m5:'Kritischer Treffer',mlv:'Stufe {0}',cost:'{0} Münzen',
 h0:'Zwerg',h1:'Waldläufer',h2:'Schurkin',h3:'Ritter',h4:'Magierin',h5:'Druide',h6:'Barbar',hb0:'Der Startheld',hb1:'Schnellere Kugel',hb2:'Läuft schneller',hb3:'Mehr Leben',hb4:'Mehr kritische Treffer',hb5:'Heilt sich in jedem Raum',hb6:'Trifft härter',hatinfo:'Jeder weitere Held: {0} Münzen',worn:'Gewählt',wear:'Wählen',
 over:'Der Held ist k. o.!',overp:'Raum {0} erreicht, {1} Skelette zerstört.',bestl:'Rekord: Raum {0}',rec:'Neuer Rekord!',revive:'Wieder aufstehen',dbl:'Münzen verdoppeln',ok:'{0} Münzen nehmen',
-tut1:'Ziehen zum Laufen',tut2:'Mäh ihn mit der Kugel um!',b0:'Nekromant',b1:'Golemkönig',bossdown:'Boss besiegt!',bonus:'Bonus: {0}',
+tut1:'Linker Daumen: laufen',tut2:'Rechter Daumen: Kugel lenken',b0:'Nekromant',b1:'Golemkönig',bossdown:'Boss besiegt!',bonus:'Bonus: {0}',
 resth:'Schatztruhe',heal:'Heilung',heald:'Gibt dir die Hälfte deines Lebens zurück',gift:'Gratis-Kraft',giftd:'Wähle eine von 3 Karten',loading:'Lädt'},
 it:{name:'Dwarf Fury',gh:'Grafica: alta',gl:'Grafica: leggera',sp0:'Ci sono scheletri ovunque. Andiamo?',sp1:'Siamo arrivati alla stanza {0}. Facciamo meglio?',close:'Chiudi',room:'Stanza {0}',chap:'Capitolo {0}',coins:'Monete',lv:'Livello {0}',on:'Audio',off:'Muto',pause:'Pausa',resume:'Riprendi',quit:'Abbandona',
 p0:'Seconda palla',d0:'Una palla in più, dall\'altro lato',p1:'Palla gigante',d1:'Più grossa e più pesante',p2:'Catena lunga',d2:'La palla colpisce più lontano',p3:'Fulmine',d3:'Il colpo salta sugli scheletri vicini',p4:'Catena rovente',d4:'Anche la catena brucia ciò che tocca',p5:'Onda d\'urto',d5:'La palla esplode quando sbatte contro un muro',p6:'Slancio',d6:'La palla gira più veloce',p7:'Pozione di forza',d7:'Tutto colpisce più forte',p8:'Pugnale affilato',d8:'Più colpi critici (danni doppi)',p9:'Aura di fiamme',d9:'Un cerchio di fuoco che brucia e rallenta da vicino',p10:'Lame rotanti',d10:'Delle spade ti girano intorno',p11:'Boccale di birra',d11:'Ti cura a ogni stanza ripulita',p12:'Pozione di vita',d12:'Più vita, e ne recuperi un po\'',p13:'Bomba',d13:'Dopo qualche colpo, la palla esplode',p14:'Pozione di velocità',d14:'Corri più veloce',
@@ -144,7 +145,7 @@ nw:'Nuovo!',choose:'Livello {0}! Scegli un potere',free:'Tesoro! Scegli un poter
 home:'Record: stanza {0}. Monete: {1}',play:'Gioca',playad:'Gioca con un potere bonus',tabu:'Miglioramenti',tabh:'Eroi',m0:'Danni',m1:'Vita',m2:'Velocità della palla',m3:'Armatura',m4:'Monete guadagnate',m5:'Colpo critico',mlv:'livello {0}',cost:'{0} monete',
 h0:'Nano ingegnere',h1:'Arciere',h2:'Ladra',h3:'Cavaliere',h4:'Maga',h5:'Druido',h6:'Barbaro',hb0:'L\'eroe iniziale',hb1:'Palla più veloce',hb2:'Corre più veloce',hb3:'Più vita',hb4:'Più colpi critici',hb5:'Si cura a ogni stanza',hb6:'Colpisce più forte',hatinfo:'Ogni eroe in più: {0} di monete',worn:'Scelto',wear:'Scegli',
 over:'L\'eroe è K.O.!',overp:'Stanza {0} raggiunta, {1} scheletri distrutti.',bestl:'Record: stanza {0}',rec:'Nuovo record!',revive:'Rialzati',dbl:'Raddoppia le monete',ok:'Prendi {0} monete',
-tut1:'Trascina per muoverti',tut2:'Falcialo con la palla!',b0:'Negromante',b1:'Re golem',bossdown:'Boss sconfitto!',bonus:'Bonus: {0}',
+tut1:'Pollice sinistro: muoviti',tut2:'Pollice destro: guida la palla',b0:'Negromante',b1:'Re golem',bossdown:'Boss sconfitto!',bonus:'Bonus: {0}',
 resth:'Forziere del tesoro',heal:'Cura',heald:'Ti ridà metà della vita',gift:'Potere gratis',giftd:'Scegli tra 3 carte',loading:'Caricamento'},
 pt:{name:'Dwarf Fury',gh:'Gráficos: altos',gl:'Gráficos: leves',sp0:'Há esqueletos por todo o lado. Vamos?',sp1:'Chegámos à sala {0}. Fazemos melhor?',close:'Fechar',room:'Sala {0}',chap:'Capítulo {0}',coins:'Moedas',lv:'Nível {0}',on:'Som',off:'Mudo',pause:'Pausa',resume:'Continuar',quit:'Desistir',
 p0:'Segunda bola',d0:'Mais uma bola, do outro lado',p1:'Bola gigante',d1:'Maior e mais pesada',p2:'Corrente comprida',d2:'A bola acerta mais longe',p3:'Relâmpago',d3:'O golpe salta para os esqueletos vizinhos',p4:'Corrente em brasa',d4:'A corrente também queima o que toca',p5:'Onda de choque',d5:'A bola explode quando bate numa parede',p6:'Balanço',d6:'A bola gira mais depressa',p7:'Poção de força',d7:'Tudo bate com mais força',p8:'Adaga afiada',d8:'Mais golpes críticos (dano a dobrar)',p9:'Aura de chamas',d9:'Um círculo de fogo que queima e atrasa quem está perto',p10:'Lâminas giratórias',d10:'Umas espadas giram à tua volta',p11:'Caneca de cerveja',d11:'Cura-te em cada sala limpa',p12:'Poção de vida',d12:'Mais vida, e recuperas um pouco',p13:'Bomba',d13:'Depois de alguns golpes, a bola explode',p14:'Poção de velocidade',d14:'Corres mais depressa',
@@ -152,7 +153,7 @@ nw:'Novo!',choose:'Nível {0}! Escolhe um poder',free:'Tesouro! Escolhe um poder
 home:'Recorde: sala {0}. Moedas: {1}',play:'Jogar',playad:'Jogar com um poder bónus',tabu:'Melhorias',tabh:'Heróis',m0:'Dano',m1:'Vida',m2:'Velocidade da bola',m3:'Armadura',m4:'Moedas ganhas',m5:'Golpe crítico',mlv:'nível {0}',cost:'{0} moedas',
 h0:'Anão engenheiro',h1:'Arqueiro',h2:'Ladra',h3:'Cavaleiro',h4:'Maga',h5:'Druida',h6:'Bárbaro',hb0:'O herói inicial',hb1:'Bola mais rápida',hb2:'Corre mais depressa',hb3:'Mais vida',hb4:'Mais críticos',hb5:'Cura-se em cada sala',hb6:'Bate com mais força',hatinfo:'Cada herói a mais: {0} de moedas',worn:'Escolhido',wear:'Escolher',
 over:'O herói ficou K.O.!',overp:'Sala {0} alcançada, {1} esqueletos destruídos.',bestl:'Recorde: sala {0}',rec:'Novo recorde!',revive:'Levantar-se',dbl:'Duplicar as moedas',ok:'Receber {0} moedas',
-tut1:'Arrasta para andar',tut2:'Derruba-o com a bola!',b0:'Necromante',b1:'Rei golem',bossdown:'Chefe derrotado!',bonus:'Bónus: {0}',
+tut1:'Polegar esquerdo: anda',tut2:'Polegar direito: dirige a bola',b0:'Necromante',b1:'Rei golem',bossdown:'Chefe derrotado!',bonus:'Bónus: {0}',
 resth:'Baú do tesouro',heal:'Cura',heald:'Devolve-te metade da vida',gift:'Poder grátis',giftd:'Escolhe entre 3 cartas',loading:'A carregar'}};
 const loc0=new URLSearchParams(location.search).get('lang')||navigator.language||'en',loc=LANG[loc0.slice(0,2).toLowerCase()]?loc0:'en',TX=LANG[loc.slice(0,2).toLowerCase()]||LANG.en,tr=(k,...a)=>TX[k].replace(/\{(\d)\}/g,(_,i)=>a[i]);
 document.documentElement.lang=LANG[loc.slice(0,2).toLowerCase()]?loc.slice(0,2):'en';document.title=TX.name;
@@ -372,7 +373,7 @@ const CHICON=icon(g=>pr(g,'chest',0,.05,1.15,0,.5)),HICON=ACT.h0&&[0,1,2,3,4,5,6
 const BUST={};const PHOTO={0:'nain'};function bust(i){if(BUST[i])return BUST[i];if(PHOTO[i])return BUST[i]=`assets/heros/${PHOTO[i]}.webp`;iR.setSize(700,700);iC.position.set(0,1.5,2.3);iC.lookAt(0,1.3,0);BUST[i]=icon(g=>{const a=mkActor('h'+i);play(a,'Idle_A');a.mixer.update(.3);a.root.traverse(o=>{if(o.name=='handslotr'||o.name=='handslotl')o.visible=false});a.root.rotation.y=.35;g.add(a.root)});return BUST[i]}
 const SPK=m=>`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 9h5l7-6v20l-7-6H3z" fill="#f3e3c3"/>${m?'<path d="M18 9l7 8M25 9l-7 8" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/>':'<path d="M18.500 8q4 5 0 10M21.500 5q7 8 0 16" fill="none" stroke="#f3e3c3" stroke-width="2.500" stroke-linecap="round"/>'}</svg>`;
 // ---------- État d'une partie ----------
-let camFree=false,W=1,H=1,camD=30,LZ=0,TILT=1.02,mode='home',t=0,px=0,pz=5,fcx=0,fcz=-1,jx=0,jz=0,kx=0,kz=0,bx=0,bz=0,hp=100,maxHp=100,lvl=1,xp=0,kills=0,coinsRun=0,L=Array(NP).fill(0),cq=[],revived=false,inv=0,hurtT=0,clock=0,cards=[],infoT=0,moving=false,shake=0,seedN=0,quitRun=false,tab=0,room=1,chap=0,rin=1,kind='fight',cleared=true,gateOpen=false,trans=0,fade=0,enter=0,fired=0,beeA=0,tutS=0,tutMove=0,angel=null,theme=-1,garT=0;
+let camFree=false,W=1,H=1,camD=30,LZ=0,TILT=1.02,mode='home',t=0,px=0,pz=5,fcx=0,fcz=-1,jx=0,jz=0,ux=0,uz=0,ku=0,kw=0,gx=0,gz=0,kx=0,kz=0,bx=0,bz=0,hp=100,maxHp=100,lvl=1,xp=0,kills=0,coinsRun=0,L=Array(NP).fill(0),cq=[],revived=false,inv=0,hurtT=0,clock=0,cards=[],infoT=0,moving=false,shake=0,seedN=0,quitRun=false,tab=0,room=1,chap=0,rin=1,kind='fight',cleared=true,gateOpen=false,trans=0,fade=0,enter=0,fired=0,beeA=0,tutS=0,tutMove=0,angel=null,theme=-1,garT=0;
 let ens=[],seeds=[],balls=[],fxs=[],spl=[],tele=[],obs=[],corpses=[];const PP={x:0,z:0};
 const keep=(a,f)=>{let n=0;for(let i=0;i<a.length;i++)if(f(a[i]))a[n++]=a[i];a.length=n};
 function say(s,d=2.2){$('info').textContent=s;infoT=d}
@@ -409,25 +410,27 @@ function gain(v){xp+=v;while(xp>=need(lvl)){xp-=need(lvl);lvl++;cq.push(lvl)}}
 const dmgMul=()=>mDmg()*(1+.2*L[7]),garR=()=>Math.min(3.2,1.9+.14*L[9]),beeN=()=>Math.min(6,L[10]+1),moveSp=()=>4.2*(1+.08*L[14])*(S.hero==2?1.08:1);
 // ---------- Boulets au bout d'une chaîne : le héros les fait tournoyer en courant ----------
 let fl=[],pvx=0,pvz=0,hitN=0,zaps=[];const chR=()=>2.1*(1+.17*L[2]),flR=()=>.4*(1+.24*L[1]),flV=()=>6.4*mAs()*(1+.11*L[6]);
-function setFl(re){const n=1+L[0];if(re)fl=[];while(fl.length<n)fl.push({x:px+(fl.length?-1:1)*.8,z:pz+.5,vx:0,vz:0,s:fl.length?-1:1,wh:0,sw:0,ro:0,y:.33})}
+function setFl(re){const n=1+L[0];if(re)fl=[];while(fl.length<n)fl.push({o:fl.length,x:px+(fl.length?-1:1)*.8,z:pz+.5,vx:0,vz:0,s:fl.length?-1:1,wh:0,sw:0,ro:0,y:.33})}
 function smash(o){obs.splice(obs.indexOf(o),1);visDirty=true;burst(o.x,.6,o.z,['#8a5a2c','#5b3818','#b98a50'],16,5);smoke(o.x,.4,o.z,5,'#6b5a48',.4,.5,1.6);shake=Math.max(shake,.1);sfx('sq');broke++;if(Math.random()<.55)drop(o.x,o.z,1+chap,1);if(Math.random()<.35)drop(o.x+.2,o.z,2)}
 let broke=0;
 function slam(b,v){if(v<3.5)return;sfx('hit');shake=Math.max(shake,.05);if(!BOT)for(let i=0;i<7;i++)pt(0,b.x,b.y,b.z,rnd(3),1+Math.random()*2.5,rnd(3),.02,.3,'#ffcf7a',1,0,8,1);if(L[5]&&b.wh<=0){b.wh=.9;splash(b.x,b.z,11*(1+.45*(L[5]-1))*dmgMul())}}
-function stepFl(b,dt){b.wh-=dt;const R=chR(),br=flR();let rx=b.x-px,rz=b.z-pz,d=Math.hypot(rx,rz)||.001;rx/=d;rz/=d;const vt=rx*(b.vz-pvz)-rz*(b.vx-pvx);if(Math.abs(vt)>1)b.s=vt<0?-1:1;
- if(moving){const V=flV(),a=Math.abs(vt);if(a<V){const g=Math.min(V-a,30*dt)*b.s;b.vx-=rz*g;b.vz+=rx*g}}
- const k=Math.exp(-(moving?.35:3.2)*dt);b.vx*=k;b.vz*=k;b.x+=b.vx*dt;b.z+=b.vz*dt;
+// visée assistée : si un squelette est dans la direction visée, le boulet se cale à sa distance
+function reach(ax,az,R){let w=R;for(const e of ens){if(e.dead||e.age<.4)continue;const x=e.x-px,z=e.z-pz,d=Math.hypot(x,z);if(d<w&&(x*ax+z*az)/(d||1)>.86)w=d}return Math.max(.75,w)}
+function stepFl(b,dt){b.wh-=dt;const R=chR(),br=flR();let rx=b.x-px,rz=b.z-pz,d=Math.hypot(rx,rz)||.001;rx/=d;rz/=d;let ax=ux+ku+gx,az=uz+kw+gz,al=Math.hypot(ax,az);const on=al>.2;b.on=on;if(on){ax/=al;az/=al;if(b.o){ax=-ax;az=-az}const V=flV()*2.1,da=Math.atan2(rx*az-rz*ax,rx*ax+rz*az),want=reach(ax,az,R),vt=clamp(da*R*11,-V,V),vr=clamp((want-d)*9,-V,V),q=Math.min(1,dt*16);b.vx+=(pvx-rz*vt+rx*vr-b.vx)*q;b.vz+=(pvz+rx*vt+rz*vr-b.vz)*q}
+ const k=Math.exp(-(on?0:moving?1.6:3.4)*dt);b.vx*=k;b.vz*=k;b.x+=b.vx*dt;b.z+=b.vz*dt;
  rx=b.x-px;rz=b.z-pz;d=Math.hypot(rx,rz)||.001;if(d>R){rx/=d;rz/=d;b.x=px+rx*R;b.z=pz+rz*R;const vr=(b.vx-pvx)*rx+(b.vz-pvz)*rz;if(vr>0){b.vx-=rx*vr;b.vz-=rz*vr}}
  const X=HWR-br,Z=HLR-br;if(Math.abs(b.x)>X){const v=Math.abs(b.vx);b.x=clamp(b.x,-X,X);if(b.vx*b.x>0){b.vx*=-.15;slam(b,v)}}if(Math.abs(b.z)>Z){const v=Math.abs(b.vz);b.z=clamp(b.z,-Z,Z);if(b.vz*b.z>0){b.vz*=-.15;slam(b,v)}}
  let sp=Math.hypot(b.vx,b.vz);for(let i=obs.length-1;i>=0;i--){const o=obs[i],ox=b.x-o.x,oz=b.z-o.z,q=o.r+br,e=ox*ox+oz*oz;if(e>q*q)continue;if(o.k!='pillar'&&o.k!='none'&&sp>3){smash(o);b.vx*=.8;b.vz*=.8;continue}const l=Math.sqrt(e)||.001,nx=ox/l,nz=oz/l,vn=b.vx*nx+b.vz*nz;b.x=o.x+nx*q;b.z=o.z+nz*q;if(vn<0){b.vx-=1.8*vn*nx;b.vz-=1.8*vn*nz;slam(b,-vn)}}
- sp=Math.hypot(b.vx,b.vz);b.sp=sp;b.ro+=sp*dt/br;b.y+=((br+Math.min(.62,Math.max(0,sp-2)*.09))-b.y)*Math.min(1,dt*9);
+ sp=Math.hypot(b.vx,b.vz);b.sp=sp;b.ro+=sp*dt/br;b.y+=((br+(on?.42:0)+Math.min(.3,Math.max(0,sp-3)*.05))-b.y)*Math.min(1,dt*9);
  if(sp>5&&(b.sw-=dt*sp)<0){b.sw=6.5;sfx('thr')}
- if(sp>1.8){const f=clamp(sp/7,.4,2),D=dmgMul();for(const e of ens){if(e.dead||e.age<.4||e.fc>0||(e.x-b.x)**2+(e.z-b.z)**2>(e.r+br)**2)continue;
-   e.fc=.26;const cr=Math.random()<mCrit()+.1*L[8],w=e.boss||e.k==4?.55:.86,m=e.boss||e.k==4?0:1.15;b.vx*=w;b.vz*=w;hitN++;fired++;hurt(e,17*f*(1+.3*L[1])*D*(cr?2:1),b.vx*m,b.vz*m,cr);if(!BOT&&f>.8)for(let i=0;i<5;i++)pt(0,b.x,b.y+.2,b.z,rnd(4),1+Math.random()*3,rnd(4),.025,.3,'#ffe0a0',1,0,8,1);
+ if(sp>1.8||on){const f=clamp(sp/7,on?.6:.4,2),D=dmgMul();for(const e of ens){if(e.dead||e.age<.4||e.fc>0||(e.x-b.x)**2+(e.z-b.z)**2>(e.r+br)**2)continue;
+   e.fc=.3;const kx0=e.x-px,kz0=e.z-pz,kl=Math.hypot(kx0,kz0)||1;const cr=Math.random()<mCrit()+.1*L[8],w=e.boss||e.k==4?.55:.86,m=e.boss||e.k==4?0:1.15;b.vx*=w;b.vz*=w;hitN++;fired++;hurt(e,17*f*(1+.3*L[1])*D*(cr?2:1),b.vx*m*.8+kx0/kl*m*3,b.vz*m*.8+kz0/kl*m*3,cr);if(!BOT&&f>.8)for(let i=0;i<5;i++)pt(0,b.x,b.y+.2,b.z,rnd(4),1+Math.random()*3,rnd(4),.025,.3,'#ffe0a0',1,0,8,1);
    if(L[3]){let from=e,done=[e];for(let n=0;n<L[3];n++){let t=null,bd=12;for(const o of ens){if(o.dead||o.age<.4||done.includes(o))continue;const q=(o.x-from.x)**2+(o.z-from.z)**2;if(q<bd){bd=q;t=o}}if(!t)break;zaps.push({a:from.x,b:from.z,c:t.x,d:t.z,l:.18});done.push(t);hurt(t,8*f*D);from=t}}
    if(L[13]&&hitN%Math.max(3,8-L[13])==0)splash(b.x,b.z,14*(1+.3*(L[13]-1))*D);if(mode!='play')return}
   for(const q of balls)if((q.x-b.x)**2+(q.z-b.z)**2<(q.r+br+.08)**2)q.l=0}
+ if(d>.6&&(on||sp>4))chainHit(px,pz,b.x,b.z,4*dmgMul(),1);
  if(L[4]&&d>.6)chainHit(px,pz,b.x,b.z,5.5*(1+.4*(L[4]-1))*dmgMul())}
-function chainHit(ax,az,bx,bz,dm){const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz||1;for(const e of ens){if(e.dead||e.age<.4||e.cc>0)continue;const u=clamp(((e.x-ax)*dx+(e.z-az)*dz)/l2,0,1),qx=e.x-ax-dx*u,qz=e.z-az-dz*u;if(qx*qx+qz*qz<(e.r+.12)**2){e.cc=.3;hurt(e,dm)}}}
+function chainHit(ax,az,bx,bz,dm,w){const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz||1;for(const e of ens){if(e.dead||e.age<.4||(w?e.cw:e.cc)>0)continue;const u=clamp(((e.x-ax)*dx+(e.z-az)*dz)/l2,0,1),qx=e.x-ax-dx*u,qz=e.z-az-dz*u;if(qx*qx+qz*qz<(e.r+.12)**2){if(w)e.cw=.5;else e.cc=.3;hurt(e,dm)}}}
 function splash(x,z,d){const R=1.6+.12*Math.min(L[13],6);for(const e of ens)if(!e.dead&&(e.x-x)**2+(e.z-z)**2<(R+e.r)**2){const ex=e.x-x,ez=e.z-z,l=Math.hypot(ex,ez)||1;hurt(e,d,ex/l*6,ez/l*6)}spl.push({x,z,r:R,l:.3});if(!BOT){blast=1;bl0.set(x,1.1,z);smoke(x,.5,z,9,'#3b322e',.5,.55,2.4);for(let i=0;i<6;i++)pt(3,x+rnd(.6),.1,z+rnd(.6),rnd(.6),.6,rnd(.6),.5+Math.random()*.3,.3+Math.random()*.2,'#ffffff',.9,.5,0,2)}if(spl.length>3)spl.shift();burst(x,.4,z,['#ffd23f','#ff7a1a','#ffffff'],14,5);shake=Math.max(shake,.12);sfx('splash')}
 function aimLine(e,T0){const dx=px-e.x,dz=pz-e.z,d=Math.hypot(dx,dz)||1;e.dx=dx/d;e.dz=dz/d;e.a=Math.atan2(dx,dz);e.ll=e.boss?rayWall(e.x,e.z,e.dx,e.dz,e.r):rayLen(e.x,e.z,e.dx,e.dz,e.r);e.tm=T0;e.st=1;tele.push({t:1,x:e.x,z:e.z,dx:e.dx,dz:e.dz,len:e.ll+e.r,w:e.r*2.1,l:T0,m:T0});sfx('warn')}
 function ringB(e,n,off,v,c){for(let i=0;i<n;i++)spit(e.x,e.z,off+i*TAU/n,v,e.dmg*.6,c,.26);sfx('spit')}
@@ -447,7 +450,7 @@ function stepBoss(e,dt,dx,dz,d){const f=e.hp<e.max/2?.75:1,c=e.bk?2:1;
   else if(e.tm<=0){let n=0;for(const o of ens)if(!o.boss&&!o.dead)n++;for(let i=0;i<2+(chap>1)&&n+i<6;i++){const a=Math.random()*TAU,m=mkEn(0,clamp(e.x+Math.cos(a)*1.8,-HWR+.5,HWR-.5),clamp(e.z+Math.sin(a)*1.8,-HLR+.5,HLR-.5));m.xp=0}e.st=0;e.tm=1.3*f}}
  e.x=clamp(e.x,-HWR+e.r,HWR-e.r);e.z=clamp(e.z,-HLR+e.r,HLR-e.r);
  if(d<e.r+PR&&e.cd<=0&&inv<=0){e.cd=.8;hitPlayer(e.dmg)}}
-function stepEn(e,dt){e.age+=dt;e.cd-=dt;e.fc-=dt;e.cc-=dt;e.ht-=dt;e.slow-=dt;e.bc-=dt;e.mv=0;if(e.age<.75)return;
+function stepEn(e,dt){e.age+=dt;e.cd-=dt;e.fc-=dt;e.cc-=dt;e.cw-=dt;e.ht-=dt;e.slow-=dt;e.bc-=dt;e.mv=0;if(e.age<.75)return;
  const dx=px-e.x,dz=pz-e.z,d=Math.hypot(dx,dz)||.001,v=e.sp*(e.slow>0?.6:1);let mx=0,mz=0;e.tm-=dt;
  if(e.boss)return stepBoss(e,dt,dx,dz,d);
  switch(e.k){
@@ -500,7 +503,7 @@ function chips(){$('pw').innerHTML=L.map((l,k)=>l?`<div class="chip"><img alt=""
 function openRest(){mode='rest';endStick();angel.used=true;$('rh').textContent=tr('resth');$('r0').innerHTML=`<img alt="" src="${PICON[12]}"><div><b>${tr('heal')}</b><span>${tr('heald')}</span></div>`;$('r1').innerHTML=`<img alt="" src="${CHICON}"><div><b>${tr('gift')}</b><span>${tr('giftd')}</span></div>`;$('rest').classList.add('on');sfx('lvl')}
 function restPick(i){if(mode!='rest')return;$('rest').classList.remove('on');mode='play';if(i==0){hp=Math.min(maxHp,hp+maxHp*.5);sfx('buy');burst(px,1,pz,['#e8617c','#ffffff'],16,4)}else{cq.push(0);openCards()}hud()}
 // ---------- Partie, fin, accueil, pub ----------
-function newGame(bonus){broke=0;t=0;jx=jz=bx=bz=0;maxHp=hp=mHp();lvl=1;xp=0;kills=0;coinsRun=0;L=Array(NP).fill(0);cq=[];revived=false;inv=0;hurtT=0;quitRun=false;fired=0;hitN=0;trans=0;fxs=[];tutS=S.tut?0:1;tutMove=0;mode='play';setHero();
+function newGame(bonus){broke=0;t=0;jx=jz=ux=uz=bx=bz=gx=gz=0;maxHp=hp=mHp();lvl=1;xp=0;kills=0;coinsRun=0;L=Array(NP).fill(0);cq=[];revived=false;inv=0;hurtT=0;quitRun=false;fired=0;hitN=0;trans=0;fxs=[];tutS=S.tut?0:1;tutMove=0;mode='play';setHero();
  for(const s of['home','over','cards','paus','rest'])$(s).classList.remove('on');buildRoom(1);
  if(bonus){const o=[0,1,2,3,4,5,9,10,13],k=o[Math.random()*o.length|0];L[k]=1;if(!k)setFl();say(tr('bonus',TX['p'+k]),3)}else say('',0);chips();hud()}
 const earn=()=>Math.floor(coinsRun*mCoin());
@@ -528,18 +531,19 @@ $('tu').onclick=()=>{tab=0;sfx('pop');home()};$('th').onclick=()=>{tab=1;sfx('po
 $('rr').onclick=()=>ad(()=>{cards=deal();showCards()});$('r0').onclick=()=>restPick(0);$('r1').onclick=()=>restPick(1);
 $('rev').onclick=()=>ad(revive);$('dbl').onclick=()=>ad(()=>cash(2));$('ok').onclick=()=>cash(1);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-let stk=null;const SK=$('stick'),SR=48;
-function endStick(){stk=null;jx=jz=0;SK.style.display='none'}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!='play'||stk)return;stk={id:e.pointerId,ox:e.clientX,oy:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch{}SK.style.display='block';SK.style.left=e.clientX+'px';SK.style.top=e.clientY+'px';SK.firstChild.style.transform=''});
-cv.addEventListener('pointermove',e=>{if(!stk||e.pointerId!=stk.id)return;let dx=e.clientX-stk.ox,dy=e.clientY-stk.oy;const l=Math.hypot(dx,dy);if(l>SR){stk.ox+=dx*(1-SR/l);stk.oy+=dy*(1-SR/l);dx*=SR/l;dy*=SR/l;SK.style.left=stk.ox+'px';SK.style.top=stk.oy+'px'}jx=dx/SR;jz=dy/SR;SK.firstChild.style.transform=`translate(${dx*.6}px,${dy*.6}px)`});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(stk&&e.pointerId==stk.id)endStick()});
+const SR=46,JS=[{id:null,el:$('stick'),set:(x,z)=>{jx=x;jz=z}},{id:null,el:$('stick2'),set:(x,z)=>{ux=x;uz=z}}];
+function rel(j){j.id=null;j.set(0,0);j.el.className='';j.el.style.left=j.el.style.top='';j.el.firstChild.style.transform=''}
+function endStick(){JS.forEach(rel)}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode!='play')return;const j=JS[e.clientX<W/2?0:1];if(j.id!=null)return;j.id=e.pointerId;j.ox=e.clientX;j.oy=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch{}j.el.className='on';j.el.style.left=j.ox+'px';j.el.style.top=j.oy+'px'});
+cv.addEventListener('pointermove',e=>{const j=JS.find(j=>j.id===e.pointerId);if(!j)return;let dx=e.clientX-j.ox,dy=e.clientY-j.oy;const l=Math.hypot(dx,dy);if(l>SR){j.ox+=dx*(1-SR/l);j.oy+=dy*(1-SR/l);dx*=SR/l;dy*=SR/l;j.el.style.left=j.ox+'px';j.el.style.top=j.oy+'px'}j.set(dx/SR,dy/SR);j.el.firstChild.style.transform=`translate(${dx*.65}px,${dy*.65}px)`});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{const j=JS.find(j=>j.id===e.pointerId);if(j)rel(j)});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-const keys={};const kset=()=>{kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a||keys.q?1:0);kz=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w||keys.z?1:0)};
+const keys={};const kset=()=>{kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a||keys.q?1:0);kz=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w||keys.z?1:0);ku=(keys.l?1:0)-(keys.j?1:0);kw=(keys.k?1:0)-(keys.i?1:0)};
 addEventListener('keydown',e=>{keys[e.key]=1;kset();if(e.key.startsWith('Arrow'))e.preventDefault();if(e.key=='Escape'||e.key=='p')pause()});addEventListener('keyup',e=>{keys[e.key]=0;kset()});addEventListener('blur',()=>{for(const k in keys)keys[k]=0;kset()});
 // ---------- Affichage ----------
 let chM=null;G.mail.scene.traverse(o=>{if(o.isMesh)chM=o});const CHN=new T.InstancedMesh(chM.geometry,chM.material.clone(),110);CHN.frustumCulled=false;CHN.castShadow=true;scene.add(CHN);const cA=new T.Vector3(),cB=new T.Vector3(),cD=new T.Vector3(),cQ=new T.Quaternion(),XA=new T.Vector3(1,0,0);let cn=0;
-function chain(ax,ay,az,bx,by,bz,R){const d=Math.hypot(bx-ax,bz-az),sag=Math.max(0,1-d/R)*1.5+.12,n=Math.min(34,Math.round(R/.105)),pt3=(u,v)=>v.set(ax+(bx-ax)*u,Math.max(.05,ay+(by-ay)*u-4*sag*u*(1-u)),az+(bz-az)*u);
- for(let i=0;i<n&&cn<110;i++){pt3(i/n,cA);pt3((i+1)/n,cB);cD.subVectors(cB,cA);const l=cD.length();cD.divideScalar(l||1);bq.setFromUnitVectors(XA,cD);cQ.setFromAxisAngle(XA,i&1?HX*1.02:.15);bq.multiply(cQ);bm.compose(cA.lerp(cB,.5),bq,bs.set(Math.max(.075,l*.62),.075,.075));CHN.setMatrixAt(cn++,bm)}}
+function chain(ax,ay,az,bx,by,bz,R){const d=Math.hypot(bx-ax,bz-az),sag=Math.max(0,1-d/R)*1.5+.12,n=Math.min(34,Math.round(R/.135)),pt3=(u,v)=>v.set(ax+(bx-ax)*u,Math.max(.05,ay+(by-ay)*u-4*sag*u*(1-u)),az+(bz-az)*u);
+ for(let i=0;i<n&&cn<110;i++){pt3(i/n,cA);pt3((i+1)/n,cB);cD.subVectors(cB,cA);const l=cD.length();cD.divideScalar(l||1);bq.setFromUnitVectors(XA,cD);cQ.setFromAxisAngle(XA,i&1?HX*1.02:.15);bq.multiply(cQ);bm.compose(cA.lerp(cB,.5),bq,bs.set(Math.max(.1,l*.62),.1,.1));CHN.setMatrixAt(cn++,bm)}}
 function drawFl(){cn=0;const h=heroA.root.getObjectByName('handslotr'),hp3=V;heroA.root.updateMatrixWorld();h?h.getWorldPosition(hp3):hp3.set(px,1,pz);const hx=hp3.x,hy=hp3.y,hz=hp3.z,br=flR(),hot=L[4]>0;
  for(const b of fl){const a=Math.atan2(b.x-hx,b.z-hz),o=use('fl',b.x,b.y,b.z,a,br*.93);o.children[0].rotation.set(HX+(b.sp>1?Math.sin(b.ro)*.25:0),0,b.ro*.6);chain(hx,hy,hz,b.x-Math.sin(a)*br,b.y,b.z-Math.cos(a)*br,chR());
   if(hot&&!BOT&&Math.random()<.6){const u=Math.random();pt(3,hx+(b.x-hx)*u,.7,hz+(b.z-hz)*u,0,.8,0,.16,.3,'#ff8a2a',.8,.3,0,1)}}
@@ -589,13 +593,13 @@ function draw(dt){if(visDirty)buildVis();const adt=mode=='play'||mode=='over'||m
  auD.visible=play0&&L[9]>0;if(auD.visible){const r=garR()*(1+Math.sin(clock*6)*.04);auD.position.set(px,.06,pz);auD.scale.setScalar(r);auD.rotation.z=clock}
  splD.forEach((m,i)=>{const s=spl[i];m.visible=!!s;if(s){m.position.set(s.x,.08,s.z);m.scale.setScalar(s.r*(1.05-s.l*1.5));m.material.opacity=s.l*1.6}});
  goD.forEach((m,i)=>{m.visible=gateOpen&&mode=='play';if(m.visible){const b=(clock*1.6+i*.5)%1;m.position.set(0,.08,-HLR+2.3-i*.9-b*.5);m.scale.set(.5,.38,1);m.rotation.z=HX;m.material.opacity=.85*(1-b*.6)}});
- const tc=mode=='play'&&(tutS==1||tutS==2)?'t1':'',TU=$('tut');if(TU.className!=tc){TU.className=tc;$('tutp').textContent=tc?tr('tut'+tutS):''}if(tc&&$('tutp').textContent!=tr('tut'+tutS))$('tutp').textContent=tr('tut'+tutS);
+ const tc=mode=='play'&&(tutS==1||tutS==2)?'t'+tutS:'',TU=$('tut');if(TU.className!=tc){TU.className=tc;$('tutp').textContent=tc?tr('tut'+tutS):''}if(tc&&$('tutp').textContent!=tr('tut'+tutS))$('tutp').textContent=tr('tut'+tutS);
  if(infoT>0){infoT-=dt;if(infoT<=0)$('info').textContent=''}
  fxDraw(mode=='pause'||mode=='cards'||mode=='rest'?0:dt);render()}
 let SLOW=1,last=0,hT=0;function frame(ts){const raw=Math.min(.05,(ts-last)/1e3||0)*SLOW;last=ts;if(!BOT){step(raw/2);step(raw/2);if((hT+=raw)>.2){hT=0;if(mode=='play')hud()}}draw(raw||.016);watch(raw);requestAnimationFrame(frame)}
 buildRoom(1);ens=[];cleared=true;setHero();
 window.horde={step,splash,burst,get gfx(){return GFX.lvl},set gfx(v){GFX.lvl=v;gfx()},get pts(){return pts.length},set slow(v){SLOW=v},newGame,pick,over,revive,cash,buy,hero,home,pause,deal,earn,mcost,hpM,dmM,need,HCOST,gain,restPick,los,
  get mode(){return mode},get t(){return t},get room(){return room},get chap(){return chap},get kind(){return kind},get cleared(){return cleared},get gateOpen(){return gateOpen},get kills(){return kills},get hp(){return hp},set hp(v){hp=v},get maxHp(){return maxHp},get lvl(){return lvl},get xp(){return xp},get pend(){return cq.length},get pos(){return[px,pz]},set pos(v){px=v[0];pz=v[1]},get moving(){return moving},get ens(){return ens},get balls(){return balls},get fl(){return fl},get broke(){return broke},get tele(){return tele},get obs(){return obs},get seeds(){return seeds},get angel(){return angel},get L(){return L},get cards(){return cards},get coinsRun(){return coinsRun},get S(){return S},get fired(){return fired},get tut(){return tutS},get dims(){return{hw:HWR,hl:HLR,gw:GW}},get view(){return{camD,LZ,W,H}},get anim(){return{hero:heroA.cur,ens:ens.map(e=>e.vis&&e.vis.cur),corpses:corpses.length}},get draws(){return draws},get dbg(){return{scene,cam,heroA,T,ren,G}},set camFree(v){camFree=v},
- goRoom(n){buildRoom(n)},spawn(k,x,z){return mkEn(k,x,z)},clearRoom(){for(const e of ens)if(!e.dead)kill(e)},setMove(x,z){bx=x;bz=z},screen(x,z,y=0){V.set(x,y,z).project(cam);return[(V.x+1)/2*W,(1-V.y)/2*H]},keys:Object.fromEntries(Object.entries(LANG).map(([k,v])=>[k,Object.keys(v)])),lang:TX.name,get bot(){return BOT},set bot(v){BOT=v}};
+ goRoom(n){buildRoom(n)},spawn(k,x,z){return mkEn(k,x,z)},clearRoom(){for(const e of ens)if(!e.dead)kill(e)},setMove(x,z){bx=x;bz=z},setBall(x,z){gx=x;gz=z},screen(x,z,y=0){V.set(x,y,z).project(cam);return[(V.x+1)/2*W,(1-V.y)/2*H]},keys:Object.fromEntries(Object.entries(LANG).map(([k,v])=>[k,Object.keys(v)])),lang:TX.name,get bot(){return BOT},set bot(v){BOT=v}};
 new ResizeObserver(layout).observe($('sc'));layout();hud();home();$('load').classList.remove('on');requestAnimationFrame(frame);
 </script></body></html>
