@@ -27,6 +27,6 @@ export function snd(k,v=.6,{p=1,x=0,e=.35,gap=.045,at=0,bus}={}){
 export function mute(m){muted=!!m;if(out)out.gain.value=m?0:.95}
 export function speed(s){if(!wh)return;const k=Math.max(0,Math.min(1,(s-5)/20)),t=AC.currentTime;wh.gain.setTargetAtTime(muted?0:k*k*.5,t,.04);whF.frequency.setTargetAtTime(170+k*900,t,.05)}
 // tambours de guerre : 0 calme, 1 combat, 2 golem
-const PAT=[['x.......x.......','................','................'],['x.....x.x.......','....o.....o..o..','..r...r...r...r.'],['x..x..x.x..x..x.','..o.o..o..o.oooo','r.r.r.r.r.r.r.r.']];
-export function drums(l){lev=l;if(!ready||muted||AC.state!='running')return;const d=60/[72,96,116][lev]/4;if(nextT<AC.currentTime-.3)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.18){const i=beat%16,q=PAT[lev],a=i%8==0?1:.72;if(q[0][i]=='x')snd('kick',.75*a,{at:nextT,bus:mus});if(q[1][i]=='o')snd('tom',.34*(.7+Math.random()*.4),{at:nextT,p:[1,1.26,1.12][beat%3],bus:mus});if(q[2][i]=='r')snd('rim',.1*(.7+Math.random()*.5),{at:nextT,bus:mus});nextT+=d;beat++}}
+const PAT=[['x.......x.......','................','................'],['x.....x...x.....','....o..o....o.oo','....a.......a...'],['x..x..x...x..x..','..o.o..o..o.o.oo','....a.....a.a...']];
+export function drums(l){lev=l;if(!ready||muted||AC.state!='running')return;const d=60/[66,84,100][lev]/4;if(nextT<AC.currentTime-.3)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.18){const i=beat%16,q=PAT[lev],a=i%8==0?1:.75;if(q[0][i]=='x')snd('kick',.8*a,{at:nextT,p:.85,bus:mus});if(q[1][i]=='o')snd('tom',.42*(.7+Math.random()*.4),{at:nextT,p:[.8,.8,1][beat%3],bus:mus});if(q[2][i]=='a')snd('anvil',.2,{at:nextT,bus:mus});nextT+=d;beat++}}
 export const state=()=>({ready,n:NODES.n,k:Object.keys(B).length,ac:AC&&AC.state});

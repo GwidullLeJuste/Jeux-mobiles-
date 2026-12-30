@@ -1,7 +1,5 @@
 import re,json
 src=open('mix.py').read().split("rng=random")[0];exec(src)
-for i,b in enumerate([rd(f'raw/bear_{k}.wav') for k in(1,2,3)]):
-    p=int(np.abs(b).argmax());b=rs(b[max(0,p-int(.75*R)):p+int(.95*R)],.62);b=np.tanh(b/np.abs(b).max()*2.2);n=int(.15*R);b[:n]*=np.linspace(0,1,n);b[-3*n:]*=np.linspace(1,0,3*n);wr(f'out/golem_{i+1}.mp3',b)
 M={};o=[];t=0;gap=np.zeros(int(.12*R))
 for f in sorted(glob.glob('out/*.mp3')):
     n=re.sub(r'(_\d+)?\.mp3$','',os.path.basename(f));a=rd(f)
