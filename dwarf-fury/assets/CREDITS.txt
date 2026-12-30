@@ -21,3 +21,5 @@ Menus (assets/ui/*.webp, *.jpg) : pièces calculées pour ce jeu à partir de ph
 Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly Haven (https://polyhaven.com/license):
 smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
 wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
+
+Dwarf portrait (assets/heros/nain*.webp): rendered for this game with Blender. Body and eyes from MakeHuman (makehumancommunity.org, CC0 1.0), reshaped; leather texture brown_leather by Rob Tuytel, Poly Haven (CC0 1.0).
