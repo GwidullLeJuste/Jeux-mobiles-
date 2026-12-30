@@ -18,8 +18,8 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
  const aimLine=(x,z,a,l,w=.5,col='#fff1c4')=>{line.visible=true;line.position.set(x,.1,z);line.rotation.y=a;line.scale.set(w,1,l);line.material.color.set(col)},aimDisc=(x,z,r,k=1)=>{disc.visible=rim.visible=true;disc.position.set(x,.1,z);rim.position.set(x,.11,z);disc.scale.setScalar(r*k||.01);rim.scale.setScalar(r)};
  const big=()=>1+.22*P[0],far=()=>1+.17*P[1],kick=(x,z)=>{kx+=x;kz+=z};
  // ce qui est touché prend les dégâts : le bois casse, la pierre vole. ok(x,z,rayon) dit si c'est dans le coup
- function touch(ok,y,d,push,o={}){let n=0;const D=typeof d=='function'?d:()=>d;if(!o.bois)for(const e of c.en){if(e.dead||e==o.sauf)continue;const q=e.a.g.position;if(abs(q.y+.8-y)<1.5+(o.h||0)&&ok(q.x,q.z,e.r)){const[fx_,fz_]=push(q.x,q.z),m=D(e,q);hit(e,c.dmg()*m,fx_,5,fz_,1);o.f?.(e,q);if(m>1)c.explo(q);n++}}
-  let w=0;for(const b of c.bl){if(b.dead||(b.wc||0)>c.clock)continue;const q=b.b.position;if(abs(q.y-y)<.75+(o.h||0)&&ok(q.x,q.z,.5)){const[fx_,fz_]=push(q.x,q.z),v=D(null,q);b.wc=c.clock+.12;w=1;n+=.01;if(b.k=='tnt'){b.fu=b.fu||.12;continue}b.pv=(b.pv??(b.k=='stone'?5:1.1))-v;if(b.pv<=0){brk(b);continue}const m=b.k=='stone'?.55:.9;b.b.wakeUp();b.b.velocity.x+=fx_*m;b.b.velocity.z+=fz_*m;b.b.velocity.y+=1.5;snd(b.k=='stone'?'clang':'knock',.45,{x:px(q.x),gap:.08})}}if(w)c.wake();return n}
+ function touch(ok,y,d,push,o={}){let n=0;const D=typeof d=='function'?d:()=>d;if(!o.bois)for(const e of c.en){if(e.dead||e==o.sauf)continue;const q=e.a.g.position;if(min(abs(q.y+.8-y),abs(q.y+.8-y-(c.alt||0)))<1.5+(o.h||0)&&ok(q.x,q.z,e.r)){const[fx_,fz_]=push(q.x,q.z),m=D(e,q);hit(e,c.dmg()*m,fx_,5,fz_,1);o.f?.(e,q);if(m>1)c.explo(q);n++}}
+  let w=0;for(const b of c.bl){if(b.dead||(b.wc||0)>c.clock)continue;const q=b.b.position;if(min(abs(q.y-y),abs(q.y-y-(c.alt||0)))<.75+(o.h||0)&&ok(q.x,q.z,.5)){const[fx_,fz_]=push(q.x,q.z),v=D(null,q);b.wc=c.clock+.12;w=1;n+=.01;if(b.k=='tnt'){b.fu=b.fu||.12;continue}b.pv=(b.pv??(b.k=='stone'?5:1.1))-v;if(b.pv<=0){brk(b);continue}const m=b.k=='stone'?.55:.9;b.b.wakeUp();b.b.velocity.x+=fx_*m;b.b.velocity.z+=fz_*m;b.b.velocity.y+=1.5;snd(b.k=='stone'?'clang':'knock',.45,{x:px(q.x),gap:.08})}}if(w)c.wake();return n}
  const strike=(x,y,z,r,d,vx,vz,w,o)=>touch((a,b,e)=>hypot(a-x,b-z)<r+e,y,d,()=>[vx,vz],o);
  // coup de lame : un secteur devant le nain, avec sa traînée de lumière
  const cone=(p,a,r,h,d,f,o={})=>touch((x,z,e)=>{const X=x-p.x,Z=z-p.z,l=hypot(X,Z);return l<r+e&&(l<.7||abs(wrap(atan2(X,Z)-a))<h+e/max(l,.7))},.9,d,(x,z)=>{const X=x-p.x,Z=z-p.z,l=hypot(X,Z)||1;return[X/l*f,Z/l*f]},o);
@@ -32,14 +32,14 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
  const cible=(p,a,R,h=.6)=>{let b=null,m=1e9;for(const e of c.en){if(e.dead)continue;const q=e.a.g.position,l=hypot(q.x-p.x,q.z-p.z),t=abs(wrap(atan2(q.x-p.x,q.z-p.z)-a));if(l<R+e.r&&(t<h||l<1.2)){const s=l*(1+t*1.6);if(s<m){m=s;b=e}}}return b};
  const vers=(p,e)=>atan2(e.a.g.position.x-p.x,e.a.g.position.z-p.z);
  // projectiles : reste = distance restante, perce = ennemis traversés, suit = cible poursuivie
- let sh=[],dl=[];const apres=(t,f)=>dl.push([t,f]);const tir=o=>{const m=o.l.find(m=>!sh.some(s=>s.m==m));if(!m)return;m.visible=true;m.scale.setScalar(o.sc||1);sh.push({...o,m,vu:new Set()})};
+ let sh=[],dl=[];const apres=(t,f)=>dl.push([t,f]);const tir=o=>{const m=o.l.find(m=>!sh.some(s=>s.m==m));if(!m)return;m.visible=true;m.scale.setScalar(o.sc||1);sh.push({...o,al:c.alt||0,m,vu:new Set()})};
  function tirs(dt){for(let i=dl.length;i--;)if((dl[i][0]-=dt)<=0)dl.splice(i,1)[0][1]();for(let i=sh.length;i--;){const s=sh[i],v=hypot(s.vx,s.vz)||1;let fin=0;const n=max(1,Math.ceil(v*dt/.45)),d=dt/n;for(let j=0;j<n&&!fin;j++){
    if(s.suit){const e=s.suit;if(e.dead)s.suit=cible({x:s.x,z:s.z},atan2(s.vx,s.vz),9,3.2);else{const q=e.a.g.position,a=atan2(s.vx,s.vz),w=wrap(atan2(q.x-s.x,q.z-s.z)-a),b=a+max(-9*d,min(9*d,w));s.vx=sin(b)*v;s.vz=cos(b)*v;s.vy=(q.y+.9-s.y)*6}}
    s.x+=s.vx*d;s.z+=s.vz*d;s.y+=s.vy*d;s.reste-=v*d;
    for(const e of c.en){if(e.dead||s.vu.has(e))continue;const q=e.a.g.position;if(hypot(q.x-s.x,q.z-s.z)<s.r+e.r&&abs(q.y+.9-s.y)<1.25){s.vu.add(e);s.touche?.(e);hit(e,c.dmg()*s.d,s.vx/v*s.f,4,s.vz/v*s.f,1);if(s.d>1)c.explo(q);if(!s.perce--){fin=1;break}}}
    if(s.g)s.vy-=s.g*d;if(!fin)for(const b of c.bl){if(b.dead||s.vu.has(b))continue;const q=b.b.position;if(hypot(q.x-s.x,q.z-s.z)<s.r+.5&&abs(q.y-s.y)<.7){s.vu.add(b);if(b.k=='tnt')b.fu=b.fu||.05;else{b.pv=(b.pv??(b.k=='stone'?5:1.1))-s.d*.8;if(b.pv<=0)brk(b);else{b.b.wakeUp();b.b.velocity.x+=s.vx/v*s.f*.6;b.b.velocity.z+=s.vz/v*s.f*.6;snd('knock',.4,{x:px(q.x)})}}if(!s.passe&&!(b.dead&&s.perce-->0)){fin=1;break}}}
    if(!fin&&!s.passe&&s.y<2.2&&mur(s.x,s.z,.1)){spark(s.x,s.y,s.z,.35);c.rico(s.x,s.z);fin=1}if(s.reste<=0||out(s.x,s.z)||s.y<0)fin=1;if(s.stop?.(s))fin=1}
-  if(fin){s.fin?.(s);s.m.visible=false;sh.splice(i,1);continue}s.m.position.set(s.x,s.y,s.z);if(s.toupie)s.m.rotation.set(PI/2,0,c.clock*22);if(s.tourne){_a.set(s.x+s.vx,s.y+s.vy,s.z+s.vz);s.m.lookAt(_a)}s.trace?.(s,dt)}}
+  if(fin){s.fin?.(s);s.m.visible=false;sh.splice(i,1);continue}s.al*=Math.exp(-4*dt);s.m.position.set(s.x,s.y+s.al,s.z);if(s.toupie)s.m.rotation.set(PI/2,0,c.clock*22);if(s.tourne){_a.set(s.x+s.vx,s.y+s.vy,s.z+s.vz);s.m.lookAt(_a)}s.trace?.(s,dt)}}
  const L=i=>c.L(i),bois=(x,z,r)=>{for(const b of c.bl)if(!b.dead&&hypot(b.b.position.x-x,b.b.position.z-z)<r&&b.k!='stone')brk(b)};const W={
  // GRAPPIN : attrape un ennemi et cogne les autres avec
  grp:{held:[],reset(){S={st:0}},
@@ -60,7 +60,7 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
   co(x,z,r,d,vx,vz,w,sauf){let n=0;for(const e of c.en){if(e.dead||e==sauf||(e.wc||0)>c.clock)continue;const q=e.a.g.position;if(hypot(q.x-x,q.z-z)<r+e.r&&abs(q.y-.1)<1.5){e.wc=c.clock+w;hit(e,c.dmg()*d,vx,5,vz,1);if(d>1)c.explo(q);n++}}
    return n+(touch((a,b,e)=>hypot(a-x,b-z)<r+e,.9,d,()=>[vx,vz],{bois:1})?1:0)},
   hold(e){e.b.position.x=S.x;e.b.position.z=S.z;e.b.velocity.x=e.b.velocity.z=0;e.st=max(e.st||0,.15)},
-  draw(p,a){const m=M.hook;m.visible=true;m.scale.setScalar(big()**.6);if(S.st){m.position.set(S.x,1,S.z);m.rotation.set(PI/2,0,0);m.rotation.z=-atan2(S.x-p.x,S.z-p.z);if(S.st!=4)chain(_a.set(p.x+sin(a)*.4,1.1,p.z+cos(a)*.4),_b.set(S.x,1,S.z))}else{const b=a-1.1;m.position.set(p.x+sin(b)*.65,.95,p.z+cos(b)*.65);m.rotation.set(0,a,PI)}}},
+  draw(p,a){const m=M.hook;m.visible=true;m.scale.setScalar(big()**.6);if(S.st){m.position.set(S.x,1,S.z);m.rotation.set(PI/2,0,0);m.rotation.z=-atan2(S.x-p.x,S.z-p.z);if(S.st!=4)chain(_a.set(p.x+sin(a)*.4,1.1+(c.alt||0),p.z+cos(a)*.4),_b.set(S.x,1,S.z))}else{const b=a-1.1;m.position.set(p.x+sin(b)*.65,.95,p.z+cos(b)*.65);m.rotation.set(0,a,PI)}}},
  // LAMES JUMELLES : quatre coups très rapides ; 12 touches d'affilée et les lames s'embrasent
  twin:{held:[['r','swC',.72],['l','swC',.72]],reset(){S={i:0,f:0,on:0,t:0}},
   C:[['Melee_Dualwield_Attack_Slice',2.6,.21,2.2,1.05,.6,1,3],['Melee_1H_Attack_Slice_Diagonal',2.7,.19,2.2,1.05,.6,-1,3],['Melee_Dualwield_Attack_Stab',3.2,.24,2.9,.42,.95,1,6],['Melee_2H_Attack_Spinning',1.7,.36,2.5,PI,1.15,1,8]],

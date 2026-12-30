@@ -1,7 +1,7 @@
 # npm pack @iconify-json/game-icons, tar xzf, puis lancer ce script dans le même dossier
 import json,re
 i=json.load(open('package/icons.json'))['icons']
-hud=dict(esq='acrobatic',bouge='run',arbre='skills',reg='cog')
+hud=dict(saut='jump-across',esq='acrobatic',bouge='run',arbre='skills',reg='cog')
 pic='meteor-impact enrage lightning-storm running-ninja plant-roots shield-reflect sword-array crossed-axes'.split()
 arm='wrecking-ball harpoon-chain crossed-swords thor-hammer bow-arrow sawed-off-shotgun spell-book'.split()
 tal='- - - - - hourglass ram-profile two-shadows - - - - riposte executioner-hood bleeding-heart angel-wings'.split()
