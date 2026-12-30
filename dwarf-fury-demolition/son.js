@@ -1,4 +1,5 @@
 // Sons du jeu : une seule bande (assets/snd/sons.mp3) découpée en prises, mixée avec panoramique, écho de donjon,
+import{tenace}from'./charger.js';
 // sifflement continu du boulet, ambiance (torches, courant d'air) et tambours qui suivent le combat.
 let AC=null,out,dry,wet,amb,mus,wh,whF,B={},ready=false,last={},prev={},muted=false,beat=0,nextT=0,lev=0;
 const NODES={max:26,n:0};
@@ -13,7 +14,7 @@ export function wake(){
  amb=AC.createGain();amb.gain.value=.5;amb.connect(out);mus=AC.createGain();mus.gain.value=.5;mus.connect(dry);const ms=AC.createGain();ms.gain.value=.5;mus.connect(ms).connect(wet);
  // souffle du boulet
  const nb=AC.createBuffer(1,R*2,R),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;whF=AC.createBiquadFilter();whF.type='bandpass';whF.Q.value=1.3;whF.frequency.value=200;wh=AC.createGain();wh.gain.value=0;ns.connect(whF).connect(wh).connect(dry);ns.start();
- Promise.all([fetch('assets/snd/sons.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)),fetch('assets/snd/sons.json').then(r=>r.json())]).then(([a,m])=>{const s=a.getChannelData(0),r=a.sampleRate;for(const k in m)B[k]=m[k].map(([t,d])=>{const o=Math.floor(t*r),n=Math.floor(d*r),x=s.slice(o,o+n);
+ Promise.all([tenace('assets/snd/sons.mp3').then(b=>AC.decodeAudioData(b.buffer)),tenace('assets/snd/sons.json').then(b=>JSON.parse(new TextDecoder().decode(b)))]).then(([a,m])=>{const s=a.getChannelData(0),r=a.sampleRate;for(const k in m)B[k]=m[k].map(([t,d])=>{const o=Math.floor(t*r),n=Math.floor(d*r),x=s.slice(o,o+n);
    if(k=='fire'||k=='wind'){const f=Math.floor(r*.4),q=x.slice(0,n-f);for(let i=0;i<f;i++){const u=i/f;q[i]=q[i]*Math.sqrt(u)+x[n-f+i]*Math.sqrt(1-u)}const c=AC.createBuffer(1,q.length,r);c.copyToChannel(q,0);return c}
    const c=AC.createBuffer(1,x.length,r);c.copyToChannel(x,0);return c});ready=true;bed('fire',.3);bed('wind',.2);nextT=AC.currentTime+.1}).catch(()=>{});
 }

@@ -1,5 +1,5 @@
 // Rendu réaliste : matières photo projetées (grain, relief, rugosité), carte d'environnement, reflet au sol, occlusion, halo, brume, étalonnage.
-import * as T from 'three';
+import * as T from 'three';import{adresse}from'./charger.js';
 const TN=['stone','wood','cloth','metal'],V2=()=>new T.Vector2();
 // genre de matière selon le modèle : 0 sol, 1 pierre, 2 objets, 3 personnages et armes, 4 végétation, 5 cristal
 export const genre=k=>/^(floor|dirt|dirtR)$/.test(k)?0:/^(wall|wcr|wga|wsh|wca|door|pillar|column|rk|rub|bricks)/.test(k)?1:/^(tree|bare|bush|grass)/.test(k)?4:/^gem/.test(k)?5:/^(barrel|box|book|candle|barr|banner|torch|chest|coin|gbars|shield)/.test(k)?2:3;
@@ -46,8 +46,8 @@ const MAP=`#include <map_fragment>
  diffuseColor.rgb*=clamp(1.+(d-.5)*k*2.6,.25,1.9);gR=clamp(gR+(.5-d)*.5,.08,1.);gG*=gB;
  if(uKp>.5){gR=clamp(roughness+(.5-d)*.35,.06,1.);gM=metalness;}}`;
 export async function rendu({ren,scene,cam,G,cls,sun}){
- const TEX=await(async()=>{const im=await Promise.all(TN.map(n=>fetch('assets/tex/'+n+'.jpg').then(r=>{if(!r.ok)throw r;return r.blob()}).then(b=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=URL.createObjectURL(b)}))));
-  const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(N*N*4*4);im.forEach((i,k)=>{x.drawImage(i,0,0,N,N);d.set(x.getImageData(0,0,N,N).data,k*N*N*4);URL.revokeObjectURL(i.src)});
+ const TEX=await(async()=>{const im=await Promise.all(TN.map(n=>new Promise((y,z)=>{const i=new Image();i.onload=()=>y(i);i.onerror=()=>z(Error('image '+n));i.src=adresse('assets/tex/'+n+'.jpg')})));
+  const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true}),d=new Uint8Array(N*N*4*4);im.forEach((i,k)=>{x.drawImage(i,0,0,N,N);d.set(x.getImageData(0,0,N,N).data,k*N*N*4);});
   const t=new T.DataArrayTexture(d,N,N,4);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t})();
  const U={uDet:{value:TEX},uCls:{value:cls},uRef:{value:null},uRM:{value:new T.Matrix4()},uRK:{value:0},uWet:{value:0},uIce:{value:0},uMist:{value:0},uRim:{value:new T.Color()},uSunV:{value:new T.Vector3()},uSunC:{value:new T.Color()}},SC=[1.9,1.9,1.3,.85,1.1,1.6];
  const pc=T.Material.prototype.clone;
