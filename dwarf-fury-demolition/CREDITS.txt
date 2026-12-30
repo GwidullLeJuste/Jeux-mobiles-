@@ -1,4 +1,4 @@
-Dwarf Fury Demolition : crédits
+Tumblekeep : crédits
 Personnages, animations, donjon, armes, objets : KayKit par Kay Lousberg (kaylousberg.com), CC0.
 Boulet et maillon de chaîne : fabriqués pour le jeu.
 Physique : cannon-es 0.20.0 (pmndrs), licence MIT, https://github.com/pmndrs/cannon-es
