@@ -28,3 +28,5 @@ Samouraï : "Shadowflame Samurai" par dark_igorek, https://sketchfab.com/3d-mode
 Roi : "Armored King" par Calviking073, https://sketchfab.com/3d-models/e3978fb660cf47278485d44eeba488ef
 Garde dorée : "Armored Guard Knight Rig" par DM-913, https://sketchfab.com/3d-models/b7bba7eddb13470b88eb8b24531cb6b3
 Viking : "Viking - rigged for animation" par Andy Woodhead, https://sketchfab.com/3d-models/79321179bafb4d558f0cd6a4a014ba9a
+
+Icônes des boutons et de l'arbre : game-icons.net, par Lorc, Delapouite et contributeurs, licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), sans modification du dessin.

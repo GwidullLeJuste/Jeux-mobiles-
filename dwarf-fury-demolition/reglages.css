@@ -14,3 +14,5 @@
 .gh{position:absolute;width:124px;height:124px;margin:-62px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;box-shadow:inset 0 0 0 2px #ffffff8c;font-size:19px;text-shadow:0 2px 3px #000;touch-action:none;cursor:grab}.gh.g2{width:72px;height:72px;margin:-36px;font-size:15px}.gh.g3{width:78px;height:78px;margin:-39px;font-size:16px}.gh.sel{background:#ffb03c66;box-shadow:inset 0 0 0 3px #ffc55e}
 #regl>div{gap:5px;padding:8px 20px 10px;max-width:660px}#regl h2{font-size:29px}.gw{gap:6px 18px}.gw .sg button{min-height:40px}#g4{min-height:44px}#gn{min-height:0;font-size:16px;margin:2px 0}#go{padding:9px}
 #dsp{background:#120d14f0}
+
+.st u{color:#fff;display:grid;place-items:center}.st u svg,#s1 u svg{display:block!important;position:static;width:32px;margin:0;animation:none;opacity:.8;filter:drop-shadow(0 1px 2px #0009)}#ds svg,#pw svg,#tk svg,#tr button svg{color:#fff;filter:drop-shadow(0 1px 2px #0009)}#ds svg{opacity:.95}#ds.no svg{opacity:.35}#pw svg{opacity:.9}#tk svg{opacity:.9}

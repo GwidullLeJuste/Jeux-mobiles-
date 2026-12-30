@@ -1,21 +1,12 @@
 // Arbre de compétences : la forme de l'arme (trois au choix, une seule par partie), la roulade, les éléments, le risque.
 // Un point à la première salle, puis toutes les deux salles, un de plus par salle d'élite, deux de plus par golem. Tout repart de zéro à chaque partie. Compétence = branche*4 + rang ; la case 3 est vide.
+import{ico,HUD,TAL,FORM}from'./icones.js';
 const U=(...a)=>a;
 export const COL=['#ff9a3a','#45c8e8','#a67bff','#f0524a'],MAX=5;
 // effet total selon le niveau : 1, puis +0,5 par niveau
 export const eff=n=>n?1+.5*(n-1):0;
-// dessins : tracés blancs sur la couleur de la branche, boîte 48 x 48
-const D=['M24 6c3 8 11 11 11 21a11 11 0 0 1-22 0c0-6 4-8 5-13 4 2 5 5 5 8 3-4 3-10 1-16z',
-'M5 17h12M3 25h10M7 33h10M22 12l12 12-12 12M33 12l11 12-11 12','M24 4l5 12 12-5-5 12 9 5-12 3 2 12-11-7-11 7 2-12-12-3 9-5-5-12 12 5z','M24 41C9 30 6 23 6 17c0-9 12-13 18-3 6-10 18-6 18 3 0 6-3 13-18 24zM24 30v-9',
-'M28 4 11 27h11l-4 17 19-25H26z','M4 17h11M3 25h8M6 33h9M34 5 21 25h9l-4 18 17-24H33z','M12 26a8 8 0 0 1 2-16 11 11 0 0 1 20 1 8 8 0 0 1 2 15zM26 27l-6 9h7l-4 9','M3 24c9-15 33-15 42 0-9 15-33 15-42 0zM26 15l-7 10h9l-5 8',
-'M24 4v40M7 14l34 20M41 14 7 34M18 7l6 6 6-6M18 41l6-6 6 6','M4 17h9M3 25h7M6 33h9M31 7v34M16 16l30 17M46 16 16 33','M4 17h25a6 6 0 1 0-6-6M4 25h35a6 6 0 1 1-6 6M4 33h18a5 5 0 1 1-5 5','M24 4l6 15-6 9-6-9zM8 20l10 12-1 12-9-9zM40 20 30 32l1 12 9-9z',
-'M4 34h40M24 34l-5-9 7-6-4-14M9 26l-3-7M39 26l3-7M12 42h24','M24 4l17 6v12c0 11-7 18-17 22C14 40 7 33 7 22V10z','M24 5c8 11 14 17 14 25a14 14 0 0 1-28 0c0-8 6-14 14-25zM24 23v14M17 30h14','M5 41 20 24 5 8M20 24h22M33 14l10 10-10 10',
-// l'arbre lui-même
-'M24 44V20M24 34 11 24M24 30l13-10M24 4v0M9 18v0M39 14v0',
-'M17 10a6 6 0 1 0 .1 0M7 40c0-14 20-14 20 0M31 8a6 6 0 1 1-1 12M33 27c6 1 8 6 8 13','M24 7a17 17 0 1 0 .1 0M24 14v11l8 5','M4 24h26M21 12l13 12-13 12M43 9v30','M39 5 18 28M11 25l12 12M16 32 7 41','M24 5a15 15 0 0 0-9 27v9h18v-9a15 15 0 0 0-9-27zM18 21v2M30 21v2M24 34v6','M24 43V16M12 27 24 14l12 13M10 6h28'];
-// dessin de chaque case ; ceux des formes dépendent de l'arme
-const DI=[0,0,0,0,17,18,19,1,0,8,4,11,20,21,3,22,16],DF_=[[0,2,10],[15,10,2],[1,10,15],[12,15,10],[6,1,2],[2,15,0],[0,8,4]];
-export const glyph=(i,w=0)=>`<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="${D[i<3?DF_[w][i]:DI[i]]}"/></svg>`;
+// dessin de chaque case (icones.js) ; ceux des formes dépendent de l'arme
+export const glyph=(i,w=0)=>ico(i==16?HUD.arbre:i<3?FORM[w][i]:TAL[i]);
 // place des compétences dans l'arbre (en % de la largeur, en px depuis le haut) : quatre branches qui poussent de gauche à droite depuis le même tronc
 export const POS=[...Array(16)].map((_,i)=>{const f=i>>2,r=i&3;return[17+r*(f?25:37),33+f*66]});
 export const BT={
