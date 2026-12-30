@@ -29,5 +29,18 @@ export function mute(m){muted=!!m;if(out)out.gain.value=m?0:.95}
 export function speed(s){if(!wh)return;s=+s||0;const k=Math.max(0,Math.min(1,(s-5)/20)),t=AC.currentTime;wh.gain.setTargetAtTime(muted?0:k*k*.5,t,.04);whF.frequency.setTargetAtTime(170+k*900,t,.05)}
 // tambours de guerre : 0 calme, 1 combat, 2 golem
 const PAT=[['x.......x.......','................','................'],['x.....x...x.....','....o..o....o.oo','....a.......a...'],['x..x..x...x..x..','..o.o..o..o.o.oo','....a.....a.a...']];
-export function drums(l){lev=l;if(!ready||muted||AC.state!='running')return;const d=60/[66,84,100][lev]/4;if(nextT<AC.currentTime-.3)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.18){const i=beat%16,q=PAT[lev],a=i%8==0?1:.75;if(q[0][i]=='x')snd('kick',.8*a,{at:nextT,p:.85,bus:mus});if(q[1][i]=='o')snd('tom',.42*(.7+Math.random()*.4),{at:nextT,p:[.8,.8,1][beat%3],bus:mus});if(q[2][i]=='a')snd('anvil',.2,{at:nextT,bus:mus});nextT+=d;beat++}}
-export const state=()=>({ready,n:NODES.n,k:Object.keys(B).length,ac:AC&&AC.state});
+export function drums(l){lev=l;if(G)return;if(!ready||muted||AC.state!='running')return;const d=60/[66,84,100][lev]/4;if(nextT<AC.currentTime-.3)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.18){const i=beat%16,q=PAT[lev],a=i%8==0?1:.75;if(q[0][i]=='x')snd('kick',.8*a,{at:nextT,p:.85,bus:mus});if(q[1][i]=='o')snd('tom',.42*(.7+Math.random()*.4),{at:nextT,p:[.8,.8,1][beat%3],bus:mus});if(q[2][i]=='a')snd('anvil',.2,{at:nextT,bus:mus});nextT+=d;beat++}}
+// ---------- musique : chaque scène est une boucle ; les pistes d'un même groupe jouent ensemble et se fondent l'une dans l'autre ----------
+// composée par outils/musique.py ; les mp3 ont 0,25 s de marge circulaire de chaque côté, la boucle se fait à l'intérieur
+const PI_={titre:['titre','menu'],menu:['titre','menu'],fond:['fond','combat'],combat:['fond','combat'],boss:['boss']},DU={titre:48,menu:48,fond:38.4,combat:38.4,boss:100/3},
+ VO={titre:{titre:.85},menu:{menu:.8},fond:{fond:.62},combat:{fond:.5,combat:.42},boss:{boss:.6}};
+let sc=null,G=null,bm=null,sans=false,demande=0;const OC={};
+export function musique(off){sans=!!off;if(bm&&AC)bm.gain.setTargetAtTime(sans?0:1,AC.currentTime,.15)}
+function fonds(){if(G)for(const n in G.g)G.g[n].gain.setTargetAtTime(VO[sc][n]||0,AC.currentTime,sc=='combat'?.35:.7)}
+export function scene(s){if(!AC||AC.state!='running'||s==sc||!PI_[s])return;const v=PI_[s];sc=s;if(G?.c==v.join())return fonds();
+ const o=G,k=++demande;G=null;if(o){const t=AC.currentTime;for(const n in o.g){o.g[n].gain.cancelScheduledValues(t);o.g[n].gain.setTargetAtTime(0,t,.3);o.s[n].stop(t+1.6)}}
+ if(!bm){bm=AC.createGain();bm.gain.value=sans?0:1;bm.connect(out)}
+ Promise.all(v.map(async n=>{const b=OC[n]??=await tenace(`assets/snd/m-${n}.mp3`);return AC.decodeAudioData(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength))})).then(l=>{if(k!=demande)return;const t=AC.currentTime+.06;G={c:v.join(),g:{},s:{}};v.forEach((n,i)=>{const q=AC.createBufferSource(),g=AC.createGain();q.buffer=l[i];q.loop=true;q.loopStart=.25;q.loopEnd=.25+DU[n];g.gain.value=0;q.connect(g).connect(bm);q.start(t,.25);G.g[n]=g;G.s[n]=q});fonds()}).catch(()=>{if(k==demande)sc=null})}
+// l'appli passe à l'arrière-plan : silence
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
+export const state=()=>({ready,n:NODES.n,k:Object.keys(B).length,sc,joue:G&&Object.fromEntries(Object.entries(G.g).map(([n,g])=>[n,+g.gain.value.toFixed(2)])),ac:AC&&AC.state});

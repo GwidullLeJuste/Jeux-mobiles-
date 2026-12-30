@@ -30,3 +30,5 @@ Garde dorée : "Armored Guard Knight Rig" par DM-913, https://sketchfab.com/3d-m
 Viking : "Viking - rigged for animation" par Andy Woodhead, https://sketchfab.com/3d-models/79321179bafb4d558f0cd6a4a014ba9a
 
 Icônes des boutons et de l'arbre : game-icons.net, par Lorc, Delapouite et contributeurs, licence CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), sans modification du dessin.
+
+Musiques (assets/snd/m-*.mp3) : composées pour Tumble Keep (outils/musique.py), jouées avec la banque de sons MuseScore General, licence MIT : adaptation (c) 2018-2021 S. Christian Collins, d'après FluidR3 Mono (c) 2014-2017 Michael Cowgill, FluidR3 GM (c) 2000-2002, 2008 Frank Wen, Temple Blocks (c) 2002 Ethan Winer, Drumline Cymbals (c) 2016 Michael Schorsch ; certaines prises en CC0 ou domaine public.
