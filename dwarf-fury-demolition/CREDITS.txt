@@ -9,5 +9,7 @@ Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly 
 smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
 wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
 
-Ennemis (assets/m/r-*.glb) : fabriqués pour le jeu sur le corps MakeHuman (CC0 1.0), avec le squelette d'animation KayKit (CC0).
-Os des squelettes : Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Modified by open-anatomy-3d (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0. Modifiés à nouveau pour ce jeu (formes simplifiées, matières, équipement).
+Ennemis (assets/m/n-*.glb), posés sur le squelette d'animation KayKit (CC0) et allégés pour ce jeu :
+Gobelin et sorcier : Puglin et Imp, Bestiary - Dungeon Monsters Kit (version gratuite) par Quaternius, Quaternius Asset License 1.0, https://quaternius.com/license.html
+Squelette, golem, gobelin bricoleur : Skeleton Warrior, Stone Golem, Goblin Tinkerer par Grab3D (grab3d.com), CC0 1.0, faits avec l'aide d'une IA.
+Orc : Orc Cook, free-rigged-game-characters par Almighty (almighty.you), CC0 1.0, fait avec l'aide d'une IA.
