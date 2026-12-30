@@ -20,17 +20,19 @@ async function canal(nom,rx,mort){
 export async function lien(code,hote,cb){
  const moi=Math.random().toString(36).slice(2,9),MAX=3700;let pair=null,n=0,vuN=0,ack=0,base=1,q=[],vu=0,fin=0,c=null;
  const perdu=()=>{if(fin)return;D.ferme();cb.perdu()};
+ // ce qui arrive avant que la partie soit ouverte ici attend son tour, sinon la première salle se perd
+ let att=[];const joue=e=>{if(att)return att.push(e);try{cb.ev(e)}catch(x){console.error(x)}};
  function rx(m){if(fin||!m||typeof m!='object'||m.t==moi)return;
   if(!pair){if(hote?m.r=='g'&&!m.p:m.r=='h'&&m.p==moi)pair=m.t;else{if(!hote&&m.r=='h'&&m.p)cb.plein();return}vu=performance.now();cb.ok()}
   if(m.t!=pair||!(m.n>vuN))return;vuN=m.n;vu=performance.now();
   if(m.a>=base){q.splice(0,m.a-base+1);base=m.a+1}
-  if(Array.isArray(m.v))for(let i=0;i<m.v.length;i++)if(m.q+i==ack+1){ack++;try{cb.ev(m.v[i])}catch(e){console.error(e)}if(fin)return}
-  if(m.s)try{cb.etat(m.s)}catch(e){console.error(e)}}
+  if(Array.isArray(m.v))for(let i=0;i<m.v.length;i++)if(m.q+i==ack+1){ack++;joue(m.v[i]);if(fin)return}
+  if(m.s&&!att)try{cb.etat(m.s)}catch(e){console.error(e)}}
  function pousse(){if(fin||!c)return;if(document.hidden&&pair)return;
   const v=[];let l=120;for(const e of q){const k=JSON.stringify(e).length+1;if(l+k>2900&&v.length)break;l+=k;v.push(e)}
   c.post({t:moi,r:hote?'h':'g',p:pair,n:++n,a:ack,q:base,v,s:pair?cb.lit(MAX-l):null});
   if(pair&&performance.now()-vu>10000)perdu()}
- const D={hote,on:()=>pair,envoie(e){if(!fin)q.push(e)},ferme(t=0){if(fin)return;if(t)pousse();fin=1;clearInterval(iv);setTimeout(()=>c?.ferme(),t)}};
+ const D={hote,on:()=>pair,pret(){const l=att||[];att=null;for(const e of l)if(!fin)joue(e)},envoie(e){if(!fin)q.push(e)},ferme(t=0){if(fin)return;if(t)pousse();fin=1;clearInterval(iv);setTimeout(()=>c?.ferme(),t)}};
  let iv=0;c=await canal('tk-'+code,rx,perdu);if(fin){c.ferme();return D}iv=setInterval(pousse,66);pousse();return D}
 // ---------- le salon ----------
 // part(lien) est appelé quand les deux joueurs sont reliés
@@ -38,7 +40,7 @@ export function salon({L,snd,retour,cb,part}){const e=document.createElement('di
  const[h,p,q,b]=e.firstChild.children;let l=null,tent=0,lance=0;h.textContent=L.t;b.textContent=L.q;
  const but=(t,c,f)=>{const o=document.createElement('button');o.className=c;o.textContent=t;o.onclick=f;q.append(o);return o},vide=t=>{q.textContent='';q.className='';p.textContent=t;p.className=''};
  const coupe=()=>{tent++;l?.ferme();l=null};
- const reussi=()=>{lance=1;p.textContent=L.o;p.className='ok';snd('win',.5);setTimeout(()=>{const o=l;l=null;lance=0;e.classList.remove('on');part(o)},700)};
+ const reussi=()=>{lance=1;p.textContent=L.o;p.className='ok';snd('win',.5);setTimeout(()=>{const o=l;l=null;lance=0;e.classList.remove('on');part(o);o.pret()},700)};
  const relie=async(code,hote,rate)=>{const t=++tent;try{const o=await lien(code,hote,{...cb,ok:()=>t==tent&&reussi(),plein:()=>t==tent&&rate(L.f),perdu:()=>t==tent&&l?rate(L.n):cb.perdu()});if(t!=tent)return o.ferme();l=o;return 1}catch(x){if(t==tent)rate(L.u)}};
  function debut(){coupe();vide('');q.className='d2';but(L.c,'b p',cree);but(L.j,'b',tape)}
  function cree(){const c=String(1000+Math.floor(Math.random()*9000));vide(L.d);q.className='dc';for(const x of c){const s=document.createElement('b');s.textContent=x;q.append(s)}const a=document.createElement('p');a.textContent=L.a;q.append(a);relie(c,1,m=>{vide(m);p.className='ko'})}

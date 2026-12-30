@@ -3,7 +3,7 @@
 // Après les six mondes vient la forteresse elle-même, puis une nouvelle évasion, tirée à nouveau. En duo, l'hôte envoie sa graine.
 let G=1,G0=1,PL=[],ev0=0,donjon=0;export const graine=(s,d=0)=>{G=G0=s>>>0||1;donjon=d;PL=[];ev0=0},tirage=()=>[G0,donjon];
 const hz=()=>{G=(G+0x6D2B79F5)>>>0;let t=Math.imul(G^G>>>15,1|G);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function salle(n){while(PL.length<n){const o=[0,1,2,3,4,5];for(let i=6;--i;){const k=hz()*(i+1)|0;[o[i],o[k]]=[o[k],o[i]]}if(donjon&&!ev0){o.splice(o.indexOf(0),1);o.unshift(0)}for(const m of o){const l=4+(hz()*3|0);for(let i=0;i<l;i++)PL.push({m,i,b:i==l-1?m+1:0,e:ev0})}PL.push({m:0,i:0,b:7,e:ev0});ev0++}return PL[n-1]}
+function salle(n){n=Math.max(1,n);while(PL.length<n){const o=[0,1,2,3,4,5];for(let i=6;--i;){const k=hz()*(i+1)|0;[o[i],o[k]]=[o[k],o[i]]}if(donjon&&!ev0){o.splice(o.indexOf(0),1);o.unshift(0)}for(const m of o){const l=4+(hz()*3|0);for(let i=0;i<l;i++)PL.push({m,i,b:i==l-1?m+1:0,e:ev0})}PL.push({m:0,i:0,b:7,e:ev0});ev0++}return PL[n-1]}
 export const finale=n=>salle(n).b==7,garde=n=>salle(n).b>0,monde=n=>salle(n).m,evasion=n=>salle(n).e,numero=n=>salle(n).b,rang=n=>salle(n).i;
 // 0 squelette, 2 costaud, 4 mage, 5 maçon, 6 gobelin, 7 orc, 8 sorcier, 9 ogre, 10 élémentaire, 11 zombie, 12 yéti, 13 araignée. Une liste par salle du monde
 export const VIE=[
