@@ -30,4 +30,4 @@
 .etroit #tree>div{grid-template-columns:minmax(0,1fr) 180px;gap:7px 10px;padding-left:calc(10px + var(--l));padding-right:calc(10px + var(--r))}.etroit #tr>div,.etroit #tr>div.f3{gap:5px;grid-template-columns:62px repeat(4,minmax(0,1fr))}.etroit #tr>div.f3{grid-template-columns:62px repeat(3,minmax(0,1fr))}
 .etroit #tr h4{font-size:11px;padding-left:5px}.etroit #tr button{font-size:11.5px;letter-spacing:-.2px}
 .etroit #dp{width:min(500px,74%)}
-.mini #s0{left:70px}
+.mini #s0{left:70px}.mini #jp{left:117px}
