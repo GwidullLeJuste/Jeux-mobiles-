@@ -11,6 +11,9 @@
 /* une braise avance sur un fil de fer */
 #lb{position:absolute;inset:0;overflow:visible;background:linear-gradient(90deg,#7a2c0c,#ff8a3a 92%,#ffe2b0);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s ease-out;box-shadow:0 0 14px #ff6a22b0}
 #lp{grid-row:1;grid-column:2;font:700 19px/1.2 Gr,serif;color:#ffb27a;margin-bottom:9px;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
+#lx{position:absolute;z-index:1;left:50%;bottom:calc(78px + var(--b));transform:translateX(-50%);padding:9px 26px 11px;border-radius:14px;background:#0a0d12b8;border:1px solid #ffb27a80;font:700 25px/1.1 Gr,serif;color:#fff;white-space:nowrap;display:none;pointer-events:none}
+#ld.tap #lx{display:block;animation:lx 1.3s ease-in-out infinite alternate}#ld.ko #lx{display:none}
+@keyframes lx{from{opacity:.72}to{opacity:1;border-color:#ffb27a}}
 #ld.ko #lb{background:#d3261a;transform:none}#ld.ko{cursor:pointer}
 @media (prefers-reduced-motion:reduce){#li,#lg{animation:none}}
 
