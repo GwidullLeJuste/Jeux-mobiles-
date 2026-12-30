@@ -29,3 +29,4 @@ body{color:var(--tx)}
 @media (prefers-reduced-transparency:reduce){.dlg>div,#hb{background:#262230;-webkit-backdrop-filter:none;backdrop-filter:none}}
 #shop #sh1{gap:6px}#shop #sh1 button{padding:11px 11px}#so{margin-left:4px}
 #shop{padding-top:6px;padding-bottom:6px}#shop>div{padding:10px 16px 12px}#shop #sh1{margin-bottom:8px}#shop #sd{padding:10px 14px;gap:5px;min-height:0}
+#home h1{font-size:calc(70px*var(--k,1))}
