@@ -19,4 +19,12 @@ CC0 packs by KayKit (Kay Lousberg) and Kenney and repacks them as binary glTF in
 Sounds in assets/snd: made with earshot (github.com/Leonxlnx/earshot), generated for this game,
 then trimmed and converted to mono 64 kbit/s MP3 with ffmpeg.
 
-Code: three.js r160 (MIT), loaded from jsDelivr. Fonts: Baloo 2 and Titan One (SIL Open Font License), Google Fonts.
+Code: three.js r160 (MIT), loaded from jsDelivr. Fonts: Baloo 2 and  (SIL Open Font License), Google Fonts.
+
+--- Version 2 additions ---
+Extra models (CC0): Kenney Food Kit (meat-cooked, tajine, pudding, pineapple); KayKit Dungeon Remastered (banner-shield-yellow, banner-pattern-b-blue, floor-tile-large); KayKit Adventurers alternate character textures.
+Extra sounds (pour, cheer, bard, order): made with the earshot sound library, same terms as the other sounds above.
+Menu fonts (assets/ui/fonts): DynaPuff and Mochiy Pop One, SIL Open Font License 1.1 (licence texts in that folder). The earlier Google Fonts (Baloo 2, Titan One) are no longer used.
+Surface grain and relief (assets/tex): made from CC0 1.0 photo textures by Poly Haven (https://polyhaven.com/license):
+smooth_concrete_floor (Dimitrios Savva), clay_plaster (Amal Kumar), oak_wood_planks (Dimitrios Savva), walnut_veneer (Jenelle van Heerden),
+wool_boucle and rough_linen (colormass, Rico Cilliers), brown_leather (Rob Tuytel). Taken from the npm package fitout-assets 1.2.0 (CC0) and combined for this game.
