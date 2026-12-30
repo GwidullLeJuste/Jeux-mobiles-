@@ -51,6 +51,11 @@ export function decors({G,BX,scene,mat,TEX,DM}){
 void main(){float r=length(u)+(n(w.xz*1.8)-.5)*.34;if(r>.93)discard;float a=n(w.xz*1.5+vec2(t*.16,-t*.1)),b=n(w.xz*3.4-vec2(t*.12,t*.2));float k=smoothstep(.35,.75,a*.6+b*.4);vec3 c=mix(vec3(1.,.55,.08),vec3(.75,.10,.01),k);c=mix(c,vec3(.10,.03,.02),smoothstep(.62,.72,a*.55+b*.45));c=mix(c,vec3(.13,.05,.04),smoothstep(.80,.92,r));gl_FragColor=vec4(c*vec3(3.2,1.25,.6)*(1.-.75*smoothstep(.62,.72,a*.55+b*.45)),1.);
 #include <colorspace_fragment>
 }`}),disc=new T.CircleGeometry(1.15,40).rotateX(-HX);
+// un trou : le disque montre l'intérieur d'un puits, calculé d'après l'angle de la caméra
+ const trouM=[],trouF=c=>new T.ShaderMaterial({uniforms:{c:{value:new T.Color(c)}},transparent:true,depthWrite:false,vertexShader:lavaM.vertexShader+'',fragmentShader:`uniform vec3 c;varying vec2 u;varying vec3 w;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float l=length(u),g=l+(n(w.xz*3.)-.5)*.16;if(g>1.02)discard;vec3 d=normalize(w-cameraPosition);vec2 p=u*min(1.,.9/l);float a=dot(d.xz,d.xz),b=dot(p,d.xz),q=(-b+sqrt(max(0.,b*b-a*(dot(p,p)-.82))))/a,y=-q*d.y;vec2 k=p+d.xz*q;float t=atan(k.y,k.x)*3.2,o=floor(y*3.2),j=t*1.6+mod(o,2.)*.5,m=min(smoothstep(0.,.07,fract(y*3.2)),smoothstep(0.,.05,fract(j)));vec3 e=c*(.35+.5*h(vec2(floor(j),o)))*(.45+.55*m)*(.75+.35*n(k*9.+y*7.));e*=exp(-y*1.15)*.75;float z=smoothstep(.86,.93,g);e=mix(e,c*(.35+.45*n(w.xz*7.)),z);gl_FragColor=vec4(e,1.-smoothstep(.97,1.02,g));
+#include <colorspace_fragment>
+}`});
  return{torches:()=>cur?.torches||[],floors,lavaM,at,tinted,
   set(e){cur&&(cur.visible=false);cur=halls[e]??=hall(e);cur.visible=true},
-  pool(x,z,r){const m=new T.Mesh(disc,lavaM);m.position.set(x,.045,z);m.scale.setScalar(r);return m}}}
+  pool(x,z,r,k,e){const m=new T.Mesh(disc,k?trouM[e]??=trouF(['#a08a70','#7a6248','#6d7396','#6a4238','#8fc4e6','#b08a4a'][e]):lavaM);m.position.set(x,.045,z);m.scale.setScalar(r);return m}}}
