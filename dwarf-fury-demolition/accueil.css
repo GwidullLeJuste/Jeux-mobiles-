@@ -1,14 +1,15 @@
-/* Accueil et magasin : le héros en grand à gauche, une seule colonne sombre et nette à droite. */
-#home{padding:0;background:none;justify-content:flex-end;align-items:stretch}
-#home #hb{flex:none;width:calc(334px + var(--r)/var(--k,1));box-sizing:border-box;height:calc(100%/var(--k,1));height:100%;max-width:none;border-radius:0;justify-content:center;gap:11px;padding:calc(8px + var(--t)) calc(20px + var(--r)) calc(8px + var(--b)) 20px;background:#14101a;box-shadow:-1px 0 0 #ffffff24,-34px 0 60px #14101acc;-webkit-backdrop-filter:none;backdrop-filter:none}
-#home #hb h1{margin:0;line-height:0;font-size:0}#home #hb h1 img{width:100%;max-width:236px;margin:0 auto}
-#hi{align-items:center;color:#fff;font-size:18px;line-height:1.1}#hi #bst{font-weight:600}#hi #hc{font-size:22px;font-weight:700;white-space:nowrap}
-#home .b{background:#2d2637;box-shadow:inset 0 0 0 1.5px #ffffff30;color:#fff}#home .b:active{background:#3b3248}
-#home #play{background:linear-gradient(#ffd07e,#ff9f2e);color:var(--ink);box-shadow:inset 0 1px 0 #fff9,0 5px 0 #a85a0c;font-size:38px;padding:11px;border-radius:16px}
-#home #hw{gap:10px}#home #hw .b{height:66px;padding:6px 8px;gap:8px}#home #hw img{flex:0 0 50px;width:50px;height:50px;background:#4b4159;border-radius:12px}#eqi{filter:brightness(1.2) contrast(1.05)}
-#home #hw span{font:700 18px/1.1 Gr,serif;max-height:none;overflow-wrap:anywhere}
-#home #hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 50px;gap:10px}#home #hs .b{height:50px;padding:0 6px;font:700 20px/1 Gr,serif;white-space:nowrap}
-#home #gr1 svg{width:26px;height:26px}
+/* Accueil : le héros au centre de la scène, équipement en bas à gauche, jouer en bas à droite. Magasin : le héros à gauche, une colonne sombre à droite. */
+#home{padding:0;display:none;background:radial-gradient(ellipse 34% 78% at 47% 56%,#0c080f00 45%,#0c080fb8 100%),linear-gradient(90deg,#0c080fd9,#0c080f00 30%,#0c080f00 58%,#0c080fe6 88%)}#home.on{display:block}
+#home #hb{position:relative;width:100%;height:100%;max-width:none;box-sizing:border-box;padding:calc(12px + var(--t)) calc(20px + var(--r)) calc(14px + var(--b)) calc(20px + var(--l));display:grid;grid-template:auto minmax(0,1fr)/auto auto;justify-content:space-between;background:none;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#home h1{margin:0;line-height:0;font-size:0}#home h1 img{width:236px}
+#home #hi{justify-self:end;display:flex;align-items:center;gap:10px;height:50px;margin:0}#home #hc{height:50px;padding:0 16px;display:flex;align-items:center;background:#1b141f;border-radius:10px;font-size:24px;font-weight:700;color:#fff;white-space:nowrap}
+#home .b{background:#1b141f;border-radius:10px;box-shadow:inset 0 0 0 2px #6b5648;color:#fff}#home .b:active{background:#3a2a2a}
+#home #gr1{width:50px;height:50px;padding:0;display:grid;place-items:center}#home #gr1 svg{width:28px;height:28px}
+#home #hw{align-self:end;display:grid;grid-template-columns:200px;gap:10px;margin:0}#home #hw .b{height:68px;padding:0 10px 0 0;gap:12px;display:flex;align-items:center;text-align:left;overflow:hidden}#home #hw img{flex:0 0 68px;width:68px;height:68px;background:#5b3324;border-radius:10px 0 0 10px}#eqi{filter:brightness(1.2) contrast(1.05)}
+#home #hw span{font:700 21px/1.05 Gr,serif;max-height:none;overflow-wrap:anywhere}
+#home #ha{align-self:end;justify-self:end;width:264px;display:grid;gap:10px}#home #bst{font:600 19px/1.1 Gr,serif;color:#fff;text-align:center;text-shadow:0 2px 6px #000}
+#home #hs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#home #hs .b{height:54px;padding:0 6px;font:700 22px/1 Gr,serif;white-space:nowrap}
+#home #play{height:92px;padding:0;font:700 50px/1 Gr,serif;color:#2b1002;background:linear-gradient(#ffe08a,#ffae35 48%,#f47b1a);border-radius:12px;box-shadow:inset 0 2px 0 #fff3c4,inset 0 0 0 3px #7a2c08,0 6px 0 #6b2408,0 0 44px #ff7a1a66}#home #play:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff3c4,inset 0 0 0 3px #7a2c08,0 2px 0 #6b2408}
 /* magasin */
 #shop{padding:0;background:none;justify-content:flex-end;align-items:stretch}
 #shop>div{flex:none;width:calc(478px + var(--r)/var(--k,1));max-width:none;height:100%;max-height:none;box-sizing:border-box;border-radius:0;padding:calc(10px + var(--t)) calc(14px + var(--r)) calc(10px + var(--b)) 14px;background:#14101a;box-shadow:-1px 0 0 #ffffff24,-34px 0 60px #14101acc;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -26,8 +27,9 @@
 #shop #sf #fo{gap:8px}#shop #sf #fo button{padding:14px 2px;font-size:19px;background:#2d2637}#shop #sf #fo img{width:72px;height:72px}#shop #sf .b{background:#5a4620;margin-top:12px}
 /* écrans étroits (petit iPhone dans une appli, pliables ouverts) */
 #tr button{font-size:13px;padding:3px 1px 2px}#tb .b.ad{font-size:14px;white-space:nowrap;padding:0 4px;letter-spacing:-.2px}
-.dg .sg button{font-size:16px;padding:0 3px}#home #hw #eqn{font-size:17px}
+.dg .sg button{font-size:16px;padding:0 3px}
 .etroit #tree>div{grid-template-columns:minmax(0,1fr) 180px;gap:7px 10px;padding-left:calc(10px + var(--l));padding-right:calc(10px + var(--r))}.etroit #tr>div,.etroit #tr>div.f3{gap:5px;grid-template-columns:62px repeat(4,minmax(0,1fr))}.etroit #tr>div.f3{grid-template-columns:62px repeat(3,minmax(0,1fr))}
 .etroit #tr h4{font-size:11px;padding-left:5px}.etroit #tr button{font-size:11.5px;letter-spacing:-.2px}
 .etroit #dp{width:min(500px,74%)}
 .mini #s0{left:70px}
+.etroit #home #ha{width:226px}.etroit #home #play{height:84px;font-size:44px}.etroit #home #hw{grid-template-columns:180px}

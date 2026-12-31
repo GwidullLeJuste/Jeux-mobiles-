@@ -23,7 +23,7 @@ export const BOSS=[0,
  {k:9,s:1.45,r:1.15,hp:750,v:1.9,c:'#ffb25e',a:['cage','harpon','saut'],p:['cage','harpon','charge','saut2'],m:0,n:3},
  {k:13,s:4.1,r:1.35,hp:850,v:2.7,t:[1.1,1.05,.85],c:'#e8f0ff',a:['toile','plafond','oeufs'],p:['plafond','toile','oeufs','plafond','bond'],m:13,n:4},
  {k:8,s:1.75,r:.95,hp:780,v:1.9,t:[.75,.5,1.4],c:'#5dff8a',a:['moisson','volee','anneaux'],p:['volee','fuite','moisson','anneaux','volee'],m:11,n:3,loin:1},
- {k:10,s:2.1,r:1.1,hp:950,v:2.1,c:'#ff6a1f',a:['maree','pluie','etoile'],p:['maree','pluie2','etoile','maree'],m:10,n:1,loin:1,tr:1},
+ {k:10,s:2.1,r:1.1,hp:950,v:2.1,c:'#ff6a1f',a:['maree','pluie','etoile'],p:['maree','pluie2','etoile','maree'],m:10,n:1,loin:1,tr:1,z:.7},
  {k:12,s:1.55,r:1.25,hp:1050,v:2.2,c:'#7fd8ff',st:1.8,a:['blizzard','cercles','charge'],p:['blizzard','charge','cercles','charge'],m:13,n:3},
  {k:7,s:1.75,r:1.2,hp:1150,v:2,t:[1.9,1.45,.5],c:'#ffd45e',a:['tourbillon','fente','cri'],p:['tourbillon','cri','fente','tourbillon','saut2'],m:6,n:4},
  {k:3,s:1.7,r:1.55,hp:2300,v:1.5,t:[1.5,.75,.55],c:'#ff4a1a',a:['cage','toile','harpon','volee','fente'],p:['plafond','moisson','maree','cercles','harpon'],q:['blizzard','tourbillon','maree','plafond','cage','volee','pluie2'],m:0,n:3}];
@@ -38,9 +38,9 @@ export function gardiens(c){const{R,zoneAt,anim,snd,px,ring,burst,clamp,hurt}=c,
   saut2(e,I,x,z,a){return AT.saut(e,I,x,z,a,2)},
   charge(e,I,x,z,a){e.jx=Math.sin(a);e.jz=Math.cos(a);e.ch=.85;zoneAt('lin',x,z,11,{a,w:2.5,T:.9,d:D+3,e,c:I.c,st:I.st});return .1},
   fente(e,I,x,z,a){for(let i=-2;i<3;i++)zoneAt('lin',x,z,10,{a:a+i*.42,w:1.25,T:1,dl:Math.abs(i)*.12,d:D,e,c:I.c});return 1.3},
-  etoile(e,I,x,z){const o=R(0,1);for(let i=0;i<8;i++)zoneAt('lin',x,z,12,{a:o+i*TAU/8,w:1.15,T:1.1,dl:(i&1)*.55,d:D,e,c:I.c});return 1.7},
+  etoile(e,I,x,z){const o=R(0,1);for(let i=0;i<6;i++)zoneAt('lin',x,z,8,{a:o+i*TAU/6,w:.9,T:1.1,dl:(i&1)*.55,d:D,e,c:I.c});return 1.7},
   lignes(e,I){const v=R(-.6,.6),s=Math.random()<.5;for(let i=0;i<4;i++)zoneAt('lin',-9.8,-9.2+(s?i:3-i)*4.4+v,19.6,{a:Math.PI/2,w:1.8,T:1.15,dl:i*.4,d:D+1,e,c:I.c});return 1.5},
-  pluie(e,I,x,z,a,n=7){for(let i=0;i<n;i++){const[X,Z]=vise(.22*i),q=i%2?ici(X+R(-3.4,3.4),Z+R(-3.4,3.4)):[X,Z];zoneAt('disc',...q,1.35,{T:.95,dl:i*.25,d:D-3,e,c:I.c,st:I.st})}return 1},
+  pluie(e,I,x,z,a,n=7){if(I.z)n=Math.round(n*.75);for(let i=0;i<n;i++){const[X,Z]=vise(.22*i),q=i%2?ici(X+R(-3.4,3.4),Z+R(-3.4,3.4)):[X,Z];zoneAt('disc',...q,1.35*(I.z||1),{T:.95,dl:i*.25,d:D-3,e,c:I.c,st:I.st})}return 1},
   pluie2(e,I,x,z,a){return AT.pluie(e,I,x,z,a,12)},
   toile(e,I,x,z,a){for(let i=0;i<5;i++){const[X,Z]=vise(.3),q=i?ici(X+Math.sin(i*TAU/4)*2.9,Z+Math.cos(i*TAU/4)*2.9):[X,Z];zoneAt('disc',...q,1.6,{T:1.1,dl:i?.25:0,d:9,st:2.8,e,c:'#e8f0ff'})}return .9},
   anneaux(e,I,x,z){const[X,Z]=vise(.2);zoneAt('disc',X,Z,1.7,{T:1,d:D,e,c:I.c});zoneAt('don',X,Z,4.4,{T:1,dl:.55,d:D-2,e,c:I.c});zoneAt('don',X,Z,8.4,{T:1,dl:1.1,d:D-4,e,c:I.c});return 1.4},
@@ -57,8 +57,8 @@ export function gardiens(c){const{R,zoneAt,anim,snd,px,ring,burst,clamp,hurt}=c,
   oeufs(e,I,x,z){return AT.appel(e,I,x,z)},
   // le Nécromancien : tant que ses morts tiennent debout, presque rien ne le blesse
   moisson(e,I,x,z){if(c.en.some(o=>!o.dead&&o.li==e))return AT.volee(e,I,x,z,e.f);const n=e.bo==7?3:e.ph?4:3;for(let i=0;i<n;i++){let X,Z,t=0;do{const o=i/n*TAU+R(-.4,.4),l=R(3,5);[X,Z]=ici(x+Math.sin(o)*l,z+Math.cos(o)*l)}while(++t<20&&!c.free(X,Z,.5,.2));const f=c.naitre(11,X,Z);if(f){f.li=e;f.rl=2}}e.bou=1;ring(x,z,6,'#5dff8a',.7);snd('golem',.7,{x:px(x),p:.7});return 1.2},
-  // le Brasier : la lave monte par bandes, une ou deux seulement restent sûres
-  maree(e,I){const n=5,h=19.6/n,p0=c.hero(),s=new Set([clamp(((p0.z+12)/h|0)+(Math.random()*5|0)-2,0,n-1)]);if(!e.ph)s.add(Math.random()*n|0);for(let i=0;i<n;i++)if(!s.has(i))zoneAt('lin',-9.9,-12+h*(i+.5),19.8,{a:Math.PI/2,w:h,T:1.7,d:D+2,st:2.6,e,c:'#ff5a14'});snd('fire',.9,{p:.6});return 1.4},
+  // le Brasier : des coulées de lave traversent la salle, une toujours sous tes pieds
+  maree(e,I,x,z,a){if(c.clock()-(e.mt??-9)<3.2)return AT.pluie(e,I,x,z,a);e.mt=c.clock();const n=e.ph?3:2,w=2,p0=c.hero(),l=[clamp(p0.z,-11,6.4)];for(let t=0;l.length<n&&t<60;t++){const z=R(-11,6.4);if(l.every(q=>Math.abs(q-z)>4.4))l.push(z)}for(const z of l)zoneAt('lin',-9.9,z,19.8,{a:Math.PI/2,w,T:1.3,d:D+2,st:1.6,e,c:'#ff5a14'});snd('fire',.9,{p:.6});return 1.4},
   // Croc-Givre : le vent te pousse pendant que la glace tombe
   blizzard(e,I,x,z,a){const o=R(0,TAU);c.vent(Math.sin(o)*3.3,Math.cos(o)*3.3,5);snd('whoosh',1,{p:.4});snd('ice',.8,{p:.6});return AT.pluie(e,{...I,c:'#7fd8ff',st:1.5},x,z,a,e.ph?13:9)},
   // le Roi des orcs : il tourne sur lui-même en te suivant ; son cri enrage sa garde
@@ -78,13 +78,13 @@ export function gardiens(c){const{R,zoneAt,anim,snd,px,ring,burst,clamp,hurt}=c,
   if(e.st>0){go(0,0);return 1}
   const a=e.f=Math.atan2(ux,uz);if(c.open()){go(0,0);return 1}
   e.w=(e.w??1.2)-dt*c.tempo()*(e.ph?1.35:1)*(1+Math.min(.5,e.age*.006));
-  if(I.tr&&(e.tra=(e.tra||0)-dt)<0&&c.zn()<20){e.tra=.8;zoneAt('disc',x,z,1.3,{T:.5,d:8,st:2.2,e,c:'#ff6a1f'})}
+  if(I.tr&&(e.tra=(e.tra||0)-dt)<0&&c.zn()<20){e.tra=.8;zoneAt('disc',x,z,.85,{T:.5,d:8,st:1.6,e,c:'#ff6a1f'})}
   if(e.w<0&&(e.nx||c.zn()<18)){const u=e.ph||0;if(!e.L)e.L=melange([I.a,I.p,I.q][u]);let n,X0,Z0;if(e.nx){[n,X0,Z0]=e.nx;e.nx=0}else{n=e.L[(e.i=((e.i??-1)+1)%e.L.length)];if(e.enc>0){e.enc--;n='saut'}}const o=e.enc;e.dern=n;e.w=u&&Math.random()<.3?.5:R(.9,1.5);
    // la forteresse prend la couleur et le nom de celui à qui elle vole le coup
-   const J=e.bo==7&&OR[n]?{...I,c:BOSS[OR[n]].c,st:BOSS[OR[n]].st}:I;if(J!=I){c.nom(OR[n],J.c);ring(x,z,3.4,J.c,.5);for(const m of e.a.ms){m.emissive?.set(J.c);m.emissiveIntensity=.22}}
+   const J=e.bo==7&&OR[n]?{...I,c:BOSS[OR[n]].c,st:BOSS[OR[n]].st,z:BOSS[OR[n]].z}:I;if(J!=I){c.nom(OR[n],J.c);ring(x,z,3.4,J.c,.5);for(const m of e.a.ms){m.emissive?.set(J.c);m.emissiveIntensity=.22}}
    const w0=e.w,s_=AT[n](e,J,x,z,a,0,X0,Z0);if(o>0)e.sn=o;e.st=Math.max(e.st||0,s_);b.velocity.x=b.velocity.z=0;const vif=n=='saut'||n=='charge';anim(e.a,GE[e.k],{once:1,re:1,f:1,lk:vif?.5:Math.min(1.1,s_),ts:vif?1.6:1});if(e.k!=13)snd('golem',.45,{x:px(x),p:e.k==3?.7:1.2});return 1}
   // trop près de lui, il frappe autour
-  if(d<e.r+1.3&&e.t<0){zoneAt('cone',x,z,e.r+2.6,{a,T:.7,d:D,e,c:I.c});anim(e.a,GE[e.k],{once:1,re:1,f:1,lk:.8});snd('whoosh',.6,{p:.5,x:px(x)});e.t=2;e.st=.95;return 1}
+  if(d<e.r+1.3&&e.t<0){zoneAt('cone',x,z,e.r+(I.z?1.9:2.6),{a,T:.7,d:D,e,c:I.c});anim(e.a,GE[e.k],{once:1,re:1,f:1,lk:.8});snd('whoosh',.6,{p:.5,x:px(x)});e.t=2;e.st=.95;return 1}
   const v=(I.loin?d<4.5?-1:d<7?0:1:d<e.r+.7?0:1)*I.v*(e.cl>0?.6:1)*(e.ph?1.2:1),s=I.loin?.5*(e.sd??=Math.random()<.5?-1:1)*I.v:0;go(ux*v+uz*s,uz*v-ux*s,4);anim(e.a,Math.abs(v)+Math.abs(s)>.1?'Walking_A':'Idle_A',{ts:e.k==13?1.3:.9});return 1}
  // bulle du Nécromancien, visible aussi chez l'invité
  function vue(e){if(e.bou&&!e.bm){e.bm=c.bulle('#5dff8a');e.a.g.add(e.bm)}if(e.bm){e.bm.visible=!!e.bou;e.bm.scale.setScalar(1.35+.05*Math.sin(c.clock()*7))}}
