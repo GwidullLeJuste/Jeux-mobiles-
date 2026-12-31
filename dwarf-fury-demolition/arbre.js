@@ -1,12 +1,12 @@
 // Arbre de compétences : la forme de l'arme (trois au choix, une seule par partie), la roulade, la maîtrise de l'arme, le risque. Textes : b pour toutes les armes, r (roulade) et m (maîtrise) selon l'arme.
-// Un point à la première salle, puis toutes les deux salles, un de plus par salle d'élite, deux de plus par golem. Tout repart de zéro à chaque partie. Compétence = branche*4 + rang ; la case 3 est vide.
-import{ico,HUD,TAL,FORM,ROUL,MAIT}from'./icones.js';
+// Un point à la première salle, puis toutes les deux salles, un de plus par salle d'élite, deux de plus par golem. Tout repart de zéro à chaque partie. Compétence = branche*4 + rang ; la case 3 est vide. À partir de 16 : 16 + forme*3 + rang, les trois améliorations de chaque forme (formes.js), trois niveaux au plus.
+import{ico,HUD,TAL,FORM,ROUL,MAIT,PLUS}from'./icones.js';
 const U=(...a)=>a;
 export const COL=['#ff9a3a','#45c8e8','#a67bff','#f0524a'],MAX=5;
 // effet total selon le niveau : 1, puis +0,5 par niveau
 export const eff=n=>n?1+.5*(n-1):0;
 // dessin de chaque case (icones.js) ; ceux des formes dépendent de l'arme
-export const glyph=(i,w=0)=>ico(i==16?HUD.arbre:i<3?FORM[w][i]:i==4?ROUL[w]:i>7&&i<12?MAIT[w][i-8]:TAL[i]);
+export const glyph=(i,w=0)=>ico(i<0?HUD.arbre:i>15?PLUS[w*9+i-16]:i<3?FORM[w][i]:i==4?ROUL[w]:i>7&&i<12?MAIT[w][i-8]:TAL[i]);
 export const BT={
 fr:{br:['Forme', 'Roulade', 'Maîtrise', 'Risque'],tr:U('Arbre de compétences','Points : {0}','Apprendre','Niveau {0}','Apprends d\'abord « {0} »','Continuer','▶ Pub : 1 point de plus','Niveau max','+1 point',"Une seule forme par partie"),
  b:[0, 0, 0, 0, 0, ["Temps mort", "Esquive un coup de justesse : tout ralentit sauf toi"], ["Bélier", "Traverse les ennemis en roulant. Un mort te rend ta roulade"], ["Leurre", "Ta roulade laisse un double. Les ennemis le frappent, puis il explose"], 0, 0, 0, 0, ["Riposte", "Ton premier coup après une roulade frappe très fort"], ["Exécution", "Achève d’un coup les ennemis presque morts"], ["Dos au mur", "Presque mort, tu frappes bien plus fort"], ["Second souffle", "Au lieu de mourir, tu te relèves dans une explosion"]],
