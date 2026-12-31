@@ -3,8 +3,9 @@
 import * as T from 'three';
 export const HK=['hero','h1','h2','h3','h4','h5','h6','h7'];
 // atouts : vie, dégâts, vitesse, dégâts reçus, charge du pouvoir, nombre d'esquives, vie rendue par seconde
-export const AT=[{},{hp:1.2,dm:1.25,sp:.95},{hp:.85,ch:1.5},{sp:1.18,da:3},{re:.9},{ar:.72,sp:.96},{ar:.88,ch:1.3},{dm:1.12,sp:1.1}];
-const COL=['#ffc55e','#ff4a2a','#8fd0ff','#c07bff','#7fe07a','#ffe9a0','#ffc94a','#9fd8ff'],DUR=[1.5,6.5,1.9,1.1,.9,5,.9,7],NEED=22,{sin,cos,hypot,min,max,random,PI}=Math;
+// Règle : un héros payant joue autrement mais n'est jamais plus fort que Brok, gratuit ; chaque atout a donc un vrai défaut (comparaison : simulations de parties)
+export const AT=[{},{dm:1.15,ar:1.3},{hp:.75,ch:1.35},{sp:1.18,da:3,hp:.78},{re:.6,dm:.88},{ar:.85,sp:.88,dm:.85},{ch:1.3,dm:.9},{sp:1.12,dm:1.05,hp:.88}];
+const COL=['#ffc55e','#ff4a2a','#8fd0ff','#c07bff','#7fe07a','#ffe9a0','#ffc94a','#9fd8ff'],DUR=[1.5,6.5,1.9,1.1,.9,4,.9,7],NEED=22,{sin,cos,hypot,min,max,random,PI}=Math;
 export function heros(c){const{scene,snd,burst,flash,ring,zone,hit,bolt,chill,G,SU}=c;let id=0,ch=0,on=0,n=0,t2=0,dir=0,ox=0,oz=0,tg=[],veg=[],lam=[],hac=[];const tch=new Map(),OR=new T.MeshStandardMaterial({color:'#ffcf5a',emissive:'#a86a08',metalness:.7,roughness:.3}),GL=new T.MeshStandardMaterial({color:'#bfe8ff',emissive:'#2f86c8',transparent:true,opacity:.8,roughness:.25});const A=()=>AT[id];
  // boulet géant : sa cible au sol, son ombre et le boulet
  const RY=3.7,VI=new T.Group(),mk=(g,cl,o)=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:cl,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide}));VI.add(m);return m},v0=mk(new T.CircleGeometry(RY,48).rotateX(-PI/2),'#ff8a1f',.2),v1=mk(new T.RingGeometry(RY-.17,RY,56).rotateX(-PI/2),'#ffd06a',.95),v2=mk(new T.CircleGeometry(RY,48).rotateX(-PI/2),'#1a0a04',.5);for(let i=0;i<4;i++){const m=mk(new T.PlaneGeometry(.17,.9).rotateX(-PI/2).translate(0,0,RY-.62),'#ffd06a',.95);m.rotation.y=i*PI/2}VI.position.y=.09;VI.visible=false;scene.add(VI);
