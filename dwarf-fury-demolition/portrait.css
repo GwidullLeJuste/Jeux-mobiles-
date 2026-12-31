@@ -1,0 +1,47 @@
+/* Téléphone tenu debout (html.haut) : mêmes écrans, rangés de haut en bas. Le jeu couché n'est pas touché. */
+/* chargement et histoire */
+.haut #li{background-position:55% 50%}
+.haut #lg{top:calc(7% + var(--t));height:auto;width:min(88%,520px)}
+.haut #lt{font-size:18px}.haut #lx{bottom:calc(112px + var(--b))}
+.haut #rc p{right:calc(26px + var(--r));bottom:calc(84px + var(--b))}
+/* accueil : argent et réglages, logo, héros, équipement, jouer */
+.haut #home{background:linear-gradient(#0c080fcc,#0c080f00 30%,#0c080f00 52%,#0c080fe6 80%)}
+.haut #home #hb{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);gap:10px;padding:calc(12px + var(--t)) calc(16px + var(--r)) calc(18px + var(--b)) calc(16px + var(--l));justify-content:stretch}
+.haut #home #hi{order:-1;justify-self:stretch;justify-content:space-between}
+.haut #home h1{justify-self:center}.haut #home h1 img{width:300px}
+.haut #home #hw{grid-template-columns:repeat(2,minmax(0,1fr))}.haut #home #hw .b{gap:9px;padding-right:6px}.haut #home #hw img{flex-basis:62px;width:62px}.haut #home #hw span{font-size:19px}
+.haut #home #ha{width:100%}.haut #home #play{height:88px}
+/* magasin : le héros en haut, le panneau en bas */
+.haut #shop{align-items:flex-end;justify-content:stretch}
+.haut #shop>div{width:100%;height:430px;max-height:none;padding:12px calc(14px + var(--r)) calc(12px + var(--b)) calc(14px + var(--l));border-radius:18px 18px 0 0;box-shadow:0 -1px 0 #ffffff24,0 -34px 60px #14101acc}
+.haut #shop #sh1{gap:5px}.haut #shop #so{margin-right:auto;font-size:19px}
+.haut #shop #sh1 button{flex:1 1 auto;padding:0 5px;font-size:18px}.haut #shop #sh1 #sx{flex:none;min-width:38px}.haut #ta3{margin-right:0}
+.haut #shop #sg:not(.st5) button{height:70px}
+.haut #shop #sf #fo{grid-template-columns:repeat(2,1fr)}.haut #shop #sf #fo button{padding:7px 2px}.haut #shop #sf #fo img{width:54px;height:54px}
+/* arbre : les branches en haut, le détail en bas */
+.haut #tree>div{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:9px;padding:calc(12px + var(--t)) calc(10px + var(--r)) calc(12px + var(--b)) calc(10px + var(--l))}
+.haut #tree header{grid-column:1;flex-wrap:wrap;gap:8px}.haut #to{order:3;flex:0 0 100%;margin:0}.haut #to button{flex:1;font-size:15px;padding:0 4px;height:38px}
+.haut #tr>div{grid-template:auto minmax(0,1fr)/repeat(4,minmax(0,1fr));gap:0 8px;padding:5px 6px 2px}.haut #tr h4{grid-column:1/5;padding-left:3px;font-size:14px}
+.haut #tr button{font-size:12.5px}.haut #tr button:last-child{margin-right:0}
+.haut #tr.p1{grid-template-rows:repeat(2,minmax(0,138px))}
+.haut #tb{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:5px 10px;text-align:left;align-items:center;justify-items:start}
+.haut #tb h3{grid-column:2/4}.haut #tg{grid-row:1/3}.haut #tv{grid-column:2/4;margin:0}.haut #tb #td{grid-column:1/4;min-height:58px}.haut #tb #ti{grid-column:1/4;min-height:18px}
+.haut #lr{grid-column:1/3}.haut #tc{grid-column:3}.haut #tb .b.ad{grid-column:1/4;height:38px}.haut #tb .b{height:46px}
+/* fenêtres */
+.haut .dlg>div{padding:18px 16px;max-width:440px}.haut .dlg h2{font-size:38px}
+.haut #paus>div,.haut #end>div{zoom:var(--k,1)}.haut #paus .b,.haut #end .b{flex:0 0 100%}
+.haut #cl{grid-template-columns:1fr}.haut #cl button{display:grid;grid-template-columns:auto 1fr;gap:12px;text-align:left}
+.haut .gw{grid-template-columns:1fr;gap:5px}.haut .gw>span{margin-top:7px}.haut .gw>span:empty{display:none}.haut .gw .sg button{min-height:46px}
+.haut #dq.dk{grid-template-columns:1fr;justify-items:center}.haut .dk>div:last-child{width:100%}.haut #dq.d2{flex-direction:column}
+/* pendant la partie : deux pouces en bas, les boutons au-dessus du pouce droit */
+.haut .st{left:calc(84px + var(--l));bottom:calc(max(26px,5.5vh) + var(--b))}.haut #s1{left:auto;bottom:calc(max(26px,5.5vh) + var(--b));right:calc(84px + var(--r))}
+.haut #jp{right:calc(16px + var(--r));bottom:calc(max(26px,5.5vh) + 168px + var(--b))}
+.haut #ds{right:calc(108px + var(--r));bottom:calc(max(26px,5.5vh) + 174px + var(--b))}
+.haut #pw{right:calc(14px + var(--r));bottom:calc(max(26px,5.5vh) + 268px + var(--b))}
+.haut #bh{top:calc(158px + var(--t));left:16%;right:16%}
+.haut #msg{top:27%;font-size:34px}
+.haut #dp{width:min(430px,calc(92%/var(--k,1)))}
+.haut #shop #sd #wz .b{height:56px;font-size:18px}
+.haut .gw .sg button{font-size:17px;line-height:1;min-height:48px}
+.haut #tb{padding:9px 13px;gap:4px 10px}.haut #tb #td{min-height:40px}.haut #tb .b{height:42px}.haut #tb .b.ad{height:33px}.haut #tr{gap:6px}.haut #tr button{gap:1px;margin:2px 0 4px;padding:2px}.haut #tr button svg{width:25px;height:25px}.haut #tr h4{font-size:13px;line-height:1}
+.haut #ri .v1{background-position:72% 50%}
