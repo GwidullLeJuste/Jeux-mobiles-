@@ -2,7 +2,7 @@
 import * as T from 'three';import{adresse}from'./charger.js';
 const TN=['stone','wood','cloth','metal'],V2=()=>new T.Vector2();
 // genre de matière selon le modèle : 0 sol, 1 pierre, 2 objets, 3 personnages et armes, 4 végétation, 5 cristal
-export const genre=k=>/^(anc|shot|bowA|swC|shi|arB|book_|wanB)$/.test(k)?2:/^(floor|dirt|dirtR)$/.test(k)?0:/^(wall|wcr|wga|wsh|wca|door|pillar|column|rk|rub|bricks)/.test(k)?1:/^(tree|bare|bush|grass)/.test(k)?4:/^gem/.test(k)?5:/^(barrel|box|book|candle|barr|banner|torch|chest|coin|gbars|shield)/.test(k)?2:3;
+export const genre=k=>/^(anc|shot|bowA|swC|shi|arB|book_|wanB|gam)$/.test(k)?2:/^(floor|dirt|dirtR)$/.test(k)?0:/^(wall|wcr|wga|wsh|wca|door|pillar|column|rk|rub|bricks)/.test(k)?1:/^(tree|bare|bush|grass)/.test(k)?4:/^gem/.test(k)?5:/^(barrel|box|book|candle|barr|banner|torch|chest|coin|gbars|shield)/.test(k)?2:3;
 const GLSL=`precision highp sampler2DArray;uniform sampler2DArray uDet;uniform sampler2D uCls,uRef;uniform mat4 uRM;uniform float uRK,uSc,uKp,uWet,uIce,uMist;uniform vec3 uRim,uSunV,uSunC;varying vec3 vP;varying vec3 vPN;varying vec3 vW;
 float gR,gM,gB,gWet,gLeaf;vec3 gG;
 void tri(float ly,vec3 p,out vec3 g,out float d){vec3 w=abs(normalize(vPN));w*=w;w*=w;w/=w.x+w.y+w.z;vec3 a=texture(uDet,vec3(p.zy,ly)).xyz,b=texture(uDet,vec3(p.xz,ly)).xyz,c=texture(uDet,vec3(p.xy,ly)).xyz;d=a.z*w.x+b.z*w.y+c.z*w.z;a=a*2.-1.;b=b*2.-1.;c=c*2.-1.;g=-(vec3(0,a.y,a.x)*w.x+vec3(b.x,0,b.y)*w.y+vec3(c.x,c.y,0)*w.z);}

@@ -1,4 +1,4 @@
-// Les améliorations propres à chaque forme d'arme : trois par forme, dans l'ordre des armes (boulet, grappin, lames, bouclier, arc, fusil, grimoire) puis des formes.
+// Les améliorations propres à chaque forme d'arme : trois par forme, dans l'ordre des armes (boulet, grappin, lames, bouclier, arc, fusil, grimoire, gamelles) puis des formes.
 // Une ligne = nom|effet. Leurs effets sont dans armes.js, et dans game.js (boule) pour le boulet. Compétence = 16 + forme*3 + rang.
 const T={
 fr:`Grande onde|L'onde de choc frappe plus loin
@@ -63,7 +63,16 @@ Retour des runes|Les runes reviennent vers toi
 Sceau|Un sceau reste au sol et brûle les ennemis
 Grand chœur|Plus de liens partent à chaque sort
 Voix justes|Les liens visent d'abord les ennemis marqués
-Dernier cri|Un ennemi tué par un lien en lance un autre`,
+Dernier cri|Un ennemi tué par un lien en lance un autre
+Banquet|Le plateau est plus large
+Retour de service|Le plateau frappe plus fort en revenant
+Toupie|Le plateau tourne sur place avant de revenir
+Billard|Encore plus de rebonds
+Emballement|Chaque rebond fait plus mal que le précédent
+Bonne bande|Après un mur, la gamelle fonce sur un ennemi
+Grand service|Plus de gamelles dans l'éventail
+Vaisselle cassée|Chaque choc lance deux éclats de métal
+Retour groupé|La pile frappe plus fort en revenant`,
 en:`Big wave|The shockwave reaches further
 Aftershock|A second wave follows the first
 Rockslide|Every wave drops rocks on foes
@@ -126,7 +135,16 @@ Rune return|The runes come back to you
 Seal|A seal stays on the ground and burns foes
 Great choir|More links fly with every spell
 True voices|Links go for marked foes first
-Last cry|A foe killed by a link sends out another`,
+Last cry|A foe killed by a link sends out another
+Banquet|The tray is wider
+Return serve|The tray hits harder on its way back
+Spinner|The tray spins in place before coming back
+Billiards|Even more bounces
+Speeding up|Each bounce hurts more than the last
+Lucky bounce|After a wall, the tin darts at a foe
+Big service|More tins in the fan
+Broken dishes|Every hit throws two metal shards
+All come back|The stack hits harder on its way back`,
 es:`Gran onda|La onda de choque llega más lejos
 Réplica|Una segunda onda sigue a la primera
 Avalancha|Cada onda hace caer rocas sobre los enemigos
@@ -189,7 +207,16 @@ Runas de vuelta|Las runas vuelven hacia ti
 Sello|Un sello queda en el suelo y quema a los enemigos
 Gran coro|Salen más vínculos con cada hechizo
 Voces certeras|Los vínculos buscan primero a los enemigos marcados
-Último grito|Un enemigo muerto por un vínculo lanza otro`,
+Último grito|Un enemigo muerto por un vínculo lanza otro
+Banquete|La bandeja es más ancha
+De vuelta|La bandeja golpea más fuerte al volver
+Peonza|La bandeja gira en el sitio antes de volver
+Billar|Aún más rebotes
+Aceleración|Cada rebote duele más que el anterior
+Buen rebote|Tras un muro, el plato va a por un enemigo
+Gran servicio|Más platos en el abanico
+Platos rotos|Cada golpe lanza dos esquirlas de metal
+Vuelta en grupo|La pila golpea más fuerte al volver`,
 de:`Große Welle|Die Schockwelle reicht weiter
 Nachbeben|Eine zweite Welle folgt der ersten
 Steinschlag|Jede Welle lässt Felsen auf Gegner fallen
@@ -252,7 +279,16 @@ Runenrückkehr|Die Runen kehren zu dir zurück
 Siegel|Ein Siegel bleibt am Boden und verbrennt Gegner
 Großer Chor|Mit jedem Zauber fliegen mehr Bande
 Klare Stimmen|Die Bande suchen zuerst markierte Gegner
-Letzter Schrei|Ein vom Band getöteter Gegner sendet ein neues aus`,
+Letzter Schrei|Ein vom Band getöteter Gegner sendet ein neues aus
+Festmahl|Das Tablett ist breiter
+Rückgabe|Das Tablett trifft auf dem Rückweg härter
+Kreisel|Das Tablett dreht sich, bevor es zurückkommt
+Billard|Noch mehr Abpraller
+Schwung|Jeder Abprall schmerzt mehr als der letzte
+Guter Winkel|Nach einer Wand fliegt der Napf auf einen Gegner
+Großes Gedeck|Mehr Näpfe im Fächer
+Scherben|Jeder Treffer schleudert zwei Metallsplitter
+Alle zurück|Der Stapel trifft auf dem Rückweg härter`,
 it:`Grande onda|L'onda d'urto arriva più lontano
 Replica|Una seconda onda segue la prima
 Valanga|Ogni onda fa cadere rocce sui nemici
@@ -315,7 +351,16 @@ Rune di ritorno|Le rune tornano verso di te
 Sigillo|Un sigillo resta a terra e brucia i nemici
 Grande coro|A ogni magia partono più legami
 Voci giuste|I legami cercano prima i nemici marchiati
-Ultimo grido|Un nemico ucciso da un legame ne lancia un altro`,
+Ultimo grido|Un nemico ucciso da un legame ne lancia un altro
+Banchetto|Il vassoio è più largo
+Ritorno|Il vassoio colpisce più forte tornando
+Trottola|Il vassoio gira sul posto prima di tornare
+Biliardo|Ancora più rimbalzi
+Slancio|Ogni rimbalzo fa più male del precedente
+Buona sponda|Dopo un muro la gavetta punta un nemico
+Gran servizio|Più gavette nel ventaglio
+Piatti rotti|Ogni colpo lancia due schegge di metallo
+Ritorno unito|La pila colpisce più forte tornando`,
 pt:`Grande onda|A onda de choque chega mais longe
 Réplica|Uma segunda onda segue a primeira
 Avalanche|Cada onda faz cair rochas sobre os inimigos
@@ -378,7 +423,16 @@ Runas de volta|As runas voltam para ti
 Selo|Um selo fica no chão e queima os inimigos
 Grande coro|Mais laços partem a cada feitiço
 Vozes certeiras|Os laços procuram primeiro os inimigos marcados
-Último grito|Um inimigo morto por um laço lança outro`};
+Último grito|Um inimigo morto por um laço lança outro
+Banquete|A bandeja é mais larga
+Devolução|A bandeja bate com mais força ao voltar
+Pião|A bandeja gira no lugar antes de voltar
+Bilhar|Ainda mais ricochetes
+Embalo|Cada ricochete dói mais do que o anterior
+Boa tabela|Depois de uma parede, a marmita vai a um inimigo
+Grande serviço|Mais marmitas no leque
+Louça partida|Cada choque lança dois estilhaços de metal
+Volta em grupo|A pilha bate com mais força ao voltar`};
 // nom de la page des talents communs à toutes les armes
 const C={fr:'Combat',en:'Combat',es:'Combate',de:'Kampf',it:'Lotta',pt:'Combate'};
 export const FT=Object.fromEntries(Object.entries(T).map(([l,t])=>[l,{c:C[l],u:t.split('\n').map(s=>s.split('|'))}]));

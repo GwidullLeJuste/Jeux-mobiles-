@@ -116,3 +116,8 @@ for cx in(-.3,-.17,.1,.23):
 fini('a-registre',Rg+[link((-.42,-.2,0),(0,0,.4),.07),link((-.5,-.28,0),(pi/2,0,.8),.07),link((-.55,-.37,0),(0,0,1.2),.07)])
 # TROUSSEAU du geôlier
 k=glb(K+'kaykit-dungeon/keyring.glb');fini('a-cles',[pose(k,(0,.42,0),(-pi/2,0,0),.85)])
+
+# GAMELLE : l'assiette en fer du cachot, creusée, un anneau pour l'accrocher, deux rivets et une bosse
+def acier(m,c=ACIER):return(m[0],m[1],np.tile(np.array(c),(len(m[0]),1)),m[3])
+g=glb(K+'kaykit-dungeon/plate.glb');g=pose(acier(g),(0,-.1,0),(0,0,0),(1,1.7,1))
+fini('a-gamelle',[g,link((.55,-.0,0),(pi/2,0,0),.1),rond((.4,.11,.07),(.4,.16,.07),.028,FER,6),rond((.4,.11,-.07),(.4,.16,-.07),.028,FER,6),rond((-.12,-.02,.1),(-.12,.03,.1),.1,FER,7,.05)])
