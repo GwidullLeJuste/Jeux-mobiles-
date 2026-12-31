@@ -67,7 +67,7 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
  const vent_=(p,a,d,ret)=>{const g=1+.22*V(1,0);tir({l:M.orb,x:p.x+sin(a),y:.95,z:p.z+cos(a),vx:sin(a)*20,vy:0,vz:cos(a)*20,reste:8*far()*(1+.3*V(1,0)),r:.6*big()*g,d,f:3,perce:9,sc:.5*g,trace:s=>burst(s.x,s.y,s.z,['#dfeaff','#9fc4ff'],1,1,.1),fin:ret&&(s=>{const x=max(-9.5,min(9.5,s.x)),z=max(-12.8,min(6.8,s.z)),b=atan2(p.x-x,p.z-z);apres(.01,()=>tir({l:M.orb,x,y:.95,z,vx:sin(b)*22,vy:0,vz:cos(b)*22,reste:hypot(p.x-x,p.z-z),r:.6*big()*g,d:.35*ret,f:3,perce:9,passe:1,sc:.5*g,trace:s=>burst(s.x,s.y,s.z,['#ffffff','#9fc4ff'],1,1,.1)}))})})};
  const L=i=>c.L(i),bois=(x,z,r)=>{for(const b of c.bl)if(!b.dead&&hypot(b.b.position.x-x,b.b.position.z-z)<r&&b.k!='stone')brk(b)};const W={
  // GRAPPIN : attrape un ennemi et cogne les autres avec
- grp:{held:[],reset(){S={st:0}},
+ grp:{held:[['r','anc',.84,.32]],reset(){S={st:0}},
   tick(dt,u,p,rel){const R=8.5*far();cd-=dt;
    if(S.st==0){if(u.on)aimLine(p.x,p.z,atan2(ls.x,ls.y),R*(.4+.6*ls.q),.3);if(rel&&cd<=0){cible(p,atan2(ls.x,ls.y),R,.5);S={g:[],st:1,hm:max(but,c.alt||0),x:p.x,z:p.z,dx:ls.x,dz:ls.y,t:0,R:R*(.4+.6*ls.q)};snd('chain',.6);snd('whoosh',.6,{p:1.2,gap:0});c.swing('Melee_1H_Attack_Chop')}}
    else if(S.st==1){const v=26;S.x+=S.dx*v*dt;S.z+=S.dz*v*dt;S.t+=v*dt;const e=!plein(S.x,S.z,.9+(c.alt||0),S.hm)&&c.en.find(e=>!e.dead&&!S.g.includes(e)&&hypot(e.a.g.position.x-S.x,e.a.g.position.z-S.z)<e.r+(.55+.3*V(1,0))*big()&&e.a.g.position.y<2.6);if(e&&c.forme==1){if(!S.g.includes(e)){S.g.push(e);hit(e,c.dmg()*1.5*c.niv*(1+.3*V(1,1)*(S.g.length-1)),S.dx*3,3,S.dz*3,1);snd('clang',.5,{p:1.2,gap:.05});c.shake(.12)}if(S.t>S.R)S.st=3}else if(e){if(e.gr||e.up){hit(e,c.dmg()*(e.up?3:2.4),S.dx*8,5,S.dz*8,1);S.st=3;c.shake(.15)}else{S.st=2;S.e=e;S.a=atan2(S.x-p.x,S.z-p.z);S.w=0;S.r=hypot(S.x-p.x,S.z-p.z);S.t=0;S.mv=0;e.cg=null;snd('clang',.6,{p:1.3});snd('chain',.5)}}
@@ -85,7 +85,7 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
   co(x,z,r,d,vx,vz,w,sauf){let n=0;for(const e of c.en){if(e.dead||e==sauf||(e.wc||0)>c.clock)continue;const q=e.a.g.position;if(hypot(q.x-x,q.z-z)<r+e.r&&abs(q.y-.1)<1.5){e.wc=c.clock+w;hit(e,c.dmg()*d,vx,5,vz,1);if(d>1)c.explo(q);n++}}
    return n+(touch((a,b,e)=>hypot(a-x,b-z)<r+e,.9,d,()=>[vx,vz],{bois:1})?1:0)},
   hold(e){e.b.position.x=S.x;e.b.position.z=S.z;e.b.velocity.x=e.b.velocity.z=0;e.st=max(e.st||0,.15)},
-  draw(p,a){const m=M.hook;m.visible=true;m.scale.setScalar(big()**.6*(1+.2*V(1,0)));if(S.st){const y=max(1,haut(S.x,S.z)+.35);m.position.set(S.x,y,S.z);m.rotation.set(PI/2,0,0);m.rotation.z=-atan2(S.x-p.x,S.z-p.z);if(S.st!=4)chain(_a.set(p.x+sin(a)*.4,1.1+(c.alt||0),p.z+cos(a)*.4),_b.set(S.x,y,S.z))}else{const b=a-1.1;m.position.set(p.x+sin(b)*.65,.95,p.z+cos(b)*.65);m.rotation.set(0,a,PI)}}},
+  draw(p,a){const m=M.hook;m.visible=!!S.st;/* au repos la pioche est dans la main (held) */m.scale.setScalar(big()**.6*(1+.2*V(1,0)));if(S.st){const y=max(1,haut(S.x,S.z)+.35);m.position.set(S.x,y,S.z);m.rotation.set(PI/2,0,0);m.rotation.z=-atan2(S.x-p.x,S.z-p.z);if(S.st!=4)chain(_a.set(p.x+sin(a)*.4,1.1+(c.alt||0),p.z+cos(a)*.4),_b.set(S.x-sin(-m.rotation.z)*.5*m.scale.x,y,S.z-cos(m.rotation.z)*.5*m.scale.x))}}},// la chaîne part du bout du manche, le fer vole devant
  // LAMES JUMELLES : quatre coups très rapides ; 12 touches d'affilée et les lames s'embrasent
  twin:{held:[['r','swC',.72],['l','swC',.72]],reset(){S={i:0,f:0,on:0,t:0}},
   C:[['Melee_Dualwield_Attack_Slice',2.6,.21,2.2,1.05,.6,1,3],['Melee_1H_Attack_Slice_Diagonal',2.7,.19,2.2,1.05,.6,-1,3],['Melee_Dualwield_Attack_Stab',3.2,.24,2.9,.42,.95,1,6],['Melee_2H_Attack_Spinning',1.7,.36,2.5,PI,1.15,1,8]],
@@ -185,7 +185,7 @@ export function armes(c){const{scene,G,BX,P,snd,burst,flash,ring,zone,hit,brk,px
   dash(p){if(!L(4))return;const x=p.x,z=p.z;ring(x,z,1.9,'#ffd45e',.9);apres(.8,()=>{zone(x,.8,z,2.3,c.dmg()*.9*L(4),5,'#ffd45e');for(const e of c.en)if(!e.dead&&hypot(e.a.g.position.x-x,e.a.g.position.z-z)<2.3+e.r)e.mk=4;burst(x,.6,z,['#fff3c0','#ffd45e'],14,6,.17);snd('ice',.6,{x:px(x),p:.8})})},
   hud(){return{e:this.E,i:S.i}}}};
  const w=()=>W[IDS[id]];
- return{pos,W,get id(){return id},get s(){return S},get sh(){return sh},skin(i){finish(M.hook,i)},get held(){return id?w().held:[]},
+ return{pos,W,get id(){return id},get s(){return S},get sh(){return sh},skin(i){finish(M.hook,i)},get held(){return id?w().held:[]},get lance(){return id==1&&!!S.st},
   set(i){id=i;for(const m of all)m.visible=false;for(const m of AIM)m.visible=false;was=false;cd=0;S={};sh=[];dl=[];kx=kz=0;c.mains?.(1);if(i)w().reset()},
   // une nouvelle salle : l'arme revient en main
   clear(){for(const s of sh)s.m.visible=false;sh=[];dl=[];kx=kz=0;c.mains?.(1);if(id){w().reset();was=false;cd=0}},
