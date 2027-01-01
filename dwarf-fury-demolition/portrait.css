@@ -45,3 +45,5 @@
 .haut .gw .sg button{font-size:17px;line-height:1;min-height:48px}
 .haut #tb{padding:9px 13px;gap:4px 10px}.haut #tb #td{min-height:40px}.haut #tb .b{height:42px}.haut #tb .b.ad{height:33px}.haut #tr{gap:6px}.haut #tr button{gap:1px;margin:2px 0 4px;padding:2px}.haut #tr button svg{width:25px;height:25px}.haut #tr h4{font-size:13px;line-height:1}
 .haut #ri .v1{background-position:72% 50%}
+/* calendrier : trois jours par rang, le septième sur toute la largeur */
+.haut #home #hc{margin-right:auto}.haut #jour>div{width:auto;padding:16px 14px}.haut #jg{grid-template-columns:repeat(3,minmax(0,1fr))}.haut #jg>div:last-child{grid-column:1/4}.haut #jg>div{height:98px}.haut #jour .b.p,.haut #jour .b.ad{flex:1 1 0}.haut #jt{min-height:42px;margin:-2px 0;display:grid;place-items:center}
